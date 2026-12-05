@@ -28,6 +28,7 @@
 
         <!-- ========================= HEADER ========================= -->
         <section class="project-header">
+            <img class="app-icon" src="assets/media/ff_icon.webp" alt="Fish Fighters app icon">
             <h1 class="project-title">Fish Fighters</h1>
             <p class="project-subtitle">A tower-defense game in the spirit of <em>The Battle Cats</em> · playable on PC &amp; Android</p>
 
@@ -100,7 +101,8 @@
                     <p>Solo</p>
 
                     <h3>Role</h3>
-                    <ul class="lines"><li>Game Designer</li><li>Producer</li><li>Artist</li><li>Programmer</li><li>Tools Developer</li></ul>
+                    <p>Solo developer</p>
+                    <ul class="lines"><li>Gameplay programming</li><li>Systems &amp; tools</li><li>Game design</li><li>Art &amp; animation</li></ul>
                 </aside>
 
                 <!-- OVERVIEW -->
@@ -307,7 +309,7 @@
                     </div>
 
                     <p class="arch-legend"><span class="key tool-made"></span> tools I built <span class="key data"></span> outputs</p>
-                    <p>About 37,000 lines of C++ across 119 source files. The sections below go into the main systems.</p>
+                    <p>About 37,600 lines of C++ (30,000 without blank lines and comments) in 256 files written for the project, game and FishEditor included; SFML, ImGui and the other libraries are not counted. The sections below go into the main systems.</p>
                 </div>
             </details>
 
@@ -337,13 +339,8 @@
                     <p>
                         The architecture also favors simplicity over over-engineering.
                         Systems communicate directly when needed, without complex messaging layers or heavy abstractions.
-                        This keeps the codebase easy to read, debug, and extend — especially important for a solo project.
-                    </p>
-
-                    <p>
-                        Overall, the project architecture reflects my initial goal:
-                        learning how to structure a real C++ game project from scratch,
-                        while keeping the code modular, readable, and reusable for future projects.
+                        This keeps the codebase easy to read and debug for a solo project; the trade-off is that
+                        systems know about each other, which a bigger team would likely want to decouple.
                     </p>
 
                 </div>
@@ -503,16 +500,14 @@
                     <p>
                         Moving behaviour logic out of <code>BattleEntity</code> and into a state machine
                         drastically improved code readability. The entity update function became short again,
-                        states became easy to test in isolation, and adding new behaviour no longer required
+                        each state can be read and changed on its own, and adding new behaviour no longer required
                         touching existing logic.
                     </p>
 
                     <p>
-                        This system also fits well with the rest of the architecture.
-                        Since behaviour is driven by <code>EntityData</code>, the same states can be reused
-                        for both enemies and player units without special cases.
-                        Overall, this was one of the most important refactors of the project and had a big
-                        impact on code quality.
+                        Since behaviour is driven by <code>EntityData</code>, the same states serve
+                        both enemies and player units without special cases.
+                        It was one of the most important refactors of the project.
                     </p>
 
                 </div>
@@ -613,19 +608,12 @@
                         More details about how rewards are applied can be found in the next section.
                     </p>
 
-                    <h3>Why this design works</h3>
+                    <h3>What it changes in practice</h3>
 
                     <p>
-                        By separating stage logic from stage data, level design becomes fast and safe.
-                        Enemy pacing, difficulty, and rewards can be adjusted by editing JSON files
-                        instead of recompiling the project.
-                    </p>
-
-                    <p>
-                        The <code>Stage</code> class remains a runtime orchestrator:
-                        it updates timers, checks conditions, spawns entities, and manages the battlefield.
-                        All decisions come from data, which keeps the codebase clean, modular,
-                        and aligned with the project’s original goals.
+                        Enemy pacing, difficulty and rewards are tuned by editing JSON in FishEditor,
+                        without recompiling. The <code>Stage</code> class only orchestrates at runtime:
+                        it updates timers, checks conditions, spawns entities and manages the battlefield.
                     </p>
 
                 </div>
@@ -709,19 +697,11 @@
                         readability and simplicity were more important than data protection.
                     </p>
 
-                    <h3>Why this design works</h3>
+                    <h3>What it changes in practice</h3>
 
                     <p>
-                        Keeping all player-related data in a dedicated class makes the system
-                        easy to reason about and easy to extend. Adding a new progression feature
-                        usually means extending <code>PlayerData</code>, without touching gameplay
-                        or rendering code.
-                    </p>
-
-                    <p>
-                        Combined with the data-driven stage and entity systems, this approach
-                        results in a clean separation between gameplay logic and persistent data,
-                        which fits well with the overall architecture of the project.
+                        Adding a new progression feature usually means extending <code>PlayerData</code>,
+                        without touching gameplay or rendering code.
                     </p>
 
                 </div>
@@ -895,13 +875,7 @@
                     <p>
                         Having these tools dramatically speeds up iteration. Features can be tested in isolation,
                         edge cases can be reproduced easily, and balance tweaks can be evaluated without
-                        awkward code hacks or temporary logic.
-                    </p>
-
-                    <p>
-                        Although the debug system is still evolving, it already proved invaluable during development.
-                        More tools will be added over time as new systems require inspection or control, but even in its
-                        current state, it plays a key role in maintaining a fast and comfortable development workflow.
+                        awkward code hacks or temporary logic. New panels get added as new systems need inspecting.
                     </p>
 
                 </div>

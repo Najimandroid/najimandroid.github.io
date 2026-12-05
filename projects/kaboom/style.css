@@ -279,6 +279,7 @@ strong { color: #fff; }
 .beats button span { display: block; color: var(--orange); font: 0.85rem/1 var(--title); letter-spacing: 0.05em; }
 .beats button b { display: block; margin: 4px 0; color: #fff; font: 1.3rem/1.1 var(--title); font-weight: 400; }
 
+.offers + .section-lead { margin-top: 18px; }
 .offers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
 .offers div { font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
 .offers b { display: block; margin-bottom: 4px; color: var(--gold); font: 1.1rem/1.2 var(--title); font-weight: 400; }
@@ -346,7 +347,18 @@ body.no-scroll { overflow: hidden; }
 
 /* ---------- footer ---------- */
 .ground { position: relative; z-index: 2; padding: 30px 0 26px; }
-.foot { margin: 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+.ground { text-align: center; }
+.foot { /* a dark pill, so the line stays readable on the light sky */
+    display: inline-block;
+    margin: 0;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    color: #fff;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    box-shadow: 0 4px 0 rgba(20, 12, 50, 0.35);
+}
 
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {

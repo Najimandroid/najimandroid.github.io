@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kaboom Monsters | Najim Bakkali</title>
-    <meta name="description" content="Kaboom Monsters: a mobile destruction puzzle made in a 48-hour game jam with Voodoo. 1st place, Voodoo jury prize.">
+    <meta name="description" content="Kaboom Monsters: a mobile destruction puzzle made in a 43-hour game jam with Voodoo. 1st place, Voodoo jury prize.">
     <link rel="icon" href="assets/media/km_favicon.png">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -33,7 +33,7 @@
                 1st place · Voodoo jury prize
             </div>
             <h1 class="project-title">Kaboom Monsters</h1>
-            <p class="project-subtitle">A mobile destruction puzzle made in a 48-hour game jam · Voodoo × Gaming Campus</p>
+            <p class="project-subtitle">A mobile destruction puzzle made in a 43-hour game jam · Voodoo × Gaming Campus</p>
 
             <!-- The ad in a phone, and the shots from our presentation -->
             <div class="showcase">
@@ -85,7 +85,7 @@
                     </ul>
 
                     <h3>Duration</h3>
-                    <p>48-hour game jam<br><span class="dim">November 2026</span></p>
+                    <p>43-hour game jam<br><span class="dim">November 2026</span></p>
 
                     <h3>Team Size</h3>
                     <p>5<br><span class="dim">4 developers, 1 artist</span></p>
@@ -104,7 +104,7 @@
                 <section class="project-overview">
                     <h2>Overview</h2>
                     <p>
-                        Kaboom Monsters was made in 48 hours for a game jam between my school, Gaming Campus,
+                        Kaboom Monsters was made in 43 hours (Thursday evening to Saturday noon) for a game jam between my school, Gaming Campus,
                         and <strong>Voodoo</strong>, one of the biggest mobile game publishers in the world.
                         The goal wasn't only to make a fun prototype: it had to <em>sell</em>, with a monetised
                         game loop and a vertical ad that makes you want to install it.
@@ -128,7 +128,7 @@
                     <h2>The Jam Brief</h2>
                     <ul>
                         <li>A physics-based destruction puzzle, with a cannon or a launcher.</li>
-                        <li>A monetised game loop: ads and in-app purchases.</li>
+                        <li>A monetised game loop: ads and in-app purchases (a mock-up was enough).</li>
                         <li>A broad audience, 50/50.</li>
                         <li>A vertical ad, 30 s max, with a hook in the first 3 seconds.</li>
                         <li>Bonus: tools to iterate, and a playable ad mockup.</li>
@@ -152,7 +152,7 @@
         <section>
             <h2>Designed to Sell</h2>
             <p class="section-lead">
-                Voodoo judges a prototype on four criteria before anything else. We designed for them from day one.
+                Voodoo judges a prototype on four criteria: its own grid, shared with us at the kickoff. We designed for them from day one.
             </p>
             <div class="criteria">
                 <article><b>1</b><h3>Understood in 3 seconds</h3><p>A cannon, monsters, an aiming line. No text, no tutorial: you get it by watching.</p></article>
@@ -177,6 +177,7 @@
                 <div><b>Shop</b>Power-ups and skins, for coins or an ad, even mid-game.</div>
                 <div><b>End of level</b>Interstitial with a timer; the No Ads pack removes it.</div>
             </div>
+            <p class="section-lead">For the jam, the ads and the No Ads purchase are simulated: a full-screen ad with a countdown, then the reward. They sit behind one interface, so a real ad SDK could replace them without touching the game.</p>
         </section>
 
         <hr class="section-divider">
@@ -229,11 +230,11 @@
         <!-- ========================= PROCESS ========================= -->
         <section>
             <h2>How We Worked</h2>
-            <p class="section-lead">Organised like a real studio, in 48 hours.</p>
+            <p class="section-lead">Organised like a real studio, in 43 hours.</p>
             <div class="stats">
                 <div><b>24</b><span>pull requests, all reviewed</span></div>
-                <div><b>333</b><span>automated tests</span></div>
-                <div><b>14k</b><span>lines of C#</span></div>
+                <div><b>330+</b><span>unit tests on the rules and maths</span></div>
+                <div><b>17k</b><span>lines of C# by the team, plus 3.5k of tests</span></div>
                 <div><b>1</b><span>domain per person, nobody waiting</span></div>
             </div>
             <div class="process">
@@ -260,7 +261,7 @@
                         <div class="layer core"><b>Core</b><span>the game rules in pure C#, without UnityEngine, unit-tested</span></div>
                         <div class="layer side"><b>Editor tools</b><span>level editor, one-click builders</span></div>
                     </div>
-                    <p>Rules run in milliseconds without launching Unity, and they don't break when a prefab changes.</p>
+                    <p>Core has no reference to UnityEngine at all. Its rules are tested in Edit Mode, in milliseconds, without entering Play mode or loading a scene, and they don't break when a prefab changes.</p>
                 </div>
             </details>
 
