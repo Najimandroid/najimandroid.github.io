@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fish Fighters | Najim Bakkali</title>
+    <meta name="description" content="Fish Fighters: a complete tower-defense game in the spirit of The Battle Cats, built on my own C++ engine and tools. Playable on PC and Android.">
+    <link rel="icon" href="assets/ui/game_icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Living background: the game's own creatures swim in the page margins (ocean.js). -->
+    <canvas id="ocean" aria-hidden="true"></canvas>
+    <div class="rays" aria-hidden="true"></div>
+    <div class="side side-left" aria-hidden="true"></div>
+    <div class="side side-right" aria-hidden="true"></div>
+
+    <nav class="topnav">
+        <a href="../../index.html" class="brand">NB</a>
+        <div class="links">
+            <a href="../../index.html">Home</a>
+            <a href="../../projects.html" class="active">Projects</a>
+            <a href="../../links.html">My Links</a>
+        </div>
+    </nav>
+
+    <main class="column">
+
+        <!-- ========================= HEADER ========================= -->
+        <section class="project-header">
+            <h1 class="project-title">Fish Fighters</h1>
+            <p class="project-subtitle">A tower-defense game in the spirit of <em>The Battle Cats</em> · playable on PC &amp; Android</p>
+
+            <!-- Gallery: main view + thumbnails (page.js) -->
+            <div class="gallery" id="gallery">
+                <div class="gallery-main">
+                    <img src="assets/media/ff_battle.webp" alt="Boss fight: the Small Snail attacks in the middle of the battle">
+                    <button class="gallery-arrow prev" aria-label="Previous image">&#10094;</button>
+                    <button class="gallery-arrow next" aria-label="Next image">&#10095;</button>
+                </div>
+                <div class="gallery-thumbs">
+                    <img src="assets/media/ff_battle.webp" alt="Boss fight: the Small Snail attacks in the middle of the battle" class="active">
+                    <img src="assets/media/ff_boss.webp" alt="Metal Jaw bites the Small Snail" loading="lazy">
+                    <img src="assets/media/ff_phone.webp" alt="The phone version of the game" loading="lazy">
+                    <img src="assets/media/ff_map.webp" alt="The chapter map" loading="lazy">
+                    <img src="assets/media/ff_fishtank.webp" alt="The Fish Tank, the game's hub" loading="lazy">
+                    <img src="assets/media/ff_upgrade.webp" alt="A Fish evolves into a Frogfish" loading="lazy">
+                    <img src="assets/media/ff_clam.webp" alt="The Clam Room: a Pufferfish comes out of the clam" loading="lazy">
+                    <img src="assets/media/ff_encyclopedia.webp" alt="The encyclopedia" loading="lazy">
+                </div>
+            </div>
+
+            <div class="project-info-layout">
+
+                <!-- SIDEBAR -->
+                <aside class="project-sidebar">
+                    <!-- Icons: Android, CMake, C++ and SFML from Simple Icons (CC0).
+                         Windows, Visual Studio, FireAlpaca and ImGui have no free logo: neutral pictograms. -->
+                    <svg style="display:none" aria-hidden="true">
+                        <symbol id="i-android" viewBox="0 0 24 24"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></symbol>
+                        <symbol id="i-cmake" viewBox="0 0 24 24"><path d="M11.769.066L.067 23.206l12.76-10.843zM23.207 23.934L7.471 17.587 0 23.934zM24 23.736L12.298.463l1.719 19.24zM12.893 12.959l-5.025 4.298 5.62 2.248z"/></symbol>
+                        <symbol id="i-cpp" viewBox="0 0 24 24"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.560 3.560 0 008.444 12 3.560 3.560 0 0012 15.555a3.570 3.570 0 003.080-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.110-6.715h-.790v.790h-.790v-.790h-.790v-.790h.790v-.790h.790v.790h.790zm2.962 0h-.790v.790h-.790v-.790h-.790v-.790h.790v-.790h.790v.790h.790z"/></symbol>
+                        <symbol id="i-sfml" viewBox="0 0 24 24"><path d="M12.187.3336C11.1144.312 9.8776.863 7.9587 2.241L3.162 5.7258C.252 7.8401-.839 8.5272.6917 13.3288l1.8322 5.639c1.1115 3.4208 1.4278 4.6711 6.4675 4.6991H14.92c3.5969 0 4.884.085 6.4678-4.6991l1.8319-5.639c1.1115-3.421 1.5903-4.618-2.4703-7.603L15.953 2.241h-.0004C14.4069 1.1178 13.4026.358 12.187.3336zm-.1624 1.8837c.0652.0015.1303.0048.1953.01 1.0784.0831 1.6791.6384 2.3401 1.1186l.0193.0193-2.128 8.1684h-.9257L9.404 3.3652c.0067-.006.0118-.0137.0192-.0193.7741-.5944 1.5245-1.0708 2.4109-1.125l.1905-.0036zM16.128 4.489h.0008l.0896.0643 3.8771 2.8158c.9207.632 1.6776 1.2778 1.9282 2.3144.2542 1.0514-.0947 1.7946-.3472 2.5716l-2.1082 6.506c-.3166 1.0708-.699 1.9873-1.6073 2.5459-.9213.5666-1.7352.4693-2.5523.4693H8.568c-1.117.03-2.1064-.0413-2.9187-.7329-.8236-.7012-.982-1.5052-1.2344-2.2823l-2.1151-6.506c-.3745-1.0545-.6065-2.021-.1993-3.0087.4123-1 1.1262-1.397 1.7872-1.8773l3.8767-2.8158.0835-.0579.8358 3.208-.2121.1543-2.771 2.0058c-.5628.409-.667.5092-.7135.5465.012.0598.0363.2851.2379.8486l2.1279 6.5446c.1988.6723.2754.8034.2958.855.0652.0084.2856.0495.8743.0322h6.8853c.6295 0 .8264-.0174.8997-.0193.0264-.0569.1413-.252.3086-.8229l2.1281-6.551c.194-.5974.2404-.804.2571-.8615-.048-.0451-.2023-.2149-.6879-.5464l-2.803-2.0316-.2186-.1607.8358-3.208h-.0001z"/></symbol>
+                        <symbol id="i-pc" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 4a1 1 0 011-1h18a1 1 0 011 1v12a1 1 0 01-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 01-1-1zm2 1v10h16V5z"/></symbol>
+                        <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.7 6.3 3 12l5.7 5.7 1.4-1.4L5.8 12l4.3-4.3zm6.6 0-1.4 1.4 4.3 4.3-4.3 4.3 1.4 1.4L21 12z"/></symbol>
+                        <symbol id="i-brush" viewBox="0 0 24 24"><path d="M20.7 3.3a1 1 0 00-1.4 0L10 12.6l1.4 1.4 9.3-9.3a1 1 0 000-1.4zM8 14c-2 0-3.5 1.5-3.5 3.5 0 .9-.6 1.6-1.5 2 1 .9 2.3 1.5 3.7 1.5C9 21 11 19 11 16.6c0-.5-.1-.9-.2-1.3L9.2 13.7c-.4.2-.8.3-1.2.3z"/></symbol>
+                        <symbol id="i-window" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3h18v18H3zm2 5v11h14V8zm0-3v1h2V5zm3 0v1h2V5z"/></symbol>
+                        <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></symbol>
+                    </svg>
+
+                    <h3>Platforms</h3>
+                    <ul class="tags">
+                        <li><svg class="ico"><use href="#i-pc"/></svg>Windows PC</li>
+                        <li><svg class="ico"><use href="#i-android"/></svg>Android</li>
+                    </ul>
+
+                    <h3>Engine</h3>
+                    <p>Custom engine</p>
+                    <ul class="tags">
+                        <li><svg class="ico"><use href="#i-cpp"/></svg>C++20</li>
+                        <li><svg class="ico"><use href="#i-sfml"/></svg>SFML 3</li>
+                    </ul>
+
+                    <h3>My Tools</h3>
+                    <ul class="tags mine"><li>FishEditor</li><li>Sprite importer</li><li>Debug tools</li></ul>
+
+                    <h3>Other Tools</h3>
+                    <ul class="tags">
+                        <li><svg class="ico"><use href="#i-code"/></svg>Visual Studio</li>
+                        <li><svg class="ico"><use href="#i-cmake"/></svg>CMake</li>
+                        <li><svg class="ico"><use href="#i-window"/></svg>ImGui</li>
+                        <li><svg class="ico"><use href="#i-brush"/></svg>FireAlpaca</li>
+                        <li><svg class="ico"><use href="#i-spark"/></svg>AI tools</li>
+                    </ul>
+
+                    <h3>Active Development</h3>
+                    <p>About 9 months<br><span class="dim">2025 – 2026</span></p>
+
+                    <h3>Team Size</h3>
+                    <p>Solo</p>
+
+                    <h3>Role</h3>
+                    <ul class="lines"><li>Game Designer</li><li>Producer</li><li>Artist</li><li>Programmer</li><li>Tools Developer</li></ul>
+                </aside>
+
+                <!-- OVERVIEW -->
+                <section class="project-overview">
+                    <h2>Overview</h2>
+
+                    <p>
+                        I've always loved <em>The Battle Cats</em>: simple controls, real strategic depth.
+                        Fish Fighters started as a challenge: could I make a game like that from scratch,
+                        on my own C++ engine, without Unity or Unreal?
+                    </p>
+
+                    <p>
+                        Today it's a complete game: a 60-stage chapter, a dozen fish to unlock
+                        and evolve, bosses and special stages, an economy and a progression system,
+                        playable on PC and Android.
+                    </p>
+
+                    <p>
+                        Fish Fighters is the result of a workflow I built step by step.
+                        I designed the game, drew every creature and directed every system.
+                        To produce a complete game on my own, I combined AI tools with tools I made myself:
+                        FishEditor to build and balance stages, an importer that turns my drawings into
+                        game-ready sprite sheets, and in-game debug tools.
+                        Knowing how to use AI well (what to ask, how to check the result, how to fit it into
+                        a real pipeline) is what let me ship a polished, playable game.
+                    </p>
+
+                    <h2>Project Goals</h2>
+                    <ul>
+                        <li>Make a complete, finished game in the spirit of <em>The Battle Cats</em>.</li>
+                        <li>Build it on my own C++ engine, without Unity or Unreal.</li>
+                        <li>Drive all the content from data, edited in my own tools.</li>
+                        <li>Build a workflow (my tools + AI) that lets one person produce a full game.</li>
+                        <li>Ship it on PC and Android.</li>
+                    </ul>
+
+                    <h2>Play it</h2>
+                    <div class="play-box">
+                        <a class="btn btn-primary" href="https://najimandroid.itch.io/fish-fighters" target="_blank" rel="noopener">
+                            <!-- itch.io logo: Simple Icons (CC0) -->
+                            <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.130-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.950-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.950.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.950-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.950.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.950.794h-.16a2.787 2.787 0 0 1-1.950-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.920 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.070-2.030-.075-3.156-1.550-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.950-3.156 3.026-1.370-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.920-2.934zM12 12.714c-.002.002-2.140 1.964-2.523 2.662l1.400-.056v1.220c0 .056.560.033 1.123.007.562.026 1.124.050 1.124-.008v-1.220l1.400.055C14.138 14.677 12 12.713 12 12.713z"/></svg>
+                            Play on itch.io
+                        </a>
+                        <span class="platforms"><span class="badge">Windows</span><span class="badge">Android</span> free download</span>
+                    </div>
+                    <a class="btn btn-github" href="https://github.com/Najimandroid/Fish_Fighters" target="_blank" rel="noopener">
+                        <!-- GitHub logo: Simple Icons (CC0) -->
+                        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                        Source code on GitHub
+                    </a>
+                </section>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ========================= VIDEO ========================= -->
+        <section class="project-video">
+            <h2>Project Showcase</h2>
+            <div class="video-frame">
+                <!-- Trailer, hosted with the site for now. Once it is on YouTube, an embed can replace it. -->
+                <video controls preload="none" playsinline poster="assets/media/trailer_poster.webp">
+                    <source src="assets/media/trailer.mp4" type="video/mp4">
+                </video>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ========================= TOOLS ========================= -->
+        <section class="project-tools">
+            <h2>The Tools I Built</h2>
+            <p class="section-lead">
+                Making a full game alone means removing every slow, repetitive step.
+                These tools are what made Fish Fighters possible.
+            </p>
+
+            <article class="tool">
+                <div class="tool-media"><video src="assets/media/tool_editor.mp4" poster="assets/media/tool_editor_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="FishEditor: previewing a unit's animations, then editing a stage's enemy waves"></video></div>
+                <div class="tool-text">
+                    <h3>FishEditor</h3>
+                    <p>
+                        A standalone editor built on the same code as the game. I build and balance stages, waves,
+                        units, enemies and chapters in it, edit save files without playing, and rebuild and launch
+                        the game in one click. A validator checks the data the way the game will read it,
+                        so broken content never reaches a playtest.
+                    </p>
+                </div>
+            </article>
+
+            <article class="tool">
+                <div class="tool-media"><video src="assets/media/tool_importer.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Sprite importer: the drawing's layers become a sprite sheet, an icon and animation data, then the fish walks"></video></div>
+                <div class="tool-text">
+                    <h3>Sprite Importer</h3>
+                    <p>
+                        I draw every creature frame by frame in FireAlpaca. The importer reads the drawing file
+                        directly, lays the walk, knockback and attack frames out into a game-ready sprite sheet,
+                        generates the unit icon and fills in the animation data. A new creature goes from drawing
+                        to playable in a minute.
+                    </p>
+                </div>
+            </article>
+
+            <article class="tool">
+                <div class="tool-media"><video src="assets/media/tool_debug.mp4" poster="assets/media/tool_debug_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Debug tools: entity labels, attack ranges and the developer tools window during a battle"></video></div>
+                <div class="tool-text">
+                    <h3>In-Game Debug Tools</h3>
+                    <p>
+                        ImGui panels inside the game: an entity inspector, a spawner, a stage panel,
+                        a combat log, status and performance views, and on-screen overlays.
+                        Balancing a stage becomes a matter of seconds instead of replaying it.
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ========================= SKETCHBOOK ========================= -->
+        <section class="sketchbook">
+            <h2>Bonus: From My Sketchbook</h2>
+            <p class="section-lead">Pages I drew before and during development. Click one to see it in full.</p>
+            <div class="sketches">
+                <figure>
+                    <img src="assets/media/sketch_architecture.webp" alt="Notebook page: early architecture of the enemy class and its spawn data, with enemy doodles" loading="lazy">
+                    <figcaption>
+                        <b>The first architecture</b>
+                        How I first imagined an enemy (health, attack range and type, speed, knockback, foreswing and backswing)
+                        and the data of a spawned enemy (boss or not, amount, spawn start, respawn delay, layer, base health).
+                        Most of these fields are still in the game's data today.
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/media/sketch_snail_star.webp" alt="Notebook page: sketches of the Small Snail and Mr. Star" loading="lazy">
+                    <figcaption>
+                        <b>Small Snail and Mr. Star</b>
+                        The first sketches of two enemies that are now in the game. The note says it all: slow, tanky, hits hard.
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/media/sketch_brainstorm.webp" alt="Notebook page: brainstorm of enemy families, status effects and a stage" loading="lazy">
+                    <figcaption>
+                        <b>Brainstorm</b>
+                        Enemy families (crustaceans, molluscs, cnidarians, marine reptiles, mammals, echinoderms),
+                        status effects (paralysis, thorns, poison) and a first idea of a stage.
+                        Paralysis and thorns made it into the game.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ========================= TECHNICAL ========================= -->
+        <section class="project-technical">
+            <h2>Technical Breakdown</h2>
+
+            <details class="technical-section" open>
+                <summary>How the Game Works</summary>
+                <div class="technical-content">
+                    <p>
+                        The game and FishEditor share the same data code. Everything the player sees comes from
+                        JSON data and sprite sheets produced by my tools, read by a C++ engine that is the same
+                        on PC and Android.
+                    </p>
+
+                    <div class="arch">
+                        <div class="arch-lane">
+                            <span class="arch-label">Content</span>
+                            <div class="arch-box">Drawings<small>FireAlpaca .mdp</small></div>
+                            <div class="arch-arrow">➜</div>
+                            <div class="arch-box tool-made">Sprite importer<small>sheets, icons, frame data</small></div>
+                            <div class="arch-arrow">➜</div>
+                            <div class="arch-box tool-made">FishEditor<small>stages, units, enemies, chapters, saves, validator</small></div>
+                            <div class="arch-arrow">➜</div>
+                            <div class="arch-box data">Game data<small>JSON + sprite sheets</small></div>
+                        </div>
+                        <div class="arch-down">⬇</div>
+                        <div class="arch-lane">
+                            <span class="arch-label">Game</span>
+                            <div class="arch-box">DataLoader<small>JSON → data structs</small></div>
+                            <div class="arch-arrow">➜</div>
+                            <div class="arch-box">Stage<small>waves, rewards, background</small></div>
+                            <div class="arch-arrow">➜</div>
+                            <div class="arch-box">Battle entities<small>units &amp; enemies, one state machine</small></div>
+                            <div class="arch-arrow">➜</div>
+                            <div class="arch-box">Combat<small>damage, statuses, abilities</small></div>
+                        </div>
+                        <div class="arch-lane arch-side">
+                            <div class="arch-box">UI<small>60+ widgets, skin, rich text</small></div>
+                            <div class="arch-box">Audio<small>music loops, SFX, playlist</small></div>
+                            <div class="arch-box">Player data<small>saves, currencies, energy</small></div>
+                            <div class="arch-box tool-made">Debug tools<small>ImGui panels</small></div>
+                        </div>
+                        <div class="arch-down">⬇</div>
+                        <div class="arch-lane">
+                            <span class="arch-label">Ship</span>
+                            <div class="arch-box">Platform layer<small>what differs between PC and phone</small></div>
+                            <div class="arch-arrow">➜</div>
+                            <div class="arch-box data">Windows .exe</div>
+                            <div class="arch-box data">Android .apk</div>
+                        </div>
+                    </div>
+
+                    <p class="arch-legend"><span class="key tool-made"></span> tools I built <span class="key data"></span> outputs</p>
+                    <p>About 37,000 lines of C++ across 119 source files. The sections below go into the main systems.</p>
+                </div>
+            </details>
+
+            <details class="technical-section">
+                <summary>Project Architecture</summary>
+                <div class="technical-content">
+
+                    <p>
+                        From the beginning, Fish Fighters was designed as more than just a playable prototype.
+                        The main objective was to build a clean and maintainable C++ project, where each system
+                        has a clear responsibility and interacts with others in a predictable way.
+                    </p>
+
+                    <p>
+                        Instead of relying on a game engine, the project is structured around small,
+                        well-defined systems: entities, stages, UI, player data, and rendering.
+                        Each of these systems owns its data and exposes only what is necessary to the rest of the game.
+                    </p>
+
+                    <p>
+                        A strong emphasis was placed on data-driven design. Most gameplay content
+                        (units, enemies, stages, progression) is defined through JSON files rather than hardcoded values.
+                        This keeps the C++ code focused on logic and behavior, while balancing and content iteration
+                        happen at the data level.
+                    </p>
+
+                    <p>
+                        The architecture also favors simplicity over over-engineering.
+                        Systems communicate directly when needed, without complex messaging layers or heavy abstractions.
+                        This keeps the codebase easy to read, debug, and extend — especially important for a solo project.
+                    </p>
+
+                    <p>
+                        Overall, the project architecture reflects my initial goal:
+                        learning how to structure a real C++ game project from scratch,
+                        while keeping the code modular, readable, and reusable for future projects.
+                    </p>
+
+                </div>
+            </details>
+
+            <details class="technical-section">
+                <summary>Game Entities</summary>
+                <div class="technical-content">
+
+                    <p>
+                        One of my main goals was to avoid having separate classes for enemies and player units.
+                        In practice, they behave almost identically during battle and share most of their parameters.
+                        Maintaining two distinct class hierarchies would have meant duplicating a lot of logic.
+                    </p>
+
+                    <p>
+                        To solve this, I designed a single entity class capable of representing anything on the battlefield:
+                        <code>BattleEntity</code>. Player units and enemies are implemented as derived classes
+                        (<code>BattleUnit</code> and <code>BattleEnemy</code>), mainly to handle construction logic
+                        and small differences in their <code>update(float deltaTime)</code> behavior.
+                    </p>
+
+                    <h3>A Single Source of Truth: EntityData</h3>
+
+                    <p>
+                        Every entity is built from an <code>EntityData</code> structure loaded from a JSON file.
+                        This structure contains all the static parameters that define an entity’s behavior: health,
+                        attack damage, movement speed, texture path, etc.
+                    </p>
+
+                    <p>
+                        This data never changes at runtime. Instead, each <code>BattleEntity</code> holds a reference
+                        to its corresponding <code>EntityData</code>, retrieved through a unique UID.
+                        As a result, all entities of the same type share the same immutable data, which reduces memory
+                        usage and keeps behavior consistent.
+                    </p>
+
+                    <p>
+                        Dynamic values such as current health, magnification, or unit level are handled separately at
+                        runtime. This creates a clear separation between base stats and gameplay stats, which made the
+                        system easier to reason about and safer to extend.
+                    </p>
+
+                    <p>
+                        With this setup, adding a new unit or enemy only requires a new JSON entry.
+                        No additional C++ code is needed.
+                    </p>
+                </div>
+            </details>
+
+            <details class="technical-section">
+                <summary>Entities’ State Machine</summary>
+                <div class="technical-content">
+
+                    <p>
+                        Each <code>BattleEntity</code> in the game is controlled by its own <code>StateMachine</code>.
+                        The entity itself does not contain any complex behaviour logic: it only holds a reference to
+                        its state machine and delegates updates to it. This keeps the <code>BattleEntity</code> class
+                        small and focused on data rather than decision-making.
+                    </p>
+
+                    <h3>Why a State Machine?</h3>
+
+                    <p>
+                        This system was not part of my initial design. At first, I tried to handle all behaviour
+                        directly inside <code>BattleEntity::update()</code> using a large <code>switch</code> statement.
+                        Very quickly, this approach became hard to read and difficult to maintain. The update function
+                        kept growing, transitions were unclear, and I had to rely on hacks (including <code>goto</code>)
+                        just to make certain behaviours work correctly.
+                    </p>
+
+                    <p>
+                        This direction clearly went against my original goal of writing clean and modular code.
+                        To fix this, I decided to extract all behaviour logic into a dedicated <code>StateMachine</code>
+                        class.
+                    </p>
+
+                    <h3>StateMachine Design</h3>
+
+                    <p>
+                        The <code>StateMachine</code> owns exactly one active state at a time through a
+                        <code>std::unique_ptr&lt;BaseState&gt;</code>. Each <code>BattleEntity</code> creates its own
+                        state machine, which means states are never shared between entities.
+                    </p>
+
+                    <p>
+                        The state machine also keeps weak references to its owner (<code>BattleEntity</code>) and
+                        the current <code>Stage</code>. These references are stored as <code>std::weak_ptr</code>
+                        because the state machine should never control their lifetime; it only needs access to them
+                        to query information or trigger transitions.
+                    </p>
+
+                    <p>
+                        Every frame, the entity simply calls:
+                    </p>
+
+                    <pre><code>stateMachine->update_state(deltaTime);</code></pre>
+
+                    <p>
+                        The state machine then forwards the update to the currently active state.
+                    </p>
+
+                    <h3>States and Lifecycle</h3>
+
+                    <p>
+                        All states inherit from a common base class called <code>BaseState</code>.
+                        Each state follows the same simple lifecycle:
+                    </p>
+
+                    <ul>
+                        <li><code>enter()</code>: called once when the state becomes active.</li>
+                        <li><code>perform(float deltaTime)</code>: called every frame while the state is active.</li>
+                        <li><code>exit()</code>: called once when the state is replaced.</li>
+                    </ul>
+
+                    <p>
+                        This strict lifecycle made behaviour transitions much easier to reason about.
+                        There is no ambiguity about when a state starts or ends, and no state can accidentally
+                        leak logic into another one.
+                    </p>
+
+                    <p>
+                        The game currently uses five states:
+                        <code>IdleState</code>, <code>WalkState</code>, <code>AttackState</code>, <code>KnockbackState</code>
+                        and <code>DeadState</code>.
+                        Each state is small and focused on a single responsibility.
+                    </p>
+
+                    <h3>Example: IdleState</h3>
+
+                    <p>
+                        <code>IdleState</code> is a good example of how states are used in practice.
+                        Its job is simply to wait and evaluate the current situation.
+                        During its <code>perform()</code> call, it checks for nearby enemies, attack cooldowns,
+                        health conditions, and decides what the next state should be.
+                    </p>
+
+                    <p>
+                        Depending on the context, <code>IdleState</code> can trigger transitions such as:
+                    </p>
+
+                    <ul>
+                        <li>Switch to <code>AttackState</code> if an enemy is in range.</li>
+                        <li>Switch to <code>WalkState</code> if no target is available.</li>
+                        <li>Switch to <code>KnockbackState</code> if the entity takes a strong hit.</li>
+                        <li>Switch to <code>DeadState</code> if health reaches zero.</li>
+                    </ul>
+
+                    <p>
+                        Because all transitions go through the state machine, the flow of behaviour stays
+                        explicit and easy to debug. At any moment, I can know exactly what an entity is doing
+                        just by checking its active state.
+                    </p>
+
+                    <h3>Why this approach worked better</h3>
+
+                    <p>
+                        Moving behaviour logic out of <code>BattleEntity</code> and into a state machine
+                        drastically improved code readability. The entity update function became short again,
+                        states became easy to test in isolation, and adding new behaviour no longer required
+                        touching existing logic.
+                    </p>
+
+                    <p>
+                        This system also fits well with the rest of the architecture.
+                        Since behaviour is driven by <code>EntityData</code>, the same states can be reused
+                        for both enemies and player units without special cases.
+                        Overall, this was one of the most important refactors of the project and had a big
+                        impact on code quality.
+                    </p>
+
+                </div>
+            </details>
+
+            <details class="technical-section">
+                <summary>Stages, Waves & Rewards</summary>
+                <div class="technical-content">
+
+                    <p>
+                        Levels in Fish Fighters are fully data-driven. In the same way that entities are defined
+                        by <code>EntityData</code>, each level is described by a <code>StageData</code> structure
+                        loaded from a JSON file. This structure acts as a blueprint for the entire stage.
+                    </p>
+
+                    <p>
+                        <code>StageData</code> defines all the static rules of a level: enemy and unit limits,
+                        base health, battlefield length, background visuals, enemy waves, and rewards.
+                        At runtime, the <code>Stage</code> class is initialized from this data and uses it
+                        to control the flow of the level without hardcoded values.
+                    </p>
+
+                    <h3>Loading a Stage</h3>
+
+                    <p>
+                        All <code>StageData</code> instances are loaded by the <code>DataLoader</code> and stored
+                        using a unique UID. When a level is selected, the <code>Stage</code> simply requests
+                        the corresponding data and initializes itself accordingly: bases are spawned,
+                        limits are set, visuals are loaded, and enemy wave data is copied for runtime use.
+                    </p>
+
+                    <p>
+                        This design keeps the <code>Stage</code> class generic. Adding a new level only requires
+                        creating a new JSON entry; no gameplay code needs to be modified.
+                    </p>
+
+                    <h3>Enemy Waves with EnemyStageData</h3>
+
+                    <p>
+                        Enemy waves are handled through <code>EnemyStageData</code>.
+                        Each instance represents a single enemy type spawning during the stage.
+                        You can think of it as a small enemy spawner with its own rules and internal state.
+                    </p>
+
+                    <p>
+                        An <code>EnemyStageData</code> defines:
+                    </p>
+
+                    <ul>
+                        <li>Which enemy to spawn (via its EntityData UID).</li>
+                        <li>When spawning starts and how often enemies respawn.</li>
+                        <li>How many enemies should spawn (or infinite spawning).</li>
+                        <li>Optional conditions such as base health thresholds.</li>
+                        <li>Magnification values for enemy health and attack.</li>
+                        <li>Special flags like generating a boss shockwave on spawn or bypassing enemy limits.</li>
+                    </ul>
+
+                    <p>
+                        During <code>Stage::update()</code>, the stage iterates over all
+                        <code>EnemyStageData</code> objects every frame.
+                        Each one keeps track of its own timers and counters
+                        (<code>currentTimer</code>, <code>spawnedCount</code>, <code>hasStarted</code>).
+                    </p>
+
+                    <p>
+                        If all conditions are met — time elapsed, base health threshold reached,
+                        respawn timer ready, and spawn amount not exceeded — the stage spawns
+                        a new <code>BattleEnemy</code>.
+                        Because each wave manages its own runtime state, multiple waves can run
+                        simultaneously without complex control logic.
+                    </p>
+
+                    <p>
+                        This approach allows for unique level creation:
+                        early pressure, delayed enemies, infinite spawns, or late-stage bosses
+                        can all be created purely through data.
+                    </p>
+
+                    <h3>Rewards System</h3>
+
+                    <p>
+                        Each stage also defines a list of <code>RewardData</code>.
+                        These rewards are granted to the player when the enemy base is destroyed.
+                        A stage can give currency, unlock new units, or both.
+                    </p>
+
+                    <p>
+                        <code>RewardData</code> is intentionally simple.
+                        It only specifies the reward type and the associated value
+                        (amount of currency or unit UID).
+                        The <code>Stage</code> is responsible for detecting victory and
+                        passing these rewards to the player progression system.
+                    </p>
+
+                    <p>
+                        This keeps rewards flexible and easy to extend while avoiding any
+                        coupling between level logic and player data management.
+                        More details about how rewards are applied can be found in the next section.
+                    </p>
+
+                    <h3>Why this design works</h3>
+
+                    <p>
+                        By separating stage logic from stage data, level design becomes fast and safe.
+                        Enemy pacing, difficulty, and rewards can be adjusted by editing JSON files
+                        instead of recompiling the project.
+                    </p>
+
+                    <p>
+                        The <code>Stage</code> class remains a runtime orchestrator:
+                        it updates timers, checks conditions, spawns entities, and manages the battlefield.
+                        All decisions come from data, which keeps the codebase clean, modular,
+                        and aligned with the project’s original goals.
+                    </p>
+
+                </div>
+            </details>
+
+            <details class="technical-section">
+                <summary>Player Data & Progression</summary>
+                <div class="technical-content">
+
+                    <p>
+                        All player-related information is centralized in a single class called
+                        <code>PlayerData</code>. This class is responsible for storing everything
+                        that should persist between play sessions: owned units, upgrades,
+                        equipped units, currency, and overall progression.
+                    </p>
+
+                    <p>
+                        The goal was to have one clear source of truth for the player state,
+                        instead of spreading this logic across UI, gameplay, and menu systems.
+                        Any system that needs player information goes through <code>PlayerData</code>.
+                    </p>
+
+                    <h3>Units Management</h3>
+
+                    <p>
+                        <code>PlayerData</code> keeps track of all owned units using their UID.
+                        For each unit, it stores the current level and the active form.
+                        Units can also be equipped into one of ten slots, which directly
+                        defines what the player can deploy during a stage.
+                    </p>
+
+                    <p>
+                        Some units are unlocked as stage rewards but are not immediately usable.
+                        When this happens, the unit is added to a "waiting to be unlocked" list:
+                        the player has discovered the unit, but still needs to purchase it in the shop
+                        before being able to deploy it.
+                    </p>
+
+                    <p>
+                        This creates a clean separation between unlocking a unit through progression
+                        and actually obtaining it through gameplay economy, without introducing
+                        special-case logic in the unit or reward systems.
+                    </p>
+
+                    <h3>Currency</h3>
+
+                    <p>
+                        The game uses a single currency: shells.
+                        <code>PlayerData</code> handles all shell gains and spending,
+                        ensuring that currency logic stays centralized and consistent.
+                        This also makes it easy to add costs for upgrades, units, or future features.
+                    </p>
+
+                    <h3>Progression Tracking</h3>
+
+                    <p>
+                        Player progression is tracked through completed stages and chapters.
+                        When a stage is completed, <code>PlayerData</code> marks it as cleared
+                        and applies the rewards defined in the corresponding <code>StageData</code>.
+                    </p>
+
+                    <p>
+                        Chapters are handled in a similar way: entering a chapter updates
+                        the current chapter state, and completing all required stages marks
+                        the chapter as completed. This data is later used by the world map UI
+                        to determine what content is available.
+                    </p>
+
+                    <h3>Saving and Loading</h3>
+
+                    <p>
+                        All player data is serialized into a <code>player.json</code> file.
+                        The <code>DataLoader</code> loads this file when the game starts and
+                        writes it back to disk when the game closes.
+                    </p>
+
+                    <p>
+                        This allows the player to keep their progression, unlocked units,
+                        and currency even after quitting the game. I intentionally did not
+                        add any encryption or encoding layer: for a small personal project,
+                        readability and simplicity were more important than data protection.
+                    </p>
+
+                    <h3>Why this design works</h3>
+
+                    <p>
+                        Keeping all player-related data in a dedicated class makes the system
+                        easy to reason about and easy to extend. Adding a new progression feature
+                        usually means extending <code>PlayerData</code>, without touching gameplay
+                        or rendering code.
+                    </p>
+
+                    <p>
+                        Combined with the data-driven stage and entity systems, this approach
+                        results in a clean separation between gameplay logic and persistent data,
+                        which fits well with the overall architecture of the project.
+                    </p>
+
+                </div>
+            </details>
+
+            <details class="technical-section">
+                <summary>UI System</summary>
+                <div class="technical-content">
+
+                    <p>
+                        The UI system was built entirely from scratch with one main objective: stay simple while being flexible enough
+                        to cover every screen in the game. Even though the visuals are relatively minimal, I wanted a system that
+                        would be easy to extend, easy to reuse, and quick to work with.
+                    </p>
+
+                    <h4>Overall Architecture</h4>
+
+                    <p>
+                        The system is centered around a single <code>UIManager</code> that owns and updates all active UI elements.
+                        Its role is to:
+                    </p>
+
+                    <p>
+                        • Create and destroy UI layouts depending on the current screen<br>
+                        • Update and render every UI element<br>
+                        • Forward input events to the relevant widgets<br>
+                        • Act as the bridge between UI and game systems
+                    </p>
+
+                    <p>
+                        Each menu or screen (fish tank, upgrades, equip menu, battle HUD, victory/defeat screens) is generated
+                        through a dedicated <code>generate_...()</code> function. Switching menus simply means clearing the current
+                        elements and creating a new layout.
+                    </p>
+
+                    <h4>UIElement Base Class</h4>
+
+                    <p>
+                        All UI widgets inherit from a common base class called <code>UIElement</code>. This class defines the shared
+                        behavior every widget needs:
+                    </p>
+
+                    <p>
+                        • Position and size<br>
+                        • Visibility<br>
+                        • Update and render methods<br>
+                        • Optional input handling<br>
+                        • Screen-space or world-space rendering
+                    </p>
+
+                    <p>
+                        This keeps the UIManager completely agnostic of widget types. It simply updates, renders, and dispatches
+                        events to whatever elements are currently active.
+                    </p>
+
+                    <h4>Reusable Widget Building Blocks</h4>
+
+                    <p>
+                        To avoid rewriting the same logic over and over, I created a small set of reusable widget types derived
+                        from <code>UIElement</code>:
+                    </p>
+
+                    <p>
+                        • <strong>UIButtonElement</strong>: handles mouse interaction and click callbacks<br>
+                        • <strong>UITextElement</strong>: displays dynamic text values<br>
+                        • <strong>UITextureElement</strong>: renders images and icons
+                    </p>
+
+                    <p>
+                        These classes encapsulate common behavior such as click detection, text centering, or texture scaling.
+                        More specific widgets can then be created by composition or inheritance without reimplementing logic.
+                    </p>
+
+                    <p>
+                        For example, creating a new button never requires rewriting input detection. I only need to instantiate
+                        a <code>UIButtonElement</code>, configure its visuals, and attach a callback.
+                    </p>
+
+                    <h4>Input Handling</h4>
+
+                    <p>
+                        Input events are forwarded by the UIManager to all active UI elements. Each widget decides whether it
+                        cares about the event or not.
+                    </p>
+
+                    <p>
+                        This keeps the input system simple and avoids complex propagation rules. Widgets that do not require
+                        interaction simply ignore events, while buttons or interactive elements react only to relevant inputs.
+                    </p>
+
+                    <h4>World-space & Screen-space UI</h4>
+
+                    <p>
+                        The system supports both screen-space UI (menus, HUD) and world-space UI (elements attached to the game
+                        world, such as base health indicators).
+                    </p>
+
+                    <p>
+                        This is handled through a simple flag on each <code>UIElement</code>. During rendering, the UIManager
+                        switches between the UI camera and the world camera accordingly.
+                    </p>
+
+                    <h4>Why This System Worked Well</h4>
+
+                    <p>
+                        The final result is a modular and efficient UI framework that was easy to work with throughout development.
+                        Creating a new menu usually meant adding a single <code>generate_...()</code> function and assembling widgets
+                        like building blocks.
+                    </p>
+
+                    <p>
+                        I was able to reuse this exact system during a game jam. In less than an hour, I had a fully functional UI
+                        for a new SFML project, which confirmed that the design was not tied to this game specifically.
+                    </p>
+
+                    <p>
+                        Building this UI system from scratch helped me understand the trade-offs behind engine UI frameworks and
+                        showed me that, for small projects, a simple and well-structured solution is often more productive than
+                        a heavy abstraction layer.
+                    </p>
+
+                </div>
+            </details>
+
+            <details class="technical-section">
+                <summary>Debug Tools</summary>
+                <div class="technical-content">
+
+                    <p>
+                        To help with development and iteration, I integrated a small set of debug tools using
+                        <strong>ImGui</strong>. These tools are strictly available in <strong>Debug mode</strong>
+                        and are completely disabled in Release builds, meaning the game can be played normally
+                        without any debug interface.
+                    </p>
+
+                    <p>
+                        The goal was not to build a full editor, but rather a practical set of utilities that
+                        allow testing gameplay systems quickly without modifying code or restarting the game.
+                    </p>
+
+                    <h4>Current Features</h4>
+
+                    <p>
+                        At the moment, the debug UI provides:
+                    </p>
+
+                    <p>
+                        • Real-time performance information (FPS, delta time)<br>
+                        • Game pause and frame-by-frame stepping<br>
+                        • Quick level loading by stage ID<br>
+                        • Live modification of player data (such as granting currency)<br>
+                        • Manual spawning of units and enemies with configurable parameters
+                    </p>
+
+                    <p>
+                        Enemy spawning tools allow adjusting magnification values (HP and attack),
+                        forcing layers, bypassing enemy limits, and spawning boss variants.
+                        This makes it possible to stress-test combat scenarios instantly.
+                    </p>
+
+                    <h4>Debug-Only by Design</h4>
+
+                    <p>
+                        The entire system is wrapped behind a compile-time flag (<code>DEBUG_MODE</code>).
+                        This keeps debug code isolated from production logic and ensures there is no runtime
+                        overhead or accidental exposure in the final build.
+                    </p>
+
+                    <h4>Why This Matters</h4>
+
+                    <p>
+                        Having these tools dramatically speeds up iteration. Features can be tested in isolation,
+                        edge cases can be reproduced easily, and balance tweaks can be evaluated without
+                        awkward code hacks or temporary logic.
+                    </p>
+
+                    <p>
+                        Although the debug system is still evolving, it already proved invaluable during development.
+                        More tools will be added over time as new systems require inspection or control, but even in its
+                        current state, it plays a key role in maintaining a fast and comfortable development workflow.
+                    </p>
+
+                </div>
+            </details>
+
+            <details class="technical-section">
+                <summary>What I Learned</summary>
+                <div class="technical-content">
+
+                    <p>
+                        This project taught me far more than just how to make a game.
+                        While I had already worked on fairly ambitious school projects,
+                        this was the first time I tackled a project of this scale entirely on my own.
+                        Designing, implementing, and maintaining every system myself
+                        gave me a much deeper understanding of how a complete C++ codebase comes together.
+                    </p>
+
+                    <p>
+                        One of the biggest lessons was project architecture.
+                        I learned how important clear responsibilities, modular systems,
+                        and consistent design choices are when a codebase starts to grow.
+                        Many problems I encountered were not gameplay issues, but structural ones,
+                        and solving them pushed me to rethink how I organized my code.
+                    </p>
+
+                    <p>
+                        I also learned how to store and manage game data properly.
+                        Using JSON files for units, stages, and player progression helped me separate
+                        data from logic and made iteration much faster and cleaner.
+                        This approach completely changed how I think about scalability and maintainability.
+                    </p>
+
+                    <p>
+                        From a C++ perspective, this project was an excellent training ground.
+                        Working with smart pointers, ownership rules, and system boundaries
+                        made me much more aware of memory management and design trade-offs.
+                        I can clearly feel a difference in technical maturity between the start
+                        and the end of the project.
+                    </p>
+
+                    <p>
+                        The code is not perfect, and it was never meant to be.
+                        What matters most is that it represents a solid learning experience
+                        and a strong foundation for future projects.
+                        I am genuinely proud of the result and feel ready to take on
+                        more ambitious challenges moving forward.
+                    </p>
+
+                </div>
+            </details>
+        </section>
+    </main>
+
+    <!-- Seabed: creatures walk along the bottom. The ground is a placeholder for a hand-drawn strip. -->
+    <footer class="seabed">
+        <canvas id="seabed" aria-hidden="true"></canvas>
+        <div class="seabed-ground" aria-hidden="true"></div>
+        <p class="foot">© Najim Bakkali 2026</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="ocean.js"></script>
+    <script src="page.js"></script>
+</body>
+</html>

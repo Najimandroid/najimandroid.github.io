@@ -1,0 +1,637 @@
+/* Fish Fighters page mockup: the original page structure, dressed in a dark underwater theme.
+   Palette taken from the game's own icons (pearl, shell, energy, yellow buttons). */
+
+@font-face {
+    font-family: "MPLUS Rounded";
+    src: url("assets/fonts/MPLUSRounded1c-Black.ttf") format("truetype");
+    font-weight: 900;
+    font-display: swap;
+}
+
+:root {
+    --abyss: #050d18;
+    --deep: #0a1729;
+    --panel: rgba(9, 20, 36, 0.95);
+    --panel-2: #0f2240;
+    --line: #1d3a60;
+    --text: #e7f0fb;
+    --muted: #9db2cb;
+    --gold: #ffc23d;
+    --coral: #ff8a78;
+    --aqua: #6fd6f5;
+    --kelp: #7fd88f;
+    --column: 1000px;
+    --radius: 16px;
+    --title: "MPLUS Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    color: var(--text);
+    font: 17px/1.7 "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: linear-gradient(180deg, #0c1f38 0%, var(--deep) 35%, var(--abyss) 100%) fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ---------- living background ---------- */
+#ocean {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* above the rocks: the fish swim in front of them (the content column, later in the page, stays on top) */
+}
+
+.rays {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(100deg, transparent 20%, rgba(111, 214, 245, 0.05) 24%, transparent 30%),
+        linear-gradient(80deg, transparent 62%, rgba(111, 214, 245, 0.04) 67%, transparent 73%),
+        radial-gradient(ellipse 80% 40% at 50% -5%, rgba(111, 214, 245, 0.12), transparent 70%);
+    animation: sway 14s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+    from { transform: translateX(-2%); }
+    to { transform: translateX(2%); }
+}
+
+/* Rocks drawn by hand (assets/bg/side_rocks.png, 300x500), standing in the margins at the bottom of the screen,
+   towards the outer edges. Darkened (but opaque) so they sit back in the water; the fish swim in front of them.
+   At the end of the page, page.js lifts them onto the sand, their foot buried behind the seabed. The right side is mirrored. */
+.side {
+    position: fixed;
+    bottom: 0;
+    width: 440px;
+    height: 520px;
+    max-height: 70vh;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("assets/bg/side_rocks.png"), url("assets/bg/side_rocks.png");
+    background-repeat: no-repeat;
+    background-size: auto 100%, auto 58%;
+    background-position: -50px bottom, 160px bottom;
+    filter: brightness(0.45) saturate(0.75);
+}
+
+.side-left { left: 0; }
+.side-right { right: 0; transform: scaleX(-1); }
+
+/* ---------- nav ---------- */
+.topnav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: var(--column);
+    margin: 0 auto;
+    padding: 14px 28px;
+    background: rgba(5, 13, 24, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.brand {
+    font-family: var(--title);
+    font-weight: 900;
+    font-size: 1.3rem;
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.links { display: flex; gap: 28px; }
+
+.links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    padding-bottom: 3px;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s;
+}
+
+.links a:hover { color: var(--text); }
+.links a.active { color: var(--text); border-bottom-color: var(--gold); }
+
+/* ---------- column: content on an opaque panel, creatures stay in the margins ---------- */
+.column {
+    position: relative;
+    z-index: 1;
+    max-width: var(--column);
+    margin: 0 auto;
+    padding: 30px 48px 70px;
+    background: var(--panel);
+    box-shadow: 0 0 80px 30px rgba(5, 13, 24, 0.55);
+}
+
+h1, h2, h3, summary { font-family: var(--title); font-weight: 900; line-height: 1.2; }
+
+h2 { font-size: 1.8rem; margin: 0 0 18px; }
+
+h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 5px;
+    margin-top: 10px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--coral));
+}
+
+.section-divider {
+    border: none;
+    height: 1px;
+    margin: 70px 0;
+    background: linear-gradient(90deg, transparent, var(--line), transparent);
+}
+
+.section-lead { color: var(--muted); margin: -4px 0 26px; }
+
+a { color: var(--aqua); }
+
+/* ---------- header ---------- */
+.project-title {
+    margin: 20px 0 6px;
+    text-align: center;
+    font-size: clamp(2.6rem, 6vw, 3.8rem);
+    color: #fff;
+    text-shadow: 0 4px 0 #0b3a66, 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.project-subtitle {
+    margin: 0 0 30px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+/* ---------- gallery ---------- */
+.gallery { outline: none; }
+
+.gallery-main {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid var(--line);
+    background: #000;
+}
+
+.gallery-main img { width: 100%; height: 100%; object-fit: contain; display: block; cursor: zoom-in; }
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    background: rgba(5, 13, 24, 0.7);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s, background 0.2s;
+}
+
+.gallery:hover .gallery-arrow, .gallery:focus-within .gallery-arrow { opacity: 1; }
+.gallery-arrow:hover { background: rgba(5, 13, 24, 0.95); }
+.gallery-arrow.prev { left: 12px; }
+.gallery-arrow.next { right: 12px; }
+
+.gallery-thumbs {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.gallery-thumbs img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity 0.15s, border-color 0.15s;
+}
+
+.gallery-thumbs img:hover { opacity: 0.9; }
+.gallery-thumbs img.active { opacity: 1; border-color: var(--gold); }
+
+/* ---------- info layout ---------- */
+.project-info-layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 44px;
+    margin-top: 44px;
+}
+
+.project-sidebar {
+    align-self: start;
+    position: sticky;
+    top: 90px;
+    padding: 22px 22px 8px;
+    border-radius: var(--radius);
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+}
+
+.project-sidebar h3 {
+    margin: 0 0 2px;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--aqua);
+}
+
+.project-sidebar p { margin: 0 0 18px; font-size: 0.97rem; color: #d8e4f2; line-height: 1.45; }
+.project-sidebar p + .tags { margin-top: -12px; }
+.project-sidebar .dim { color: var(--muted); font-size: 0.88rem; }
+
+/* Short values as pills: never broken in the middle */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    margin: 4px 0 18px;
+    list-style: none;
+}
+
+.tags li {
+    white-space: nowrap;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--deep);
+    border: 1px solid var(--line);
+    font-size: 0.86rem;
+    color: #d8e4f2;
+}
+
+.tags.mine li { border-color: var(--gold); color: var(--gold); }
+
+.tags li:has(.ico) { display: inline-flex; align-items: center; gap: 6px; padding-left: 8px; }
+.tags .ico { width: 14px; height: 14px; fill: var(--aqua); flex: none; }
+
+/* Roles: one per line */
+.lines { padding: 0; margin: 2px 0 18px; list-style: none; }
+.lines li { font-size: 0.97rem; color: #d8e4f2; line-height: 1.6; white-space: nowrap; }
+.lines li::before { content: "•"; color: var(--gold); margin-right: 8px; }
+
+.project-overview p { color: #d8e4f2; }
+.project-overview h2 { margin-top: 36px; }
+.project-overview h2:first-child { margin-top: 0; }
+.project-overview ul { padding-left: 20px; color: #d8e4f2; }
+.project-overview li { margin-bottom: 4px; }
+.project-overview li::marker { color: var(--gold); }
+
+/* ---------- play box ---------- */
+.play-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    border-radius: var(--radius);
+    background: radial-gradient(ellipse at 0% 50%, rgba(255, 194, 61, 0.12), transparent 60%), var(--panel-2);
+    border: 2px solid var(--line);
+}
+
+.platforms { color: var(--muted); font-size: 0.92rem; }
+
+.badge {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--deep);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: var(--panel-2);
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.btn:hover { transform: translateY(-2px); border-color: var(--aqua); }
+
+.btn .logo { width: 22px; height: 22px; flex: none; fill: currentColor; }
+.btn-github:hover { border-color: #fff; }
+
+/* Chunky "game button", like the yellow buttons in the game UI */
+.btn-primary {
+    background: linear-gradient(180deg, #ffd768, var(--gold));
+    border-color: #e19a10;
+    color: #3a2300;
+    font-family: var(--title);
+    font-size: 1.05rem;
+    box-shadow: 0 5px 0 #b97a06;
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #b97a06; border-color: #e19a10; }
+.btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #b97a06; }
+
+/* ---------- video ---------- */
+.video-frame {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid var(--line);
+    background: #000;
+}
+
+.video-frame iframe, .video-frame video { width: 100%; height: 100%; border: 0; display: block; }
+
+/* ---------- tools ---------- */
+.tool {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: center;
+    margin-bottom: 34px;
+}
+
+.tool:nth-of-type(even) .tool-media { order: 2; }
+
+.tool-media {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius);
+    border: 2px dashed var(--line);
+    background: var(--panel-2);
+    color: var(--muted);
+    font-size: 0.9rem;
+    overflow: hidden;
+}
+
+.tool-media img, .tool-media video { width: 100%; height: 100%; object-fit: cover; }
+.tool-media:has(img), .tool-media:has(video) { border-style: solid; cursor: zoom-in; background: #08162a; }
+.tool-media img, .tool-media video { object-fit: contain; }
+
+/* Lightbox: click a tool image to see it full size (page.js) */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4vh 4vw;
+    background: rgba(3, 8, 16, 0.92);
+    cursor: zoom-out;
+}
+
+/* Sized against the viewport so the whole image always fits, centred */
+.lightbox img,
+.lightbox video {
+    max-width: 92vw;
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+}
+
+body.no-scroll { overflow: hidden; }
+.tool h3 { margin: 0 0 8px; font-size: 1.35rem; color: var(--gold); }
+.tool p { margin: 0; color: #d8e4f2; }
+
+/* ---------- sketchbook ---------- */
+.sketches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.sketches figure { margin: 0; }
+
+.sketches img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #f4f1e8;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    cursor: zoom-in;
+    transition: transform 0.2s;
+}
+
+.sketches figure:nth-child(1) img { transform: rotate(-2deg); }
+.sketches figure:nth-child(2) img { transform: rotate(1.5deg); }
+.sketches figure:nth-child(3) img { transform: rotate(-1deg); }
+.sketches img:hover { transform: rotate(0) scale(1.03); }
+
+.sketches figcaption { margin-top: 14px; color: #cddaea; font-size: 0.92rem; line-height: 1.5; }
+.sketches figcaption b { display: block; margin-bottom: 4px; font-family: var(--title); font-size: 1.1rem; color: var(--gold); }
+
+/* ---------- technical breakdown ---------- */
+.technical-section {
+    margin: 12px 0;
+    border-radius: var(--radius);
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+}
+
+.technical-section summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    font-size: 1.12rem;
+}
+
+.technical-section summary::-webkit-details-marker { display: none; }
+
+.technical-section summary::after {
+    content: "▸";
+    color: var(--gold);
+    transition: transform 0.2s;
+}
+
+.technical-section[open] summary::after { transform: rotate(90deg); }
+.technical-section summary:hover { color: var(--gold); }
+
+.technical-content {
+    padding: 0 22px 18px;
+    color: #cddaea;
+    line-height: 1.65;
+}
+
+.technical-content h3 { font-size: 1.1rem; color: var(--text); margin: 26px 0 8px; }
+.technical-content a { color: var(--aqua); }
+
+code {
+    color: #ffd27a;
+    background: #08162a;
+    padding: 2px 5px;
+    border-radius: 5px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+}
+
+pre {
+    overflow-x: auto;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #08162a;
+    border: 1px solid var(--line);
+}
+
+pre code { padding: 0; background: none; }
+
+/* ---------- architecture diagram ---------- */
+.arch {
+    margin: 22px 0 10px;
+    padding: 18px;
+    border-radius: 14px;
+    background: #08162a;
+    border: 1px solid var(--line);
+}
+
+.arch-lane {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.arch-label {
+    flex: 0 0 64px;
+    align-self: center;
+    font: 900 0.75rem/1 var(--title);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.arch-side { padding-left: 72px; margin-top: 8px; }
+
+.arch-box {
+    flex: 1 1 0;
+    min-width: 110px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+
+.arch-box small { display: block; margin-top: 3px; font-weight: 400; color: var(--muted); font-size: 0.78rem; }
+.arch-box.tool-made { border-color: var(--gold); box-shadow: inset 0 3px 0 var(--gold); }
+.arch-box.data { border-color: var(--aqua); }
+
+.arch-arrow { align-self: center; color: var(--gold); }
+.arch-down { padding-left: 72px; margin: 6px 0; color: var(--gold); }
+
+.arch-legend { font-size: 0.85rem; color: var(--muted); }
+
+.key {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin: 0 4px 0 10px;
+    border-radius: 3px;
+    vertical-align: -1px;
+    border: 2px solid var(--gold);
+}
+
+.key:first-child { margin-left: 0; }
+.key.data { border-color: var(--aqua); }
+
+/* ---------- seabed footer ---------- */
+.seabed {
+    position: relative;
+    z-index: 2;
+    height: 260px;
+    margin-top: -40px;
+}
+
+#seabed {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Ground: the hand-drawn strip (assets/bg/seabed.png, 3840x440 drawn = 1920x220 shown, tiles horizontally).
+   The gradients below are a placeholder and show while the drawing does not exist yet. */
+.seabed-ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 220px;
+    background:
+        url("assets/bg/seabed.png") repeat-x left bottom / auto 220px,
+        radial-gradient(ellipse 18% 30% at 12% 100%, #12263f 98%, transparent 100%),
+        radial-gradient(ellipse 25% 27% at 48% 105%, #0f2238 98%, transparent 100%),
+        radial-gradient(ellipse 20% 35% at 85% 100%, #12263f 98%, transparent 100%),
+        linear-gradient(180deg, transparent 70%, #0b1a2c 70.5%);
+}
+
+.foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    z-index: 2;
+    margin: 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1200px) {
+    .side { display: none; } /* margins too thin for decorations */
+}
+
+@media (max-width: 860px) {
+    .column { padding: 20px 20px 50px; }
+    .project-info-layout { grid-template-columns: 1fr; gap: 28px; }
+    .project-sidebar { position: static; }
+    .tool { grid-template-columns: 1fr; }
+    .gallery-thumbs { grid-template-columns: repeat(4, 1fr); }
+    .sketches { grid-template-columns: 1fr; }
+    .tool:nth-of-type(even) .tool-media { order: 0; }
+    .arch-label { flex-basis: 100%; }
+    .arch-side, .arch-down { padding-left: 0; }
+    .arch-arrow { display: none; }
+    .links { gap: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rays { animation: none; }
+    * { transition: none !important; scroll-behavior: auto; }
+}

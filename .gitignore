@@ -417,3 +417,6 @@ FodyWeavers.xsd
 
 ### VisualStudio Patch ###
 # Additional files built by Visual Studio
+
+# Raw capture footage and save backups (not part of the site)
+captures/

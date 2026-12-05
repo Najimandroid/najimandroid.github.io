@@ -1,0 +1,256 @@
+﻿// Generated from Fish Fighters game_data (units.json, enemies.json). Do not edit by hand.
+window.FF_CREATURES = [
+    {
+        "kind":  "fish",
+        "name":  "Fish",
+        "file":  "assets/sprites/fish_sheet.png",
+        "frames":  11,
+        "kb":  4,
+        "fw":  300,
+        "fh":  150,
+        "speed":  8,
+        "desc":  "Just a normal fish.\nCheap, quick to send and always ready: a wall of Fish keeps the enemies busy while the stronger fish do the damage."
+    },
+    {
+        "kind":  "fish",
+        "name":  "Frogfish",
+        "file":  "assets/sprites/fishEvo_sheet.png",
+        "frames":  11,
+        "kb":  4,
+        "fw":  300,
+        "fh":  150,
+        "speed":  10,
+        "desc":  "He really looks like a frog.\nI don\u0027t know why though.\nTougher than a Fish and with a much longer reach, for the same price."
+    },
+    {
+        "kind":  "fish",
+        "name":  "Chomper",
+        "file":  "assets/sprites/chomper_sheet.png",
+        "frames":  10,
+        "kb":  4,
+        "fw":  400,
+        "fh":  200,
+        "speed":  3,
+        "desc":  "He is a hungry boy.\nHe loves biting everything he comes across\nto see if they are edible!\nSlow, but his bite hurts: send him behind a few Fish."
+    },
+    {
+        "kind":  "fish",
+        "name":  "Metal Jaw",
+        "file":  "assets/sprites/metaljaw_sheet.png",
+        "frames":  10,
+        "kb":  4,
+        "fw":  400,
+        "fh":  200,
+        "speed":  6,
+        "desc":  "He was so hungry he ended up breaking his jaw...\nBut no worries, it has been replaced by a metal one!\nHe is now more resistant and hits harder!\n[Area attack]"
+    },
+    {
+        "kind":  "fish",
+        "name":  "Sardine",
+        "file":  "assets/sprites/sardine_sheet.png",
+        "frames":  5,
+        "kb":  4,
+        "fw":  200,
+        "fh":  100,
+        "speed":  25,
+        "desc":  "Smoll fish.\nSo fast and so cheap! It can\u0027t hurt anyone, but the enemies stop to deal with it: perfect to buy some time."
+    },
+    {
+        "kind":  "fish",
+        "name":  "Shrimp Fish",
+        "file":  "assets/sprites/shrimpfish_sheet.png",
+        "frames":  5,
+        "kb":  4,
+        "fw":  200,
+        "fh":  100,
+        "speed":  35,
+        "desc":  "Smoll fish..? Or shrimp..? I\u0027m confused..\nEven faster, and much tougher: the enemies waste even more time on it."
+    },
+    {
+        "kind":  "fish",
+        "name":  "Big Teeth",
+        "file":  "assets/sprites/tiggerfishSheet.png",
+        "frames":  13,
+        "kb":  8,
+        "fw":  300,
+        "fh":  150,
+        "speed":  6,
+        "desc":  "His big teeth are perfect to break hard shells.\nDeals extra damage to Shelled enemies: send him when the snails and clams show up."
+    },
+    {
+        "kind":  "fish",
+        "name":  "Gunfish",
+        "file":  "assets/sprites/gunfish.png",
+        "frames":  14,
+        "kb":  6,
+        "fw":  300,
+        "fh":  100,
+        "speed":  2,
+        "desc":  "He spits water bubbles out!\nHe hits from far away, and each bubble hits every enemy in the area.\nVery fragile: keep him behind the others."
+    },
+    {
+        "kind":  "fish",
+        "name":  "Canonfish",
+        "file":  "assets/sprites/gunfishEvo.png",
+        "frames":  11,
+        "kb":  4,
+        "fw":  300,
+        "fh":  100,
+        "speed":  3,
+        "desc":  "He was initially developped as a war weapon.\nBut he escaped and now lives in the ocean\nusing his canon to hunt jellyfish.\nLong range area attack."
+    },
+    {
+        "kind":  "fish",
+        "name":  "Clownfish",
+        "file":  "assets/sprites/clownfishSheet.png",
+        "frames":  20,
+        "kb":  4,
+        "fw":  300,
+        "fh":  100,
+        "speed":  7,
+        "desc":  "Always wanted to be a comedian.\nBut his jokes were so lame he had to give up.\nNow telling bad jokes to enemies to weaken them...\nAny enemy he hits deals half damage for a few seconds."
+    },
+    {
+        "kind":  "fish",
+        "name":  "Pufferfish",
+        "file":  "assets/sprites/pufferfishSheet_3.png",
+        "frames":  15,
+        "kb":  4,
+        "fw":  200,
+        "fh":  100,
+        "speed":  10,
+        "desc":  "He looks harmless... until you poke him.\nThen he puffs up into a ball of spikes!\nEvery enemy that hits him gets stung back."
+    },
+    {
+        "kind":  "fish",
+        "name":  "Catfish",
+        "file":  "assets/sprites/catfish_sheet.png",
+        "frames":  15,
+        "kb":  6,
+        "fw":  400,
+        "fh":  200,
+        "speed":  3,
+        "desc":  ""
+    },
+    {
+        "kind":  "enemy",
+        "name":  "Shrimp",
+        "file":  "assets/sprites/small_shrimp_sheet.png",
+        "frames":  7,
+        "kb":  2,
+        "fw":  400,
+        "fh":  200,
+        "speed":  10,
+        "desc":  "Just a normal shrimp.\nWeak alone, but they keep coming, again and again."
+    },
+    {
+        "kind":  "enemy",
+        "name":  "Crab",
+        "file":  "assets/sprites/crab_sheet.png",
+        "frames":  14,
+        "kb":  4,
+        "fw":  400,
+        "fh":  400,
+        "speed":  4,
+        "desc":  "A mean crab.\nHuge claws, a lot of health and a long reach: one pinch can sweep a whole row of fish."
+    },
+    {
+        "kind":  "enemy",
+        "name":  "Small Snail",
+        "file":  "assets/sprites/small_snail_sheet.png",
+        "frames":  12,
+        "kb":  2,
+        "fw":  400,
+        "fh":  200,
+        "speed":  3,
+        "desc":  "A very cute and innocent snail..?\nIts shell soaks up an enormous amount of damage. Bring fish strong against Shelled enemies."
+    },
+    {
+        "kind":  "enemy",
+        "name":  "Mr. Star",
+        "file":  "assets/sprites/star_sheet(small).png",
+        "frames":  13,
+        "kb":  4,
+        "fw":  300,
+        "fh":  150,
+        "speed":  7,
+        "desc":  "A star of the ocean! His fame made him go crazy.\nHe rushes in and hits hard for his size."
+    },
+    {
+        "kind":  "enemy",
+        "name":  "Baby Crab",
+        "file":  "assets/sprites/small_crab_sheet.png",
+        "frames":  6,
+        "kb":  2,
+        "fw":  400,
+        "fh":  200,
+        "speed":  9,
+        "desc":  "Baby crab pi-pi-pipi-pi-pinch!\nSmall but quick, and its pinch already reaches past the first fish."
+    },
+    {
+        "kind":  "enemy",
+        "name":  "Small Clam",
+        "file":  "assets/sprites/clam_sheet.png",
+        "frames":  10,
+        "kb":  6,
+        "fw":  200,
+        "fh":  100,
+        "speed":  2,
+        "desc":  "Small but dangerous!\nSlow and sturdy, it snaps at anything that comes too close."
+    },
+    {
+        "kind":  "enemy",
+        "name":  "Jellyfish",
+        "file":  "assets/sprites/jellyfishSheet.png",
+        "frames":  16,
+        "kb":  8,
+        "fw":  200,
+        "fh":  200,
+        "speed":  5,
+        "desc":  "He loves electro music.\nHis zaps reach far, and they can paralyze your fish for a moment."
+    },
+    {
+        "kind":  "enemy",
+        "name":  "Hermit",
+        "file":  "assets/sprites/hermitsheet_5.png",
+        "frames":  16,
+        "kb":  9,
+        "fw":  200,
+        "fh":  100,
+        "speed":  4,
+        "desc":  "His hard shell helps him protect from attacks.\nBoth Shelled and Crustacean: fish strong against either one make short work of him."
+    },
+    {
+        "kind":  "enemy",
+        "name":  "Armored Shrimp",
+        "file":  "assets/sprites/armoredshrimp_sheet.png",
+        "frames":  10,
+        "kb":  4,
+        "fw":  200,
+        "fh":  200,
+        "speed":  6,
+        "desc":  "A shrimp that got tired of being the snack.\nIts armor takes a lot of hits, and its pinch hurts more than its little cousins\u0027."
+    },
+    {
+        "kind":  "enemy",
+        "name":  "Urchin",
+        "file":  "assets/sprites/urchin_sheet.png",
+        "frames":  14,
+        "kb":  8,
+        "fw":  300,
+        "fh":  300,
+        "speed":  1.5,
+        "desc":  "A ball of spines rolling along the seabed, very, very slowly.\nEvery fish that hits it gets pricked: a few big hits hurt less than many small ones."
+    },
+    {
+        "kind":  "enemy",
+        "name":  "Big Clam",
+        "file":  "assets/sprites/bigclam_sheet.png",
+        "frames":  10,
+        "kb":  6,
+        "fw":  200,
+        "fh":  200,
+        "speed":  1.5,
+        "desc":  "The small clams\u0027 big sister, and she\u0027s very protective.\nA slow wall of shell with a bite to match: bring fish strong against Shelled enemies."
+    }
+];
