@@ -4,35 +4,70 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Najim Bakkali</title>
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="description" content="Games and tools by Najim Bakkali: a tower-defense on his own C++ engine, a prize-winning Unity game jam, Unity and Unreal prototypes.">
+    <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+    <!-- Icons. Brand logos (C++, SFML, Android, Unity) from Simple Icons (CC0) or the project pages;
+         the others are simple pictograms drawn for this site. -->
+    <svg style="display:none" aria-hidden="true">
+        <symbol fill="currentColor" id="i-cpp" viewBox="0 0 24 24"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.560 3.560 0 008.444 12 3.560 3.560 0 0012 15.555a3.570 3.570 0 003.080-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.110-6.715h-.790v.790h-.790v-.790h-.790v-.790h.790v-.790h.790v.790h.790zm2.962 0h-.790v.790h-.790v-.790h-.790v-.790h.790v-.790h.790v.790h.790z"/></symbol>
+        <symbol fill="currentColor" id="i-sfml" viewBox="0 0 24 24"><path d="M12.187.3336C11.1144.312 9.8776.863 7.9587 2.241L3.162 5.7258C.252 7.8401-.839 8.5272.6917 13.3288l1.8322 5.639c1.1115 3.4208 1.4278 4.6711 6.4675 4.6991H14.92c3.5969 0 4.884.085 6.4678-4.6991l1.8319-5.639c1.1115-3.421 1.5903-4.618-2.4703-7.603L15.953 2.241h-.0004C14.4069 1.1178 13.4026.358 12.187.3336zm-.1624 1.8837c.0652.0015.1303.0048.1953.01 1.0784.0831 1.6791.6384 2.3401 1.1186l.0193.0193-2.128 8.1684h-.9257L9.404 3.3652c.0067-.006.0118-.0137.0192-.0193.7741-.5944 1.5245-1.0708 2.4109-1.125l.1905-.0036zM16.128 4.489h.0008l.0896.0643 3.8771 2.8158c.9207.632 1.6776 1.2778 1.9282 2.3144.2542 1.0514-.0947 1.7946-.3472 2.5716l-2.1082 6.506c-.3166 1.0708-.699 1.9873-1.6073 2.5459-.9213.5666-1.7352.4693-2.5523.4693H8.568c-1.117.03-2.1064-.0413-2.9187-.7329-.8236-.7012-.982-1.5052-1.2344-2.2823l-2.1151-6.506c-.3745-1.0545-.6065-2.021-.1993-3.0087.4123-1 1.1262-1.397 1.7872-1.8773l3.8767-2.8158.0835-.0579.8358 3.208-.2121.1543-2.771 2.0058c-.5628.409-.667.5092-.7135.5465.012.0598.0363.2851.2379.8486l2.1279 6.5446c.1988.6723.2754.8034.2958.855.0652.0084.2856.0495.8743.0322h6.8853c.6295 0 .8264-.0174.8997-.0193.0264-.0569.1413-.252.3086-.8229l2.1281-6.551c.194-.5974.2404-.804.2571-.8615-.048-.0451-.2023-.2149-.6879-.5464l-2.803-2.0316-.2186-.1607.8358-3.208h-.0001z"/></symbol>
+        <symbol fill="currentColor" id="i-android" viewBox="0 0 24 24"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></symbol>
+        <symbol fill="currentColor" id="i-unity" viewBox="0 0 24 24"><path d="M12 1.5 2.9 6.75v10.5L12 22.5l9.1-5.25V6.75zm0 2.3 6.2 3.6-2.4 1.4L12 6.6 8.2 8.8 5.8 7.4zm-7.2 5 2.4 1.4v4.4L4.8 16zm14.4 0V16l-2.4-1.4v-4.4zM12 11.1l2.1 1.2v2.5L12 16l-2.1-1.2v-2.5zm-3.8 5.1L12 18.4l3.8-2.2 2.4 1.4L12 21.2l-6.2-3.6z"/></symbol>
+        <symbol id="i-unreal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 7.5v5.5a3 3 0 0 0 6 0V7.5"/></symbol>
+        <symbol id="i-blueprint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="2.5" y="4" width="7" height="6" rx="1.5"/><rect x="14.5" y="14" width="7" height="6" rx="1.5"/><path d="M9.5 7c5 0 0 10 5 10"/></symbol>
+        <symbol id="i-csharp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5"/></symbol>
+        <symbol id="i-trophy" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v1h3.5v2.5a4.5 4.5 0 0 1-4.3 4.5A5 5 0 0 1 13 14v3h3v3H8v-3h3v-3a5 5 0 0 1-3.2-3A4.5 4.5 0 0 1 3.5 6.5V4H7zm0 3H5.5v.5A2.5 2.5 0 0 0 7.2 8.9 5 5 0 0 1 7 8zm10 0v2a5 5 0 0 1-.2.9 2.5 2.5 0 0 0 1.7-2.4V6z"/></symbol>
+        <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.7-7.7z"/><path d="M14.7 6.3a4 4 0 0 1 5-2.3l-2.4 2.4.4 2 2 .4 2.4-2.4a4 4 0 0 1-2.4 5"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+    </svg>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="projects.html" class="active">Projects</a>
-        <a href="links.html">My Links</a>
+    <nav class="topnav">
+        <a href="index.html" class="brand">NB</a>
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="projects.html" class="active">Projects</a>
+            <a href="links.html">My Links</a>
+        </div>
     </nav>
 
     <main>
-        <h1 class="project-title">Projects</h1>
+        <h1 class="page-title">Projects</h1>
+        <p class="page-subtitle">Complete games, a game jam and prototypes. Pick a filter to see only the projects that match.</p>
+
+        <div class="filters" role="group" aria-label="Filter the projects">
+            <button type="button" data-filter="all" aria-pressed="true"><svg class="ico"><use href="#i-grid"/></svg>All <span class="count"></span></button>
+            <button type="button" data-filter="unity" aria-pressed="false"><svg class="ico"><use href="#i-unity"/></svg>Unity <span class="count"></span></button>
+            <button type="button" data-filter="unreal" aria-pressed="false"><svg class="ico"><use href="#i-unreal"/></svg>Unreal <span class="count"></span></button>
+            <button type="button" data-filter="cpp" aria-pressed="false"><svg class="ico"><use href="#i-cpp"/></svg>C++ <span class="count"></span></button>
+            <button type="button" data-filter="tools" aria-pressed="false"><svg class="ico"><use href="#i-tool"/></svg>Tools <span class="count"></span></button>
+            <button type="button" data-filter="mobile" aria-pressed="false"><svg class="ico"><use href="#i-phone"/></svg>Mobile <span class="count"></span></button>
+            <button type="button" data-filter="jam" aria-pressed="false"><svg class="ico"><use href="#i-bolt"/></svg>Game jam <span class="count"></span></button>
+        </div>
 
         <section class="project-list">
 
             <!-- ================= PROJECT : FISH FIGHTERS ================= -->
-            <a href="projects/fishfighters/" class="project-card featured-project">
+            <a href="projects/fishfighters/" class="project-card" data-tags="cpp tools mobile">
                 <div class="project-thumbnail">
-                    <img src="projects/fishfighters/assets/media/ff_battle.webp" alt="Fish Fighters: a boss fight against the Small Snail">
+                    <div class="frame"><img src="projects/fishfighters/assets/media/ff_battle.webp" alt="Fish Fighters: a boss fight against the Small Snail"></div>
                 </div>
 
                 <div class="project-content">
                     <h3>Fish Fighters</h3>
 
+
                     <div class="project-divider"></div>
 
-                    <div class="project-tech">
-                        C++ · Custom Engine · SFML · PC &amp; Android
-                    </div>
+
+                    <ul class="project-tech">
+                        <li><svg class="ico"><use href="#i-cpp"/></svg>C++</li>
+                        <li><svg class="ico"><use href="#i-sfml"/></svg>SFML · own engine</li>
+                        <li><svg class="ico"><use href="#i-android"/></svg>PC &amp; Android</li>
+                    </ul>
 
                     <div class="project-divider"></div>
 
@@ -41,26 +76,31 @@
                         and my own tools: a level editor, a sprite importer and in-game debug tools.
                     </p>
 
-                    <span class="project-link">
-                        Read more →
-                    </span>
+                    <span class="project-link">Read more →</span>
                 </div>
             </a>
 
             <!-- ================= PROJECT : KABOOM MONSTERS ================= -->
-            <a href="projects/kaboom/" class="project-card featured-project">
+            <a href="projects/kaboom/" class="project-card has-badge" data-tags="unity tools mobile jam">
                 <div class="project-thumbnail">
-                    <img src="projects/kaboom/assets/media/km_card.webp" alt="Kaboom Monsters: a wave of monsters, a Burst x3 and a rain of coins">
+                    <div class="frame"><img src="projects/kaboom/assets/media/km_card.webp" alt="Kaboom Monsters: a wave of monsters, a Burst x3 and a rain of coins"></div>
+                    <span class="badge-prize">
+                        <span class="medal"><svg class="ico"><use href="#i-trophy"/></svg></span>
+                        <span><b>1st Prize</b><small>Voodoo Game Jam</small></span>
+                    </span>
                 </div>
 
                 <div class="project-content">
                     <h3>Kaboom Monsters</h3>
 
+
                     <div class="project-divider"></div>
 
-                    <div class="project-tech">
-                        Unity · C# · Mobile · 1st place, Voodoo game jam
-                    </div>
+
+                    <ul class="project-tech">
+                        <li><svg class="ico"><use href="#i-unity"/></svg>Unity</li>
+                        <li><svg class="ico"><use href="#i-csharp"/></svg>C#</li>
+                    </ul>
 
                     <div class="project-divider"></div>
 
@@ -69,26 +109,27 @@
                         and monetised game loop. I led the team and built the board and the level editor.
                     </p>
 
-                    <span class="project-link">
-                        Read more →
-                    </span>
+                    <span class="project-link">Read more →</span>
                 </div>
             </a>
 
             <!-- ================= PROJECT : UNITY ================= -->
-            <a href="projects/project-unity.html" class="project-card">
+            <a href="projects/project-unity.html" class="project-card" data-tags="unity">
                 <div class="project-thumbnail">
-                    <img src="img/hacknescape_3.png" alt="Hack 'N Escape Screenshot">
+                    <div class="frame"><img src="img/hacknescape_3.png" alt="Hack 'N Escape screenshot"></div>
                 </div>
 
                 <div class="project-content">
                     <h3>Unity Projects</h3>
 
+
                     <div class="project-divider"></div>
 
-                    <div class="project-tech">
-                        Unity · C#
-                    </div>
+
+                    <ul class="project-tech">
+                        <li><svg class="ico"><use href="#i-unity"/></svg>Unity</li>
+                        <li><svg class="ico"><use href="#i-csharp"/></svg>C#</li>
+                    </ul>
 
                     <div class="project-divider"></div>
 
@@ -97,26 +138,27 @@
                         to deepen my understanding of Unity and C#.
                     </p>
 
-                    <span class="project-link">
-                        Read more →
-                    </span>
+                    <span class="project-link">Read more →</span>
                 </div>
             </a>
 
             <!-- ================= PROJECT : UNREAL ================= -->
-            <a href="projects/project-unreal.html" class="project-card">
+            <a href="projects/project-unreal.html" class="project-card" data-tags="unreal">
                 <div class="project-thumbnail">
-                    <img src="img/arenashooter_1.png" alt="Arena Shooter Prototype Screenshot">
+                    <div class="frame"><img src="img/arenashooter_1.png" alt="Arena Shooter prototype screenshot"></div>
                 </div>
 
                 <div class="project-content">
                     <h3>Unreal Engine Projects</h3>
 
+
                     <div class="project-divider"></div>
 
-                    <div class="project-tech">
-                        Unreal Engine · Blueprint
-                    </div>
+
+                    <ul class="project-tech">
+                        <li><svg class="ico"><use href="#i-unreal"/></svg>Unreal Engine</li>
+                        <li><svg class="ico"><use href="#i-blueprint"/></svg>Blueprint</li>
+                    </ul>
 
                     <div class="project-divider"></div>
 
@@ -125,18 +167,28 @@
                         to deepen my understanding of Unreal Engine and Blueprint.
                     </p>
 
-                    <span class="project-link">
-                        Read more →
-                    </span>
+                    <span class="project-link">Read more →</span>
                 </div>
             </a>
 
         </section>
     </main>
 
-    <footer>
-        © Najim Bakkali 2026
-    </footer>
+    <footer class="site-foot"><p class="foot">© Najim Bakkali 2026</p></footer>
 
+    <script>
+        // Filter: show only the cards whose data-tags contain the chosen filter.
+        const buttons = document.querySelectorAll(".filters button");
+        const cards = document.querySelectorAll(".project-card");
+        buttons.forEach(b => {
+            const f = b.dataset.filter;
+            const n = f === "all" ? cards.length : [...cards].filter(c => c.dataset.tags.split(" ").includes(f)).length;
+            b.querySelector(".count").textContent = n;
+            b.addEventListener("click", () => {
+                buttons.forEach(o => o.setAttribute("aria-pressed", o === b ? "true" : "false"));
+                cards.forEach(c => { c.hidden = f !== "all" && !c.dataset.tags.split(" ").includes(f); });
+            });
+        });
+    </script>
 </body>
 </html>
