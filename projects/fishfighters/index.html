@@ -96,8 +96,9 @@
                         <li><svg class="ico"><use href="#i-spark"/></svg>AI tools</li>
                     </ul>
 
-                    <h3>Active Development</h3>
-                    <p>About 9 months<br><span class="dim">2025 – 2026</span></p>
+                    <h3>Development</h3>
+                    <p>Prototype: Jul 2025 – Jan 2026<br><span class="dim">written by hand, without AI</span></p>
+                    <p>Product: since Nov 2026<br><span class="dim">AI-assisted</span></p>
 
                     <h3>Team Size</h3>
                     <p>Solo</p>
@@ -125,17 +126,23 @@
                     </p>
 
                     <p>
-                        Fish Fighters is the result of a workflow I built step by step.
-                        I designed the game, drew every creature and directed every system.
-                        To produce a complete game on my own, I combined AI tools with tools I made myself:
-                        FishEditor to build and balance stages, an importer that turns my drawings into
-                        game-ready sprite sheets, and in-game debug tools.
-                        Knowing how to use AI well (what to ask, how to check the result, how to fit it into
-                        a real pipeline) is what let me ship a polished, playable game.
+                        It was built in two phases. First, a prototype I wrote entirely by hand, without AI,
+                        over about four months of work: the goal was to learn how to architect a C++ game
+                        without an engine (ownership and smart pointers, clean classes, data-driven content,
+                        readable and commented code). Then, after a long break, I turned that prototype into
+                        a complete product. For that second phase, AI wrote most of the new code, while I kept
+                        the design, the architecture, the art and the final say on every change.
+                    </p>
+
+                    <p>
+                        I designed the game, drew every creature and built the tools that let one person
+                        produce a full game: FishEditor to build and balance stages, an importer that turns
+                        my drawings into game-ready sprite sheets, and in-game debug tools.
                     </p>
 
                     <h2>Project Goals</h2>
                     <ul>
+                        <li>Learn to architect a C++ game without an engine, by writing the prototype entirely by hand.</li>
                         <li>Make a complete, finished game in the spirit of <em>The Battle Cats</em>.</li>
                         <li>Build it on my own C++ engine, without Unity or Unreal.</li>
                         <li>Drive all the content from data, edited in my own tools.</li>
@@ -158,6 +165,47 @@
                         Source code on GitHub
                     </a>
                 </section>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ========================= TWO PHASES ========================= -->
+        <section class="project-phases">
+            <h2>Two Phases</h2>
+            <p class="section-lead">
+                First I learned to build a game without an engine, by hand. Then I turned that prototype into a product.
+            </p>
+            <div class="phases">
+                <article class="phase">
+                    <span class="phase-tag">Phase 1 · Jul 2025 – Jan 2026</span>
+                    <h3>The prototype, written by hand</h3>
+                    <p>
+                        About 8,900 lines of C++, written without AI. The goal was to learn: project architecture,
+                        ownership and smart pointers, clean classes, data-driven content, readable and commented code.
+                    </p>
+                    <ul>
+                        <li>Entities and their state machine</li>
+                        <li>Data-driven stages and waves</li>
+                        <li>Player data and progression</li>
+                        <li>UI system and ImGui debug tools</li>
+                    </ul>
+                    <a class="btn btn-github" href="https://github.com/Najimandroid/Fish_Fighters/releases/tag/v0.1.0-prototype" target="_blank" rel="noopener">See the prototype release (v0.1.0)</a>
+                </article>
+                <article class="phase">
+                    <span class="phase-tag">Phase 2 · since Nov 2026</span>
+                    <h3>The product, AI-assisted</h3>
+                    <p>
+                        Built on the prototype's architecture. AI wrote most of the new code; I kept the design,
+                        the architecture, the art and the final say on every change.
+                    </p>
+                    <ul>
+                        <li>FishEditor and the sprite importer</li>
+                        <li>Android port</li>
+                        <li>A 60-stage chapter, bosses and special stages</li>
+                        <li>60+ UI widgets, audio, economy</li>
+                    </ul>
+                </article>
             </div>
         </section>
 
@@ -250,6 +298,10 @@
         <!-- ========================= TECHNICAL ========================= -->
         <section class="project-technical">
             <h2>Technical Breakdown</h2>
+            <p class="section-lead">
+                The first section shows the game as it is today. The sections after it describe the core architecture
+                I designed and wrote by hand in the prototype, which is still the foundation of the game.
+            </p>
 
             <details class="technical-section" open>
                 <summary>How the Game Works</summary>
@@ -299,7 +351,7 @@
                     </div>
 
                     <p class="arch-legend"><span class="key tool-made"></span> tools I built <span class="key data"></span> outputs</p>
-                    <p>About 37,600 lines of C++ (30,000 without blank lines and comments) in 256 files written for the project, game and FishEditor included; SFML, ImGui and the other libraries are not counted. The sections below go into the main systems.</p>
+                    <p>About 37,600 lines of C++ (30,000 without blank lines and comments) in 256 files written for the project, game and FishEditor included; SFML, ImGui and the other libraries are not counted. The hand-written prototype (v0.1.0) was about 8,900 of those lines. The sections below go into the main systems.</p>
                 </div>
             </details>
 
@@ -766,6 +818,12 @@
                     </p>
 
                     <p>
+                        In the prototype, about a dozen game widgets (equip slots, upgrade sliders, the chapter map,
+                        battle icons…) were built on these three blocks. The product phase grew the UI to more than
+                        60 widgets on the same foundation, with a skin system and rich text.
+                    </p>
+
+                    <p>
                         For example, creating a new button never requires rewriting input detection. I only need to instantiate
                         a <code>UIButtonElement</code>, configure its visuals, and attach a callback.
                     </p>
@@ -828,14 +886,15 @@
                     </p>
 
                     <p>
-                        The goal was not to build a full editor, but rather a practical set of utilities that
-                        allow testing gameplay systems quickly without modifying code or restarting the game.
+                        In the prototype, the goal was not a full editor but a practical set of utilities to test
+                        gameplay systems quickly, without modifying code or restarting the game.
+                        FishEditor came later, in the product phase.
                     </p>
 
-                    <h4>Current Features</h4>
+                    <h4>In the Prototype</h4>
 
                     <p>
-                        At the moment, the debug UI provides:
+                        The prototype's debug UI provided:
                     </p>
 
                     <p>
@@ -843,7 +902,8 @@
                         • Game pause and frame-by-frame stepping<br>
                         • Quick level loading by stage ID<br>
                         • Live modification of player data (such as granting currency)<br>
-                        • Manual spawning of units and enemies with configurable parameters
+                        • Manual spawning of units and enemies with configurable parameters<br>
+                        • Hitbox display
                     </p>
 
                     <p>
@@ -865,7 +925,8 @@
                     <p>
                         Having these tools dramatically speeds up iteration. Features can be tested in isolation,
                         edge cases can be reproduced easily, and balance tweaks can be evaluated without
-                        awkward code hacks or temporary logic. New panels get added as new systems need inspecting.
+                        awkward code hacks or temporary logic. In the product phase, these panels grew into the
+                        entity inspector, combat log and on-screen overlays shown above.
                     </p>
 
                 </div>
@@ -904,6 +965,12 @@
                         made me much more aware of memory management and design trade-offs.
                         I can clearly feel a difference in technical maturity between the start
                         and the end of the project.
+                    </p>
+
+                    <p>
+                        The second phase taught me something different: how to work with AI on a real codebase.
+                        Because the prototype already had a clear architecture, I could give the AI a structure to
+                        follow, review what it wrote, and keep the game coherent as it grew.
                     </p>
 
                     <p>

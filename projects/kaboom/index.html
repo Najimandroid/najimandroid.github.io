@@ -117,12 +117,16 @@
                         and a rain of coins.
                     </p>
                     <p>
-                        I was the team's lead: I split the work so nobody waited on anyone, reviewed every pull
-                        request, and built the board itself (the grid, the explosions, the boss and its weak points,
-                        the patrolling monsters) and the level editor the team used to build waves.
+                        I was the team's lead: I set the architecture, split the work so nobody waited on anyone,
+                        reviewed every pull request, and owned the board itself (the grid, the explosions, the boss
+                        and its weak points, the patrolling monsters) and the level editor the team used to build waves.
                         I also handled the final polish: VFX, sounds and UI.
-                        We used AI tools for the design document, task planning, code review and polish;
-                        the decisions stayed ours.
+                    </p>
+                    <p>
+                        Most of the code was written with AI assistants: that is how four developers shipped
+                        a tested, polished game in 43 hours. What stayed ours was everything around it:
+                        the design, the architecture, the review of every change and the tuning of the game
+                        until it felt right.
                     </p>
 
                     <h2>The Jam Brief</h2>
@@ -142,6 +146,7 @@
                         </a>
                         <span class="platforms"><span class="badge">Android</span><span class="badge">Windows</span> free download</span>
                     </div>
+                    <p class="source-note">Source code available on request (team project).</p>
                 </section>
             </div>
         </section>
@@ -234,13 +239,13 @@
             <div class="stats">
                 <div><b>24</b><span>pull requests, all reviewed</span></div>
                 <div><b>330+</b><span>unit tests on the rules and maths</span></div>
-                <div><b>17k</b><span>lines of C# by the team, plus 3.5k of tests</span></div>
+                <div><b>43 h</b><span>from kickoff to the final build</span></div>
                 <div><b>1</b><span>domain per person, nobody waiting</span></div>
             </div>
             <div class="process">
                 <article><h3>A tested architecture</h3><p>Game rules in pure C#, unit-tested, with Unity on top. The aiming line uses the same maths as the bomb, so what you see is what you get.</p></article>
                 <article><h3>Git like a studio</h3><p>One branch per task, every pull request reviewed by the lead, a protected main branch, Git LFS for the assets.</p></article>
-                <article><h3>AI, used wisely</h3><p>For the design document, splitting the tasks, code review and polish. The choices stayed with the team.</p></article>
+                <article><h3>Data-driven waves</h3><p>Waves are data painted in the level editor and read directly by the game: a new level needs no new code.</p></article>
             </div>
         </section>
 
