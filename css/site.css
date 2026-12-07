@@ -189,19 +189,19 @@ svg.ico { width: 1em; height: 1em; flex: none; fill: currentColor; }
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     margin: 0 0 40px;
 }
 .filters button {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
+    gap: 7px;
+    padding: 7px 13px;
     border-radius: 999px;
     border: 1px solid var(--line);
     background: rgba(255, 255, 255, 0.05);
     color: var(--text);
-    font: 600 0.95rem "Segoe UI", system-ui, sans-serif;
+    font: 600 0.9rem "Segoe UI", system-ui, sans-serif;
     cursor: pointer;
     transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
