@@ -250,7 +250,7 @@ svg.ico { width: 1em; height: 1em; flex: none; fill: currentColor; }
 .project-thumbnail img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 630 / 500; /* same ratio as the itch.io covers */
     object-fit: cover;
     transition: transform 0.35s;
 }
