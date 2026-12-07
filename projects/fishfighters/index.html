@@ -32,22 +32,24 @@
             <h1 class="project-title">Fish Fighters</h1>
             <p class="project-subtitle">A tower-defense game in the spirit of <em>The Battle Cats</em> · playable on PC &amp; Android</p>
 
-            <!-- Gallery: main view + thumbnails (page.js) -->
+            <!-- Gallery: trailer + screenshots, main view + thumbnails (page.js) -->
             <div class="gallery" id="gallery">
                 <div class="gallery-main">
-                    <img src="assets/media/ff_battle.webp" alt="Boss fight: the Small Snail attacks in the middle of the battle">
-                    <button class="gallery-arrow prev" aria-label="Previous image">&#10094;</button>
-                    <button class="gallery-arrow next" aria-label="Next image">&#10095;</button>
+                    <!-- Trailer, hosted with the site for now. Once it is on YouTube, an embed can replace it. -->
+                    <video controls preload="none" playsinline poster="assets/media/trailer_poster.webp" aria-label="Fish Fighters trailer">
+                        <source src="assets/media/trailer.mp4" type="video/mp4">
+                    </video>
+                    <img src="assets/media/ff_battle.webp" alt="Boss fight: the Small Snail attacks in the middle of the battle" hidden>
+                    <button class="gallery-arrow prev" aria-label="Previous">&#10094;</button>
+                    <button class="gallery-arrow next" aria-label="Next">&#10095;</button>
                 </div>
                 <div class="gallery-thumbs">
-                    <img src="assets/media/ff_battle.webp" alt="Boss fight: the Small Snail attacks in the middle of the battle" class="active">
-                    <img src="assets/media/ff_boss.webp" alt="Metal Jaw bites the Small Snail" loading="lazy">
+                    <span class="thumb-video active" data-video><img src="assets/media/trailer_poster.webp" alt="Trailer"></span>
+                    <img src="assets/media/ff_battle.webp" alt="Boss fight: the Small Snail attacks in the middle of the battle" loading="lazy">
                     <img src="assets/media/ff_phone.webp" alt="The phone version of the game" loading="lazy">
-                    <img src="assets/media/ff_map.webp" alt="The chapter map" loading="lazy">
                     <img src="assets/media/ff_fishtank.webp" alt="The Fish Tank, the game's hub" loading="lazy">
                     <img src="assets/media/ff_upgrade.webp" alt="A Fish evolves into a Frogfish" loading="lazy">
                     <img src="assets/media/ff_clam.webp" alt="The Clam Room: a Pufferfish comes out of the clam" loading="lazy">
-                    <img src="assets/media/ff_encyclopedia.webp" alt="The encyclopedia" loading="lazy">
                 </div>
             </div>
 
@@ -116,7 +118,8 @@
                     </p>
 
                     <p>
-                        Today it's a complete game: a 60-stage chapter, a dozen fish to unlock
+                        Today it's a complete game: a 60-stage chapter (the first 27 are playable on itch.io
+                        while I finish drawing the rest), a dozen fish to unlock
                         and evolve, bosses and special stages, an economy and a progression system,
                         playable on PC and Android.
                     </p>
@@ -155,19 +158,6 @@
                         Source code on GitHub
                     </a>
                 </section>
-            </div>
-        </section>
-
-        <hr class="section-divider">
-
-        <!-- ========================= VIDEO ========================= -->
-        <section class="project-video">
-            <h2>Project Showcase</h2>
-            <div class="video-frame">
-                <!-- Trailer, hosted with the site for now. Once it is on YouTube, an embed can replace it. -->
-                <video controls preload="none" playsinline poster="assets/media/trailer_poster.webp">
-                    <source src="assets/media/trailer.mp4" type="video/mp4">
-                </video>
             </div>
         </section>
 

@@ -204,7 +204,9 @@ a { color: var(--aqua); }
     background: #000;
 }
 
-.gallery-main img { width: 100%; height: 100%; object-fit: contain; display: block; cursor: zoom-in; }
+.gallery-main img, .gallery-main video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.gallery-main img { cursor: zoom-in; }
+.gallery-main [hidden] { display: none; }
 
 .gallery-arrow {
     position: absolute;
@@ -229,12 +231,13 @@ a { color: var(--aqua); }
 
 .gallery-thumbs {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 8px;
     margin-top: 10px;
 }
 
-.gallery-thumbs img {
+.gallery-thumbs > img, .thumb-video {
+    display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
@@ -245,8 +248,29 @@ a { color: var(--aqua); }
     transition: opacity 0.15s, border-color 0.15s;
 }
 
-.gallery-thumbs img:hover { opacity: 0.9; }
-.gallery-thumbs img.active { opacity: 1; border-color: var(--gold); }
+.gallery-thumbs > :hover { opacity: 0.9; }
+.gallery-thumbs > .active { opacity: 1; border-color: var(--gold); }
+
+/* trailer thumbnail: the poster with a play badge */
+.thumb-video { position: relative; overflow: hidden; }
+.thumb-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-video::after {
+    content: "\25B6";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(5, 13, 24, 0.75);
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    color: #fff;
+    font-size: 0.7rem;
+    line-height: 26px;
+    text-align: center;
+    text-indent: 2px;
+}
 
 /* ---------- info layout ---------- */
 .project-info-layout {
@@ -638,7 +662,7 @@ pre code { padding: 0; background: none; }
     .project-info-layout { grid-template-columns: 1fr; gap: 28px; }
     .project-sidebar { position: static; }
     .tool { grid-template-columns: 1fr; }
-    .gallery-thumbs { grid-template-columns: repeat(4, 1fr); }
+    .gallery-thumbs { grid-template-columns: repeat(3, 1fr); }
     .sketches { grid-template-columns: 1fr; }
     .tool:nth-of-type(even) .tool-media { order: 0; }
     .arch-label { flex-basis: 100%; }

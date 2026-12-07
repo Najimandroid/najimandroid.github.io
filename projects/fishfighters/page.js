@@ -53,14 +53,22 @@
     "use strict";
     const gallery = document.getElementById("gallery");
     if (!gallery) return;
+    // The first slide is the trailer (a <video>), the others are screenshots shown in the <img>.
     const main = gallery.querySelector(".gallery-main img");
-    const thumbs = [...gallery.querySelectorAll(".gallery-thumbs img")];
+    const video = gallery.querySelector(".gallery-main video");
+    const thumbs = [...gallery.querySelector(".gallery-thumbs").children];
     let index = 0;
 
     function show(i) {
         index = (i + thumbs.length) % thumbs.length;
-        main.src = thumbs[index].src;
-        main.alt = thumbs[index].alt;
+        const isVideo = thumbs[index].hasAttribute("data-video");
+        video.hidden = !isVideo;
+        main.hidden = isVideo;
+        if (!isVideo) {
+            video.pause();
+            main.src = thumbs[index].src;
+            main.alt = thumbs[index].alt;
+        }
         thumbs.forEach((t, k) => t.classList.toggle("active", k === index));
     }
 
@@ -68,14 +76,16 @@
     gallery.querySelector(".prev").addEventListener("click", () => show(index - 1));
     gallery.querySelector(".next").addEventListener("click", () => show(index + 1));
 
+    // Arrow keys and swipes change slide, except on the video itself (they seek / scrub there).
     gallery.tabIndex = 0;
     gallery.addEventListener("keydown", (e) => {
+        if (e.target === video) return;
         if (e.key === "ArrowLeft") show(index - 1);
         if (e.key === "ArrowRight") show(index + 1);
     });
 
     let startX = null;
-    gallery.addEventListener("touchstart", (e) => (startX = e.touches[0].clientX), { passive: true });
+    gallery.addEventListener("touchstart", (e) => (startX = e.target === video ? null : e.touches[0].clientX), { passive: true });
     gallery.addEventListener("touchend", (e) => {
         if (startX === null) return;
         const dx = e.changedTouches[0].clientX - startX;
