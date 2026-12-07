@@ -3,11 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Najim Bakkali | Game Developer</title>
-    <meta name="description" content="Najim Bakkali, game developer (C++ / C#): complete games, game jams and the tools that help make them.">
+    <title>Najim Bakkali | Gameplay &amp; Tools Programmer</title>
+    <meta name="description" content="Najim Bakkali, gameplay and tools programmer (Unity / C#, C++). 1st prize at the Voodoo game jam, and a full game on his own C++ engine. Looking for an apprenticeship (alternance) starting September 2027 in Paris.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Najim Bakkali | Gameplay &amp; Tools Programmer">
+    <meta property="og:description" content="1st prize at the Voodoo game jam, and a full game on my own C++ engine. Looking for an apprenticeship (alternance) starting September 2027.">
+    <meta property="og:url" content="https://najimandroid.github.io/">
+    <meta property="og:image" content="https://najimandroid.github.io/img/home/og_image.png">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="css/site.css">
 </head>
-<body>
+<body class="home-page">
+    <svg style="display:none" aria-hidden="true">
+        <symbol id="i-trophy" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v1h3.5v2.5a4.5 4.5 0 0 1-4.3 4.5A5 5 0 0 1 13 14v3h3v3H8v-3h3v-3a5 5 0 0 1-3.2-3A4.5 4.5 0 0 1 3.5 6.5V4H7zm0 3H5.5v.5A2.5 2.5 0 0 0 7.2 8.9 5 5 0 0 1 7 8zm10 0v2a5 5 0 0 1-.2.9 2.5 2.5 0 0 0 1.7-2.4V6z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+    </svg>
+
     <nav class="topnav">
         <a href="index.html" class="brand">NB</a>
         <div class="links">
@@ -17,33 +28,160 @@
         </div>
     </nav>
 
-    <main>
-        <section class="home">
-            <h1 class="page-title">Najim BAKKALI</h1>
-            <p class="role">Game Developer – C++ / C#</p>
+    <main class="home">
 
-            <p>
-                I like building games, and the tools that help make them.
+        <!-- ========================= 1. HERO ========================= -->
+        <!-- Name on top, the PC monitor and the phone in the middle, the apprenticeship line and the buttons
+             at the bottom. The whole hero fits in the first screen. -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1 class="hero-name reveal" style="--d:0">Najim Bakkali</h1>
+                <p class="role reveal" style="--d:1">Gameplay &amp; Tools Programmer</p>
+                <p class="hero-tagline reveal" style="--d:2">I love creating games, and the tools that let me iterate on them.</p>
+            </div>
+
+            <!-- A PC monitor with Fish Fighters, a phone with Kaboom Monsters in front of its corner. -->
+            <div class="hero-visual reveal" style="--d:3">
+                <div class="devices">
+                    <figure class="monitor">
+                        <div class="monitor-screen">
+                            <video src="img/home/ff_loop.mp4" poster="img/home/ff_loop.webp" autoplay muted loop playsinline preload="metadata" aria-label="Fish Fighters gameplay on PC: fish battling across a stage"></video>
+                        </div>
+                        <div class="monitor-neck" aria-hidden="true"></div>
+                        <div class="monitor-base" aria-hidden="true"></div>
+                    </figure>
+                    <figure class="phone">
+                        <div class="phone-screen">
+                            <video src="img/home/km_loop.mp4" poster="img/home/km_loop.webp" autoplay muted loop playsinline preload="metadata" aria-label="Kaboom Monsters gameplay on mobile: a bomb bounces and blows up a wave of monsters"></video>
+                        </div>
+                    </figure>
+                </div>
+                <p class="device-labels">
+                    <span><b>PC</b> · Fish Fighters</span>
+                    <span><b>Mobile</b> · Kaboom Monsters</span>
+                </p>
+            </div>
+
+            <p class="looking reveal" style="--d:4">
+                <span class="dot" aria-hidden="true"></span>
+                <span>
+                    <strong>Looking for an apprenticeship (alternance) · <span class="nowrap">starting September 2027</span></strong>
+                    <small>2 years · 3 weeks in studio / 1 week at school · <span class="nowrap">Paris / Île-de-France</span></small>
+                </span>
             </p>
+            <div class="hero-cta reveal" style="--d:5">
+                <a href="#about" class="btn-ghost">About me</a>
+                <a href="#games" class="btn-big">See my projects <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+        </section>
 
-            <p>
-                I’m currently studying game development and I mainly work with C++ and C#,
-                both at school and on my own. I make a lot of projects: complete games, game jams,
-                level editors and small tools that make the work faster. Some of them I made solo,
-                others with a team.
-            </p>
+        <!-- ========================= 2. ABOUT ========================= -->
+        <section id="about" class="home-section about">
+            <h2 class="section-title reveal-scroll">About me</h2>
+            <div class="about-grid">
+                <div class="about-text reveal-scroll">
+                    <p>
+                        I started making games in 2020 in Roblox Studio. That's where the passion came from,
+                        and I kept going: C++ without an engine, then Unity, then Unreal.
+                    </p>
+                    <p>
+                        What I love most is imagining a game, designing how it's built, and watching the idea
+                        turn into something people actually play and enjoy. I brainstorm on paper, plan the
+                        architecture, build a prototype, then iterate on what it tells me. When a tool will save
+                        time, I design it before I write it.
+                    </p>
+                    <p>
+                        Complex games used to scare me. Now I know I can build the ideas I have, and
+                        Fish Fighters is the project I'm proudest of.
+                    </p>
+                    <p>
+                        I'm looking for a studio where I can learn how games are made in the industry, and share
+                        that passion with a team. Outside of code, I draw, and I play games with friends
+                        (or get stuck on a Baba Is You level).
+                    </p>
+                </div>
 
-            <p>
-                Each project page has screenshots, videos and a look at how it was built.
-                Click the button below to have a look.
-            </p>
+                <div class="facts-card reveal-scroll">
+                    <dl class="facts">
+                        <div><dt>Apprenticeship</dt><dd>2 years, Master's degree · starting September 2027</dd></div>
+                        <div><dt>Rhythm</dt><dd>3 weeks in studio / 1 week at school</dd></div>
+                        <div><dt>Based in</dt><dd>Paris / Île-de-France</dd></div>
+                        <div><dt>Studying</dt><dd>Bachelor's in game development, Gaming Campus Tech (2024 – 2027)</dd></div>
+                    </dl>
+                    <div class="facts-cta">
+                        <a href="links.html" class="btn-ghost"><svg class="ico"><use href="#i-mail"/></svg>Contact me</a>
+                    </div>
+                </div>
 
-            <div class="home-cta">
-                <a href="projects.html" class="btn-big">See My Projects <span class="arrow" aria-hidden="true">→</span></a>
+                <dl class="stack reveal-scroll">
+                    <div><dt>Programming</dt><dd>C++ · C#</dd></div>
+                    <div><dt>Engines</dt><dd>Unity · Unreal Engine</dd></div>
+                    <div><dt>Version control</dt><dd>Git · Perforce</dd></div>
+                    <div><dt>Languages</dt><dd>French (native) · English (C1)</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- ========================= 3. FEATURED GAMES ========================= -->
+        <section id="games" class="home-section">
+            <h2 class="section-title reveal-scroll">Featured games</h2>
+
+            <div class="featured">
+                <a href="projects/kaboom/" class="project-card reveal-scroll">
+                    <div class="project-thumbnail">
+                        <div class="frame"><img src="projects/kaboom/assets/media/km_cover.webp" alt="Kaboom Monsters cover: the title and three phone screens of the game" loading="lazy"></div>
+                        <span class="badge-prize">
+                            <span class="medal"><svg class="ico"><use href="#i-trophy"/></svg></span>
+                            <span><b>1st Prize</b><small>Voodoo Game Jam</small></span>
+                        </span>
+                    </div>
+                    <div class="project-content">
+                        <h3>Kaboom Monsters</h3>
+                        <ul class="chips"><li>Unity · C#</li><li>Mobile</li><li>Team lead</li></ul>
+                        <p class="project-description">
+                            A mobile destruction puzzle made in 43 hours. I led the team of five and built the board and the level editor.
+                        </p>
+                        <span class="project-link">Read more →</span>
+                    </div>
+                </a>
+
+                <a href="projects/fishfighters/" class="project-card reveal-scroll">
+                    <div class="project-thumbnail">
+                        <div class="frame"><img src="projects/fishfighters/assets/media/ff_cover.webp" alt="Fish Fighters cover: the title over a battle against the Small Snail" loading="lazy"></div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Fish Fighters</h3>
+                        <ul class="chips"><li>C++ · own engine</li><li>PC &amp; Android</li><li>Solo</li></ul>
+                        <p class="project-description">
+                            A complete tower defense on my own C++ engine, with my own level editor, tools and drawings.
+                        </p>
+                        <span class="project-link">Read more →</span>
+                    </div>
+                </a>
+            </div>
+            <div class="more-projects reveal-scroll">
+                <a href="projects.html" class="btn-ghost">See more projects <span aria-hidden="true">→</span></a>
             </div>
         </section>
     </main>
 
     <footer class="site-foot"><p class="foot">© Najim Bakkali 2026</p></footer>
+
+    <script>
+        // Sections below the hero fade in once, when they scroll into view.
+        const later = document.querySelectorAll(".reveal-scroll");
+        if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+            }, { rootMargin: "0px 0px -8% 0px" });
+            later.forEach(el => io.observe(el));
+        } else {
+            later.forEach(el => el.classList.add("in"));
+        }
+        // No moving clips for people who asked for less motion: show the still image instead.
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.querySelectorAll(".hero-visual video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
+        }
+    </script>
 </body>
 </html>

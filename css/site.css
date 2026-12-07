@@ -164,24 +164,260 @@ svg.ico { width: 1em; height: 1em; flex: none; fill: currentColor; }
 .btn-big:hover .arrow { transform: translateX(4px); }
 
 /* ---------- home ---------- */
+/* Three sections only (hero, about, featured games), with room to breathe.
+   Contact links live on the My Links page. */
 
-.home {
-    max-width: 720px;
-    margin: 0 auto;
-    text-align: center;
+html { scroll-behavior: smooth; }
+.home { max-width: 1000px; padding-top: 28px; }
+.home section[id] { scroll-margin-top: 90px; } /* keeps section titles clear of the sticky top bar */
+
+/* Hero: name and tagline on top, the PC monitor and the phone in the middle, the apprenticeship line
+   and the buttons on one row at the bottom. The whole hero fits in the first screen (see .hero-visual). */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "text text" "visual visual" "looking cta";
+    gap: 26px 32px;
+    align-items: center;
 }
-.home .role {
-    display: inline-block;
-    margin: 0 0 30px;
-    padding: 4px 16px;
+.hero-text { grid-area: text; text-align: center; }
+.hero-visual { grid-area: visual; }
+.looking { grid-area: looking; justify-self: start; }
+.hero-cta { grid-area: cta; }
+.hero-name {
+    margin: 0 0 8px;
+    font-family: var(--title);
+    font-weight: 900;
+    font-size: clamp(2.3rem, 5vw, 3rem);
+    line-height: 1.05;
+}
+.role {
+    margin: 0 0 14px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #cfc4ff;
+}
+.hero-tagline { margin: 0; font-size: 1.1rem; color: #e4def7; }
+.looking {
+    display: inline-flex;
+    gap: 12px;
+    align-items: baseline;
+    margin: 0;
+    padding: 11px 18px;
+    border-radius: 14px;
+    background: rgba(70, 220, 140, 0.1);
+    border: 1px solid rgba(70, 220, 140, 0.45);
+    box-shadow: 0 0 30px rgba(70, 220, 140, 0.1);
+    color: #f3f0ff;
+    line-height: 1.45;
+}
+.looking strong { display: block; color: #7ff0b2; font-size: 1.05rem; }
+.looking small { display: block; margin-top: 3px; color: var(--muted); font-size: 0.9rem; }
+.dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #46dc8c;
+    box-shadow: 0 0 0 0 rgba(70, 220, 140, 0.6);
+    animation: pulse 2.2s ease-out infinite;
+    transform: translateY(-1px);
+}
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(70, 220, 140, 0.6); } 70%, 100% { box-shadow: 0 0 0 10px rgba(70, 220, 140, 0); } }
+.hero-cta { display: flex; align-items: center; gap: 16px; }
+.hero-cta .btn-big { font-size: 1.15rem; padding: 14px 28px; }
+.hero-cta .btn-ghost { font-size: 1.05rem; padding: 13px 26px; }
+
+.btn-ghost {
+    display: inline-flex;
+    white-space: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 22px;
     border-radius: 999px;
+    font-weight: 700;
     color: var(--text);
-    background: rgba(139, 107, 255, 0.18);
-    border: 1px solid rgba(139, 107, 255, 0.45);
-    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--line);
+    background: rgba(255, 255, 255, 0.04);
+    transition: border-color 0.2s, transform 0.15s;
 }
-.home p { font-size: 1.1rem; margin: 0 0 18px; color: #e4def7; }
-.home-cta { margin: 40px 0 10px; }
+.btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+/* Devices: the monitor sits on the left, the phone stands in front of its lower right corner. */
+/* Width from the window height: the devices and their labels take about 0.49 x width + 115 px,
+   and the bar, the text and the gaps above them about 480 px. Never wider than 860 px. */
+.hero-visual { width: 100%; max-width: clamp(480px, calc((100vh - 490px) * 2), 860px); margin: 0 auto; }
+.devices { position: relative; padding-bottom: 4%; }
+.monitor, .phone { margin: 0; }
+.monitor { width: 80%; }
+.monitor-screen {
+    padding: 9px 9px 20px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #2f2752, #1c1733);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 26px 50px rgba(0, 0, 0, 0.6), 0 0 60px rgba(139, 107, 255, 0.16);
+    position: relative;
+}
+.monitor-screen::after { /* power light on the bottom bezel */
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 7px;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background: #46dc8c;
+    opacity: 0.7;
+}
+.monitor video, .phone video { display: block; width: 100%; object-fit: cover; background: #000; }
+.monitor video { aspect-ratio: 16 / 9; border-radius: 5px; }
+.monitor-neck {
+    width: 14%;
+    height: 34px;
+    margin: 0 auto;
+    background: linear-gradient(90deg, #17132b, #2f2752 50%, #17132b);
+}
+.monitor-base {
+    width: 40%;
+    height: 10px;
+    margin: 0 auto;
+    border-radius: 10px 10px 4px 4px;
+    background: linear-gradient(180deg, #3a3066, #221c3d);
+    box-shadow: 0 12px 22px rgba(0, 0, 0, 0.55);
+}
+.phone {
+    position: absolute;
+    right: 1%;
+    bottom: 0;
+    width: 25%;
+    transform: rotate(4deg);
+}
+.phone-screen {
+    padding: 6px;
+    border-radius: 24px;
+    background: #110e22;
+    border: 2px solid #3a3066;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7), 0 0 40px var(--glow);
+}
+.phone video { aspect-ratio: 9 / 16; border-radius: 18px; }
+.device-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+.device-labels b { color: var(--text); }
+.nowrap { white-space: nowrap; }
+
+/* Sections under the hero */
+.home-section { margin-top: 96px; }
+.section-title {
+    font-family: var(--title);
+    font-weight: 900;
+    font-size: 1.9rem;
+    line-height: 1.2;
+    margin: 0 0 34px;
+}
+.section-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 5px;
+    margin-top: 10px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.featured { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.chips li {
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--line);
+}
+
+.more-projects { margin-top: 40px; text-align: center; }
+
+/* About: the personal text on the left, the practical facts on the right (same height), the tech stack in a row below. */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    grid-template-areas: "text card" "stack stack";
+    gap: 30px 48px;
+}
+.about-text { grid-area: text; }
+.about-text p:last-child { margin-bottom: 0; }
+.about-text p { margin: 0 0 18px; max-width: 34em; font-size: 1.06rem; color: #e4def7; }
+.facts-card {
+    grid-area: card;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 26px;
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
+    border: 1px solid var(--line);
+}
+.facts { margin: 0 0 20px; }
+.facts > div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.facts > div:first-child { padding-top: 0; }
+.facts dt { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.facts dd { margin: 2px 0 0; line-height: 1.45; }
+.stack {
+    grid-area: stack;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 16px 24px;
+    margin: 0;
+    padding: 20px 26px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.03);
+}
+.stack dt { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.stack dd { margin: 2px 0 0; font-weight: 600; }
+.facts-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+.facts-cta .btn-ghost { padding: 10px 16px; }
+
+/* Fade-in: the hero rises in one cascade (~0.6 s), the rest when it scrolls into view. */
+/* "backwards": the element is visible by default and only hidden while its animation waits to start,
+   so the page never stays blank if animations don't run. */
+.reveal { animation: rise 0.55s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--d) * 80ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.reveal-scroll { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2, .7, .2, 1); }
+.reveal-scroll.in { opacity: 1; transform: none; }
+.project-card.reveal-scroll.in:hover { transform: translateY(-6px); }
+.project-card.reveal-scroll.in { transition: opacity 0.6s ease, transform 0.25s, box-shadow 0.2s, border-color 0.2s; }
+
+@media (max-width: 860px) {
+    .home { padding-top: 0; }
+    .hero { grid-template-columns: 1fr; grid-template-areas: "text" "visual" "looking" "cta"; gap: 22px; }
+    .hero-visual { max-width: 560px; }
+    .featured { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; grid-template-areas: "text" "card" "stack"; }
+    .stack { grid-template-columns: 1fr 1fr; justify-content: stretch; }
+    .home-section { margin-top: 80px; }
+    .stack { padding: 18px 20px; }
+}
+@media (max-width: 600px) {
+    .hero-name { font-size: 2.6rem; }
+    .role { font-size: 1.15rem; margin-bottom: 20px; }
+    .hero-cta { gap: 12px; }
+    .hero-cta .btn-big, .hero-cta .btn-ghost { flex: 1; justify-content: center; padding: 13px 10px; font-size: 1.02rem; }
+    .hero-cta .arrow { display: none; }
+    .facts-cta { flex-direction: column; }
+    .device-labels { font-size: 0.8rem; }
+    .home-section { margin-top: 72px; }
+}
 
 /* ---------- projects: filter ---------- */
 
@@ -422,8 +658,11 @@ svg.ico { width: 1em; height: 1em; flex: none; fill: currentColor; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     .badge-prize::after { animation: none; display: none; }
     .project-card, .project-thumbnail img, .btn-big, .link-list a { transition: none; }
+    .reveal, .reveal-scroll { opacity: 1; transform: none; animation: none; transition: none; }
+    .dot { animation: none; }
 }
 
 /* ======================================================================
