@@ -1,0 +1,119 @@
+/* Résumé : mise en page commune des CV FR et EN (une page A4, une seule colonne pour rester lisible par les ATS).
+   Style sobre : texte noir et gris, un seul bleu marine pour les titres, mots clés en gras, pointillés entre les entrées.
+   Les PDF sont générés depuis ces pages par tools/build_cv.mjs (Chrome headless). */
+
+@page { size: A4; margin: 0; }
+
+:root {
+    --ink: #1b1b1b;
+    --muted: #5a5a5a;
+    --accent: #1f3a5f;     /* navy: name line, section titles, project names */
+    --rule: #b9c2cf;
+    --dots: #a3a3a3;
+}
+
+* { box-sizing: border-box; }
+
+html { background: #9a9a9a; }
+
+body {
+    margin: 0;
+    color: var(--ink);
+    font: 9.3pt/1.42 "Segoe UI", Calibri, Arial, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.sheet {
+    width: 210mm;
+    height: 297mm;
+    margin: 24px auto;
+    padding: 10mm 15mm 9mm;
+    background: #fff;
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+@media print {
+    html { background: #fff; }
+    .sheet { margin: 0; box-shadow: none; }
+}
+
+a { color: inherit; text-decoration: none; }
+b, strong { font-weight: 600; }
+
+/* ---------- Header ---------- */
+header { text-align: center; }
+h1 {
+    margin: 0;
+    font-size: 22pt;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+}
+.role {
+    margin: 2px 0 0;
+    font-size: 11.5pt;
+    font-weight: 600;
+    color: var(--accent);
+}
+.contact {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 8.8pt;
+}
+.contact span + span::before { content: "|"; margin: 0 7px; color: var(--rule); }
+.contact.links { margin-top: 1px; }
+.contact b { color: var(--ink); }
+
+/* ---------- Pitch ---------- */
+.pitch {
+    margin: 9px 0 0;
+    padding: 7px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+}
+.pitch p { margin: 0; }
+.pitch p + p { margin-top: 2px; }
+
+/* ---------- Sections ---------- */
+h2 {
+    margin: 13px 0 5px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--accent);
+    font-size: 10.5pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.entry { break-inside: avoid; }
+.entry + .entry {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px dotted var(--dots);
+}
+.entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+.entry-head h3 { margin: 0; font-size: 10.2pt; font-weight: 700; color: var(--accent); }
+.entry-head h3 .what { font-weight: 400; color: var(--muted); }
+.entry-head h3 .award { font-weight: 700; color: #a8650a; }   /* the jam prize: the one detail that must catch the eye */
+.date { flex: none; font-size: 9pt; color: var(--muted); }
+.context { margin: 0; color: var(--muted); font-size: 9pt; font-style: italic; }
+
+ul { margin: 2px 0 0; padding-left: 14px; }
+li { margin: 1px 0; }
+li::marker { color: var(--muted); }
+
+.plain { margin: 0; }
+
+/* ---------- Skills / education ---------- */
+.lines { margin: 0; }
+.lines div { display: flex; gap: 8px; margin: 1px 0; }
+.lines dt { flex: none; width: 32mm; font-weight: 600; }
+.lines dd { margin: 0; }

@@ -387,6 +387,8 @@ html { scroll-behavior: smooth; }
 .stack dd { margin: 2px 0 0; font-weight: 600; }
 .facts-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
 .facts-cta .btn-ghost { padding: 10px 16px; }
+.facts-cta .cv-alt { width: 100%; font-size: 0.88rem; color: var(--muted); text-underline-offset: 3px; }
+.facts-cta .cv-alt:hover { color: var(--accent); }
 
 /* Fade-in: the hero rises in one cascade (~0.6 s), the rest when it scrolls into view. */
 /* "backwards": the element is visible by default and only hidden while its animation waits to start,
@@ -638,6 +640,7 @@ html { scroll-behavior: smooth; }
 .link-list .linkedin .logo { background: #0a66c2; }
 .link-list .github   .logo { background: #3b3355; }
 .link-list .itch     .logo { background: #fa5c5c; }
+.link-list .cv       .logo { background: #8b6bff; }
 .link-list .text { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
 .link-list .label { font-family: var(--title); font-weight: 900; font-size: 1.15rem; }
 .link-list .handle { color: var(--muted); overflow-wrap: anywhere; }
