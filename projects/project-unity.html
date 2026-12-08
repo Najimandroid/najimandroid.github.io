@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unity | Najim Bakkali</title>
+    <title data-i18n="title">Unity | Najim Bakkali</title>
+    <meta name="description" data-i18n-content="meta" content="Unity prototypes by Najim Bakkali, made during an internship: Hack 'n Escape, a stealth game with a state-machine monster, and Untitled Pachinko Game.">
     <link rel="stylesheet" href="../css/site.css">
+    <link rel="stylesheet" href="../css/common.css">
+    <script src="../js/boot.js"></script>
 </head>
 
 <body class="project-page">
@@ -12,24 +15,28 @@
     <nav class="topnav">
         <a href="../index.html" class="brand">NB</a>
         <div class="links">
-            <a href="../index.html">Home</a>
-            <a href="../projects.html" class="active">Projects</a>
-            <a href="../links.html">My Links</a>
+            <a href="../index.html" data-i18n="nav.home">Home</a>
+            <a href="../projects.html" class="active" data-i18n="nav.projects">Projects</a>
+            <a href="../links.html" data-i18n="nav.links">My Links</a>
+            <button type="button" class="lang-toggle" lang="fr" aria-label="Passer en français"><span data-lang="en">EN</span><span data-lang="fr">FR</span></button>
         </div>
     </nav>
 
     <main>
 
-        <!-- ========================= -->
-        <!--        HEADER SECTION     -->
-        <!-- ========================= -->
+        <!-- ========================= HEADER ========================= -->
+        <!-- Same order as every project page: context pill, title, subtitle, media, then the sidebar and the overview. -->
         <section class="project-header">
 
-            <h1 class="project-title">Unity Projects</h1>
-            <p class="project-subtitle">Hack 'n Escape & Untitled Pachinko Game</p>
+            <div class="pill reveal" style="--d:0">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 4h6V5H9z"/></svg>
+                <span data-i18n="pill">Internship · solo</span>
+            </div>
+            <h1 class="project-title reveal" style="--d:1" data-i18n="h1">Unity Projects</h1>
+            <p class="project-subtitle reveal" style="--d:2">Hack 'n Escape &amp; Untitled Pachinko Game</p>
 
-            <!-- IMAGE CAROUSEL -->
-            <div class="carousel-container">
+            <!-- IMAGE CAROUSEL: radio buttons pick the slide (no script) -->
+            <div class="carousel-container reveal" style="--d:3">
 
                 <input type="radio" name="slides" id="slide1" checked>
                 <input type="radio" name="slides" id="slide2">
@@ -37,23 +44,10 @@
                 <input type="radio" name="slides" id="slide4">
 
                 <div class="carousel-track">
-
-                    <div class="carousel-slide">
-                        <img src="../img/hacknescape_3.png" alt="Hack N Escape">
-                    </div>
-
-                    <div class="carousel-slide">
-                        <img src="../img/hacknescape_2.png" alt="Hack N Escape">
-                    </div>
-
-                    <div class="carousel-slide">
-                        <img src="../img/pachinko_1.png" alt="Pachinko">
-                    </div>
-
-                    <div class="carousel-slide">
-                        <img src="../img/pachinko_2.png" alt="Pachinko">
-                    </div>
-
+                    <div class="carousel-slide"><img src="../img/hacknescape_3.png" alt="Hack 'n Escape screenshot" data-i18n-alt="alt.hack"></div>
+                    <div class="carousel-slide"><img src="../img/hacknescape_2.png" alt="Hack 'n Escape screenshot" data-i18n-alt="alt.hack"></div>
+                    <div class="carousel-slide"><img src="../img/pachinko_1.png" alt="Untitled Pachinko Game screenshot" data-i18n-alt="alt.pachinko"></div>
+                    <div class="carousel-slide"><img src="../img/pachinko_2.png" alt="Untitled Pachinko Game screenshot" data-i18n-alt="alt.pachinko"></div>
                 </div>
 
                 <!-- Arrows -->
@@ -71,92 +65,86 @@
 
             </div>
 
-            <div class="project-info-layout">
+            <div class="project-info-layout reveal" style="--d:4">
 
-                <!-- SIDEBAR TECH INFO -->
+                <!-- SIDEBAR: the same headings, in the same order, on every project page -->
                 <aside class="project-sidebar">
 
-                    <h3>Platform</h3>
-                    <p>Windows PC</p>
+                    <h3 data-i18n="s.platform">Platform</h3>
+                    <p data-i18n="s.windows">Windows PC</p>
 
-                    <h3>Engine</h3>
-                    <p>Unity 6.0</p>
+                    <h3 data-i18n="s.engine">Engine</h3>
+                    <p>Unity 6.0 · C#</p>
 
-                    <h3>Language</h3>
-                    <p>C#</p>
+                    <h3 data-i18n="s.tools">Tools</h3>
+                    <p>Visual Studio 2022</p>
 
-                    <h3>Tools Used</h3>
-                    <p>Unity, Visual Studio 2022</p>
+                    <h3 data-i18n="s.duration">Duration</h3>
+                    <p data-i18n="s.durationText">Pachinko: under 1 week<br>Hack 'n Escape: about 2 weeks<br><span class="dim">internship at Learn Dev 3D, May – July 2025</span></p>
 
-                    <h3>Context</h3>
-                    <p>Internship at Learn Dev 3D<br>May – July 2025</p>
+                    <h3 data-i18n="s.team">Team Size</h3>
+                    <p>Solo</p>
 
-                    <h3>Duration</h3>
-                    <p>Pachinko: under 1 week<br>Hack 'n Escape: about 2 weeks</p>
-
-                    <h3>Team Size</h3>
-                    <p>1</p>
-
-                    <h3>Role</h3>
-                    <p>Gameplay Programmer, Systems Designer </p>
+                    <h3 data-i18n="s.role">My Role</h3>
+                    <p data-i18n="s.roles">Gameplay Programmer<br>Systems Designer</p>
 
                 </aside>
 
                 <!-- OVERVIEW -->
                 <section class="project-overview">
 
-                    <h2>Overview</h2>
+                    <h2 data-i18n="o.h2">Overview</h2>
 
-                    <p>
-                        During a two-month Unity internship at Learn Dev 3D (May – July 2025), I worked on several Unity projects aimed at learning
-                        the fundamentals of the engine while building my first game-focused portfolio.
-                        Each project was designed as a short prototype with a specific learning objective rather than
-                        as a fully polished game.
-                    </p>
+                    <div data-i18n="o.text">
+                        <p>
+                            During a two-month Unity internship at Learn Dev 3D (May – July 2025), I worked on several Unity projects aimed at learning
+                            the fundamentals of the engine while building my first game-focused portfolio.
+                            Each project was designed as a short prototype with a specific learning objective rather than
+                            as a fully polished game.
+                        </p>
 
-                    <p>
-                        Over the course of the internship, I developed four solo prototypes in the following order:
-                        a Pachinko game, a gardening game, a stealth game, and a photography game.
-                        Each project introduced new Unity concepts and helped me progressively become more comfortable
-                        with the engine, its workflow, and its tools.
-                    </p>
+                        <p>
+                            Over the course of the internship, I developed four solo prototypes in the following order:
+                            a Pachinko game, a gardening game, a stealth game, and a photography game.
+                            Each project introduced new Unity concepts and helped me progressively become more comfortable
+                            with the engine, its workflow, and its tools.
+                        </p>
 
-                    <p>
-                        <em>Untitled Pachinko Game</em> was my very first Unity project. Its main purpose was to familiarize me
-                        with Unity’s 3D tools, basic animations, and particle systems.
-                        It served as an introduction to scene construction, simple interactions, and visual feedback.
-                    </p>
+                        <p>
+                            <em>Untitled Pachinko Game</em> was my very first Unity project. Its main purpose was to familiarize me
+                            with Unity’s 3D tools, basic animations, and particle systems.
+                            It served as an introduction to scene construction, simple interactions, and visual feedback.
+                        </p>
 
-                    <p>
-                        <em>Hack ’n Escape</em> is a small stealth prototype where I focused on gameplay logic and AI behaviour.
-                        Through this project, I learned how to implement simple enemy states, detection logic, and player feedback
-                        using Unity’s scripting system.
-                    </p>
+                        <p>
+                            <em>Hack ’n Escape</em> is a small stealth prototype where I focused on gameplay logic and AI behaviour.
+                            Through this project, I learned how to implement simple enemy states, detection logic, and player feedback
+                            using Unity’s scripting system.
+                        </p>
 
-                    <p>
-                        While these projects are relatively small in scope, they represent an important learning phase.
-                        More detailed explanations of the technical and design choices can be found in the Technical Breakdown
-                        section below.
-                    </p>
+                        <p>
+                            While these projects are relatively small in scope, they represent an important learning phase.
+                            More detailed explanations of the technical and design choices can be found in the Technical Breakdown
+                            section below.
+                        </p>
+                    </div>
 
-                    <h2>Projects Goals</h2>
+                    <h2 data-i18n="goals.h2">Project Goals</h2>
 
-                    <ul>
+                    <ul data-i18n="goals.list">
                         <li>Learn the core concepts and workflows of Unity.</li>
                         <li>Produce playable prototypes within a limited time frame.</li>
                         <li>Experiment with different genres and gameplay systems.</li>
                         <li>Build a first game portfolio by publishing projects on itch.io.</li>
                     </ul>
 
-                    <h2>Links</h2>
+                    <h2 data-i18n="links.h2">Links</h2>
 
-                    <a href="https://najimandroid.itch.io/untitled-pachinko-game"
-                       class="btn" target="_blank">
+                    <a href="https://najimandroid.itch.io/untitled-pachinko-game" class="btn" target="_blank" rel="noopener" data-i18n="links.pachinko">
                         Untitled Pachinko Game on itch.io
                     </a>
 
-                    <a href="https://najimandroid.itch.io/hack-n-escape"
-                       class="btn" target="_blank">
+                    <a href="https://najimandroid.itch.io/hack-n-escape" class="btn" target="_blank" rel="noopener" data-i18n="links.hack">
                         Hack 'n Escape on itch.io
                     </a>
 
@@ -168,28 +156,21 @@
 
         <hr class="section-divider">
 
-
-        <!-- ========================= -->
-        <!--       VIDEO SECTION       -->
-        <!-- ========================= -->
+        <!-- ========================= VIDEOS ========================= -->
         <section class="project-video">
 
-            <h2>Projects Showcase</h2>
+            <h2 data-i18n="videos.h2">Gameplay Videos</h2>
 
             <div class="video-wrapper">
-                <iframe width="100%" height="500"
-                        src="https://www.youtube.com/embed/-cLsz4InyU4"
-                        title="Untitled Pachinko Game Gameplay Video"
-                        frameborder="0"
+                <iframe src="https://www.youtube.com/embed/-cLsz4InyU4"
+                        title="Untitled Pachinko Game gameplay video" data-i18n-title="videos.pachinko"
                         allowfullscreen>
                 </iframe>
             </div>
 
             <div class="video-wrapper">
-                <iframe width="100%" height="500"
-                        src="https://www.youtube.com/embed/rT1quY6P0y8"
-                        title="Hack &apos;N Escape Gameplay Video"
-                        frameborder="0"
+                <iframe src="https://www.youtube.com/embed/rT1quY6P0y8"
+                        title="Hack 'n Escape gameplay video" data-i18n-title="videos.hack"
                         allowfullscreen>
                 </iframe>
             </div>
@@ -198,16 +179,14 @@
 
         <hr class="section-divider">
 
-        <!-- ========================= -->
-        <!--      TECHNICAL SECTION    -->
-        <!-- ========================= -->
-        <section>
+        <!-- ========================= TECHNICAL ========================= -->
+        <section class="project-technical">
 
-            <h2>Technical Breakdown</h2>
+            <h2 data-i18n="tech.h2">Technical Breakdown</h2>
 
             <details class="technical-section">
-                <summary>Project Structure & Modular Systems</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.structure">Project Structure &amp; Modular Systems</summary>
+                <div class="technical-content" data-i18n="tech.structureText">
 
                     <p>
                         Both Unity projects were built with a strong focus on clarity and modularity.
@@ -238,8 +217,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>Input System</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.input">Input System</summary>
+                <div class="technical-content" data-i18n="tech.inputText">
 
                     <p>
                         For player controls, I exclusively used Unity’s new Input System, rather than the legacy Input Manager.
@@ -263,8 +242,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>Animations & Particles</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.anim">Animations &amp; Particles</summary>
+                <div class="technical-content" data-i18n="tech.animText">
 
                     <p>
                         Unity’s animation system played an important role in both projects, especially for visual clarity and feedback.
@@ -294,8 +273,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>AI & State Machine (Hack ’n Escape)</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.ai">AI &amp; State Machine (Hack ’n Escape)</summary>
+                <div class="technical-content" data-i18n="tech.aiText">
 
                     <p>
                         Hack ’n Escape was my infiltration-focused prototype and the most technically involved Unity project.
@@ -317,7 +296,7 @@
                         Fish Fighters, adapting it to a different technical context.
                     </p>
 
-                    <h3>Navigation & Perception</h3>
+                    <h3>Navigation &amp; Perception</h3>
 
                     <p>
                         The monster uses:
@@ -339,7 +318,7 @@
                         This behavior creates a more believable and “intelligent” enemy without complex algorithms.
                     </p>
 
-                    <h3>Sound Awareness & Alert State</h3>
+                    <h3>Sound Awareness &amp; Alert State</h3>
 
                     <p>
                         The monster also reacts to sound events.
@@ -349,9 +328,7 @@
 
                     <p>
                         This logic was inspired by an
-                        <a href="https://www.youtube.com/watch?v=UuHNmVPDauc" target="_blank" rel="noopener noreferrer">
-                            AI algorithm
-                        </a>
+                        <a href="https://www.youtube.com/watch?v=UuHNmVPDauc" target="_blank" rel="noopener noreferrer">AI algorithm</a>
                         I previously implemented for a school project, which helped me translate theoretical concepts
                         into a practical Unity implementation.
                     </p>
@@ -360,8 +337,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>Audio & Atmosphere</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.audio">Audio &amp; Atmosphere</summary>
+                <div class="technical-content" data-i18n="tech.audioText">
 
                     <p>
                         Audio feedback was used extensively to reinforce gameplay states, especially in Hack ’n Escape.
@@ -391,8 +368,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>Game Flow & Reset Logic</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.flow">Game Flow &amp; Reset Logic</summary>
+                <div class="technical-content" data-i18n="tech.flowText">
 
                     <p>
                         Special care was taken to ensure that both games reset properly after a win or a loss.
@@ -419,8 +396,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>Scope & Production Context</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.scope">Scope &amp; Production Context</summary>
+                <div class="technical-content" data-i18n="tech.scopeText">
 
                     <p>
                         The two showcased Unity projects were developed under different time constraints:
@@ -445,8 +422,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>What I Learned Working with Unity</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.learned">What I Learned Working with Unity</summary>
+                <div class="technical-content" data-i18n="tech.learnedText">
 
                     <p>
                         Working on these projects helped me build a solid foundation in Unity development:
@@ -475,10 +452,11 @@
 
         </section>
 
-
     </main>
 
     <footer class="site-foot"><p class="foot">© Najim Bakkali 2026</p></footer>
 
+    <script src="../js/fr/unity.js"></script>
+    <script src="../js/site.js"></script>
 </body>
 </html>

@@ -28,6 +28,7 @@
     --radius: 16px;
     --gold-dark: #b9781a;
     --title: "MPLUS Rounded", "Segoe UI", system-ui, sans-serif;
+    --lang-accent: var(--accent); /* the EN / FR switch (css/common.css) */
 }
 
 * { box-sizing: border-box; }
@@ -164,7 +165,7 @@ svg.ico { width: 1em; height: 1em; flex: none; fill: currentColor; }
 .btn-big:hover .arrow { transform: translateX(4px); }
 
 /* ---------- home ---------- */
-/* Three sections only (hero, about, featured games), with room to breathe.
+/* Three sections only (hero, about, featured projects), with room to breathe.
    Contact links live on the My Links page. */
 
 html { scroll-behavior: smooth; }
@@ -333,7 +334,15 @@ html { scroll-behavior: smooth; }
     background: linear-gradient(90deg, var(--accent), var(--accent-2));
 }
 
-.featured { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+/* Three cards in a row, a little more compact than on the Projects page, so the whole section
+   (title, cards and "See more projects") fits in one screen on a laptop. */
+.featured { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.featured .project-content { padding: 22px 18px 18px; }
+.featured .project-content h3 { font-size: 1.35rem; margin-bottom: 10px; }
+.featured .chips { margin-bottom: 12px; gap: 6px; }
+.featured .chips li { padding: 2px 10px; font-size: 0.82rem; }
+.featured .project-description { font-size: 0.97rem; line-height: 1.6; margin-bottom: 16px; }
+.featured .badge-prize b { font-size: 0.9rem; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
 .chips li {
@@ -345,7 +354,7 @@ html { scroll-behavior: smooth; }
     border: 1px solid var(--line);
 }
 
-.more-projects { margin-top: 40px; text-align: center; }
+.more-projects { margin-top: 32px; text-align: center; }
 
 /* About: the personal text on the left, the practical facts on the right (same height), the tech stack in a row below. */
 .about-grid {
@@ -390,21 +399,13 @@ html { scroll-behavior: smooth; }
 .facts-cta .cv-alt { width: 100%; font-size: 0.88rem; color: var(--muted); text-underline-offset: 3px; }
 .facts-cta .cv-alt:hover { color: var(--accent); }
 
-/* Fade-in: the hero rises in one cascade (~0.6 s), the rest when it scrolls into view. */
-/* "backwards": the element is visible by default and only hidden while its animation waits to start,
-   so the page never stays blank if animations don't run. */
-.reveal { animation: rise 0.55s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--d) * 80ms); }
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.reveal-scroll { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2, .7, .2, 1); }
-.reveal-scroll.in { opacity: 1; transform: none; }
-.project-card.reveal-scroll.in:hover { transform: translateY(-6px); }
-.project-card.reveal-scroll.in { transition: opacity 0.6s ease, transform 0.25s, box-shadow 0.2s, border-color 0.2s; }
+/* The fade-in (.reveal, .reveal-scroll) is in css/common.css, shared with every page. */
 
 @media (max-width: 860px) {
     .home { padding-top: 0; }
     .hero { grid-template-columns: 1fr; grid-template-areas: "text" "visual" "looking" "cta"; gap: 22px; }
     .hero-visual { max-width: 560px; }
-    .featured { grid-template-columns: 1fr; }
+    .featured { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
     .about-grid { grid-template-columns: 1fr; grid-template-areas: "text" "card" "stack"; }
     .stack { grid-template-columns: 1fr 1fr; justify-content: stretch; }
     .home-section { margin-top: 80px; }
@@ -664,7 +665,6 @@ html { scroll-behavior: smooth; }
     html { scroll-behavior: auto; }
     .badge-prize::after { animation: none; display: none; }
     .project-card, .project-thumbnail img, .btn-big, .link-list a { transition: none; }
-    .reveal, .reveal-scroll { opacity: 1; transform: none; animation: none; transition: none; }
     .dot { animation: none; }
 }
 
@@ -674,6 +674,20 @@ html { scroll-behavior: smooth; }
    ====================================================================== */
 
 .project-page .project-header { text-align: center; }
+/* Context pill above the title (internship, school projects), like on the other project pages */
+.project-page .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 14px;
+    padding: 6px 16px 6px 12px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffb3cf, var(--accent));
+    color: #1a0f24;
+    font: 900 0.95rem/1 var(--title);
+    box-shadow: 0 4px 0 #b8456f, 0 10px 26px var(--glow);
+}
+.project-page .pill svg { width: 18px; height: 18px; fill: currentColor; }
 .project-page .project-title {
     font-family: var(--title);
     font-weight: 900;
@@ -777,6 +791,7 @@ html { scroll-behavior: smooth; }
     color: var(--accent);
 }
 .project-sidebar p { margin: 0 0 16px; font-size: 0.97rem; line-height: 1.45; color: #ece7ff; }
+.project-sidebar .dim { color: var(--muted); font-size: 0.88rem; }
 .project-overview h2 { margin-top: 36px; }
 .project-overview h2:first-child { margin-top: 0; }
 .project-overview ul { padding-left: 20px; }

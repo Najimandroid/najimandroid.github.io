@@ -1,0 +1,65 @@
+/* Résumé : petits styles partagés par toutes les pages (accueil, projets, liens, pages projet) :
+   le fondu d'apparition et le bouton de langue EN / FR. Chargé après la feuille de style de la page. */
+
+/* Shared by every page, loaded after the page's own stylesheet: the fade-in and the EN / FR switch.
+   Each stylesheet sets --lang-accent to its own accent colour. */
+
+/* ---------- fade-in ---------- */
+/* The top of the page rises in one cascade (.reveal, delay from --d); the rest fades in when it scrolls
+   into view (.reveal-scroll, js/site.js adds .in). The movement uses `translate`, not `transform`,
+   so it never fights the hover effects of cards and buttons. */
+@keyframes rise { from { opacity: 0; translate: 0 16px; } }
+
+.reveal { animation: rise 0.55s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--d, 0) * 80ms); }
+
+/* Hidden only when scripts run (boot.js adds .js), so the page never stays blank without them. */
+.js .reveal-scroll:not(.in) { opacity: 0; }
+.reveal-scroll.in { animation: rise 0.6s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: var(--stagger, 0ms); }
+
+/* While the French text is being put in, the page stays hidden (a fraction of a second).
+   If the script fails, the page shows anyway after 1.5 s. */
+html.i18n-wait body { opacity: 0; animation: i18n-failsafe 0s 1.5s forwards; }
+@keyframes i18n-failsafe { to { opacity: 1; } }
+
+/* ---------- language switch, at the end of the top bar ---------- */
+.links { align-items: center; }
+
+.lang-toggle {
+    display: inline-flex;
+    gap: 2px;
+    margin: 0;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: inherit;
+    font: 700 0.78rem/1 "Segoe UI", system-ui, sans-serif;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+}
+.lang-toggle span {
+    padding: 5px 9px;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.6);
+    transition: background 0.2s, color 0.2s;
+}
+.lang-toggle:hover span { color: #fff; }
+html:not([lang="fr"]) .lang-toggle [data-lang="en"],
+html[lang="fr"] .lang-toggle [data-lang="fr"] {
+    background: var(--lang-accent, #ff7aa8);
+    color: #14101f;
+}
+.lang-toggle:focus-visible { outline: 2px solid var(--lang-accent, #ff7aa8); outline-offset: 3px; }
+
+@media (max-width: 600px) {
+    .topnav .links { gap: 14px; }
+    .lang-toggle span { padding: 4px 7px; }
+}
+@media (max-width: 380px) {
+    .topnav .links { gap: 11px; font-size: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-scroll.in { animation: none; }
+    .js .reveal-scroll:not(.in) { opacity: 1; }
+}

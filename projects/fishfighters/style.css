@@ -21,6 +21,7 @@
     --aqua: #6fd6f5;
     --kelp: #7fd88f;
     --column: 1000px;
+    --lang-accent: var(--gold); /* the EN / FR switch (../../css/common.css) */
     --radius: 16px;
     --title: "MPLUS Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
 }
@@ -169,13 +170,29 @@ a { color: var(--aqua); }
     margin: 6px auto 0;
     border-radius: 24px;
     box-shadow: 0 6px 0 #0b3a66, 0 14px 30px rgba(0, 0, 0, 0.5);
-    animation: bob 3.5s ease-in-out infinite;
+    animation: rise 0.55s cubic-bezier(.2, .7, .2, 1) backwards, bob 3.5s ease-in-out infinite; /* rise: the page fade-in (common.css) */
 }
 
 @keyframes bob {
     0%, 100% { transform: rotate(-3deg); }
     50% { transform: rotate(3deg) translateY(-3px); }
 }
+
+/* Context pill under the icon (solo project), like the award on Kaboom and the pill on GCEngine */
+.project-header { text-align: center; }
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 6px 16px 6px 12px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffe28a, var(--gold));
+    color: #2b1d00;
+    font: 900 0.95rem/1 var(--title);
+    box-shadow: 0 4px 0 #b9831c, 0 10px 26px rgba(255, 194, 61, 0.25);
+}
+.pill svg { width: 18px; height: 18px; fill: currentColor; }
 
 .project-title {
     margin: 14px 0 6px;
@@ -278,6 +295,7 @@ a { color: var(--aqua); }
     grid-template-columns: 270px 1fr;
     gap: 44px;
     margin-top: 44px;
+    text-align: left;
 }
 
 .project-sidebar {
@@ -322,7 +340,7 @@ a { color: var(--aqua); }
     color: #d8e4f2;
 }
 
-.tags.mine li { border-color: var(--gold); color: var(--gold); }
+.tags li.mine { border-color: var(--gold); color: var(--gold); } /* the tools I built */
 
 .tags li:has(.ico) { display: inline-flex; align-items: center; gap: 6px; padding-left: 8px; }
 .tags .ico { width: 14px; height: 14px; fill: var(--aqua); flex: none; }
@@ -435,6 +453,7 @@ a { color: var(--aqua); }
 
 .tool-media img, .tool-media video { width: 100%; height: 100%; object-fit: cover; }
 .tool-media:has(img), .tool-media:has(video) { border-style: solid; cursor: zoom-in; background: #08162a; }
+.tool-media:has(video) { cursor: auto; } /* the loops have their own controls (seek bar, fullscreen) */
 .tool-media img, .tool-media video { object-fit: contain; }
 
 /* Lightbox: click a tool image to see it full size (page.js) */

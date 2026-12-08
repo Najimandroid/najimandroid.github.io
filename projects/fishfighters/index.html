@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fish Fighters | Najim Bakkali</title>
-    <meta name="description" content="Fish Fighters: a complete tower-defense game in the spirit of The Battle Cats, built on my own C++ engine and tools. Playable on PC and Android.">
+    <title data-i18n="title">Fish Fighters | Najim Bakkali</title>
+    <meta name="description" data-i18n-content="meta" content="Fish Fighters: a complete tower-defense game in the spirit of The Battle Cats, built on my own C++ engine and tools. Playable on PC and Android.">
     <link rel="icon" href="assets/ui/game_icon.png">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <script src="../../js/boot.js"></script>
 </head>
 <body>
     <!-- Living background: the game's own creatures swim in the page margins (ocean.js). -->
@@ -18,9 +20,10 @@
     <nav class="topnav">
         <a href="../../index.html" class="brand">NB</a>
         <div class="links">
-            <a href="../../index.html">Home</a>
-            <a href="../../projects.html" class="active">Projects</a>
-            <a href="../../links.html">My Links</a>
+            <a href="../../index.html" data-i18n="nav.home">Home</a>
+            <a href="../../projects.html" class="active" data-i18n="nav.projects">Projects</a>
+            <a href="../../links.html" data-i18n="nav.links">My Links</a>
+            <button type="button" class="lang-toggle" lang="fr" aria-label="Passer en français"><span data-lang="en">EN</span><span data-lang="fr">FR</span></button>
         </div>
     </nav>
 
@@ -28,32 +31,37 @@
 
         <!-- ========================= HEADER ========================= -->
         <section class="project-header">
-            <img class="app-icon" src="assets/media/ff_icon.webp" alt="Fish Fighters app icon">
-            <h1 class="project-title">Fish Fighters</h1>
-            <p class="project-subtitle">A tower-defense game in the spirit of <em>The Battle Cats</em> · playable on PC &amp; Android</p>
+            <img class="app-icon" src="assets/media/ff_icon.webp" alt="Fish Fighters app icon" data-i18n-alt="icon">
+            <br>
+            <div class="pill reveal" style="--d:1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-9 2.2-9 5.5V22h18v-2.5c0-3.3-4.6-5.5-9-5.5z"/></svg>
+                <span data-i18n="pill">Solo project · own C++ engine</span>
+            </div>
+            <h1 class="project-title reveal" style="--d:2">Fish Fighters</h1>
+            <p class="project-subtitle reveal" style="--d:3" data-i18n="subtitle">A tower-defense game in the spirit of <em>The Battle Cats</em> · playable on PC &amp; Android</p>
 
             <!-- Gallery: trailer + screenshots, main view + thumbnails (page.js) -->
-            <div class="gallery" id="gallery">
+            <div class="gallery reveal" style="--d:4" id="gallery">
                 <div class="gallery-main">
                     <!-- Trailer, hosted with the site for now. Once it is on YouTube, an embed can replace it. -->
-                    <video controls preload="none" playsinline poster="assets/media/trailer_poster.webp" aria-label="Fish Fighters trailer">
+                    <video controls preload="none" playsinline poster="assets/media/trailer_poster.webp" aria-label="Fish Fighters trailer" data-i18n-aria-label="trailer">
                         <source src="assets/media/trailer.mp4" type="video/mp4">
                     </video>
-                    <img src="assets/media/ff_battle.webp" alt="Boss fight: the Small Snail attacks in the middle of the battle" hidden>
-                    <button class="gallery-arrow prev" aria-label="Previous">&#10094;</button>
-                    <button class="gallery-arrow next" aria-label="Next">&#10095;</button>
+                    <img src="assets/media/ff_battle.webp" alt="Boss fight: the Small Snail attacks in the middle of the battle" data-i18n-alt="g.battle" hidden>
+                    <button class="gallery-arrow prev" aria-label="Previous" data-i18n-aria-label="prev">&#10094;</button>
+                    <button class="gallery-arrow next" aria-label="Next" data-i18n-aria-label="next">&#10095;</button>
                 </div>
                 <div class="gallery-thumbs">
-                    <span class="thumb-video active" data-video><img src="assets/media/trailer_poster.webp" alt="Trailer"></span>
-                    <img src="assets/media/ff_battle.webp" alt="Boss fight: the Small Snail attacks in the middle of the battle" loading="lazy">
-                    <img src="assets/media/ff_phone.webp" alt="The phone version of the game" loading="lazy">
-                    <img src="assets/media/ff_fishtank.webp" alt="The Fish Tank, the game's hub" loading="lazy">
-                    <img src="assets/media/ff_upgrade.webp" alt="A Fish evolves into a Frogfish" loading="lazy">
-                    <img src="assets/media/ff_clam.webp" alt="The Clam Room: a Pufferfish comes out of the clam" loading="lazy">
+                    <span class="thumb-video active" data-video><img src="assets/media/trailer_poster.webp" alt="Trailer" data-i18n-alt="g.trailer"></span>
+                    <img src="assets/media/ff_battle.webp" alt="Boss fight: the Small Snail attacks in the middle of the battle" data-i18n-alt="g.battle" loading="lazy">
+                    <img src="assets/media/ff_phone.webp" alt="The phone version of the game" data-i18n-alt="g.phone" loading="lazy">
+                    <img src="assets/media/ff_fishtank.webp" alt="The Fish Tank, the game's hub" data-i18n-alt="g.tank" loading="lazy">
+                    <img src="assets/media/ff_upgrade.webp" alt="A Fish evolves into a Frogfish" data-i18n-alt="g.evolve" loading="lazy">
+                    <img src="assets/media/ff_clam.webp" alt="The Clam Room: a Pufferfish comes out of the clam" data-i18n-alt="g.clam" loading="lazy">
                 </div>
             </div>
 
-            <div class="project-info-layout">
+            <div class="project-info-layout reveal" style="--d:5">
 
                 <!-- SIDEBAR -->
                 <aside class="project-sidebar">
@@ -71,61 +79,60 @@
                         <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></symbol>
                     </svg>
 
-                    <h3>Platforms</h3>
+                    <h3 data-i18n="s.platforms">Platforms</h3>
                     <ul class="tags">
-                        <li><svg class="ico"><use href="#i-pc"/></svg>Windows PC</li>
+                        <li><svg class="ico"><use href="#i-pc"/></svg><span data-i18n="s.windows">Windows PC</span></li>
                         <li><svg class="ico"><use href="#i-android"/></svg>Android</li>
                     </ul>
 
-                    <h3>Engine</h3>
-                    <p>Custom engine</p>
+                    <h3 data-i18n="s.engine">Engine</h3>
+                    <p data-i18n="s.own">Custom engine</p>
                     <ul class="tags">
                         <li><svg class="ico"><use href="#i-cpp"/></svg>C++20</li>
                         <li><svg class="ico"><use href="#i-sfml"/></svg>SFML 3</li>
                     </ul>
 
-                    <h3>My Tools</h3>
-                    <ul class="tags mine"><li>FishEditor</li><li>Sprite importer</li><li>Debug tools</li></ul>
-
-                    <h3>Other Tools</h3>
+                    <h3 data-i18n="s.tools">Tools</h3>
                     <ul class="tags">
+                        <li class="mine">FishEditor</li>
+                        <li class="mine" data-i18n="s.importer">Sprite importer</li>
+                        <li class="mine" data-i18n="s.debug">Debug tools</li>
                         <li><svg class="ico"><use href="#i-code"/></svg>Visual Studio</li>
                         <li><svg class="ico"><use href="#i-cmake"/></svg>CMake</li>
                         <li><svg class="ico"><use href="#i-window"/></svg>ImGui</li>
                         <li><svg class="ico"><use href="#i-brush"/></svg>FireAlpaca</li>
-                        <li><svg class="ico"><use href="#i-spark"/></svg>AI tools</li>
+                        <li><svg class="ico"><use href="#i-spark"/></svg><span data-i18n="s.ai">AI tools</span></li>
                     </ul>
 
-                    <h3>Development</h3>
-                    <p>Prototype: Jul – Nov 2025<br><span class="dim">written by hand, without AI</span></p>
-                    <p>Product: since Nov 2026<br><span class="dim">AI-assisted</span></p>
+                    <h3 data-i18n="s.duration">Duration</h3>
+                    <p data-i18n="s.proto">Prototype: Jul – Nov 2025<br><span class="dim">written by hand, without AI</span></p>
+                    <p data-i18n="s.product">Product: since Nov 2026<br><span class="dim">AI-assisted</span></p>
 
-                    <h3>Team Size</h3>
+                    <h3 data-i18n="s.team">Team Size</h3>
                     <p>Solo</p>
 
-                    <h3>Role</h3>
-                    <p>Solo developer</p>
-                    <ul class="lines"><li>Gameplay programming</li><li>Systems &amp; tools</li><li>Game design</li><li>Art &amp; animation</li></ul>
+                    <h3 data-i18n="s.role">My Role</h3>
+                    <ul class="lines" data-i18n="s.roles"><li>Gameplay programming</li><li>Systems &amp; tools</li><li>Game design</li><li>Art &amp; animation</li></ul>
                 </aside>
 
                 <!-- OVERVIEW -->
                 <section class="project-overview">
-                    <h2>Overview</h2>
+                    <h2 data-i18n="o.h2">Overview</h2>
 
-                    <p>
+                    <p data-i18n="o.p1">
                         I've always loved <em>The Battle Cats</em>: simple controls, real strategic depth.
                         Fish Fighters started as a challenge: could I make a game like that from scratch,
                         on my own C++ engine, without Unity or Unreal?
                     </p>
 
-                    <p>
+                    <p data-i18n="o.p2">
                         Today it's a complete game: a 60-stage chapter (the first 27 are playable on itch.io
                         while I finish drawing the rest), a dozen fish to unlock
                         and evolve, bosses and special stages, an economy and a progression system,
                         playable on PC and Android.
                     </p>
 
-                    <p>
+                    <p data-i18n="o.p3">
                         It was built in two phases. First, a prototype I wrote entirely by hand, without AI,
                         over about four months of work: the goal was to learn how to architect a C++ game
                         without an engine (ownership and smart pointers, clean classes, data-driven content,
@@ -134,14 +141,14 @@
                         the design, the architecture, the art and the final say on every change.
                     </p>
 
-                    <p>
+                    <p data-i18n="o.p4">
                         I designed the game, drew every creature and built the tools that let one person
                         produce a full game: FishEditor to build and balance stages, an importer that turns
                         my drawings into game-ready sprite sheets, and in-game debug tools.
                     </p>
 
-                    <h2>Project Goals</h2>
-                    <ul>
+                    <h2 data-i18n="goals.h2">Project Goals</h2>
+                    <ul data-i18n="goals.list">
                         <li>Learn to architect a C++ game without an engine, by writing the prototype entirely by hand.</li>
                         <li>Make a complete, finished game in the spirit of <em>The Battle Cats</em>.</li>
                         <li>Build it on my own C++ engine, without Unity or Unreal.</li>
@@ -150,19 +157,19 @@
                         <li>Ship it on PC and Android.</li>
                     </ul>
 
-                    <h2>Play it</h2>
+                    <h2 data-i18n="links.h2">Links</h2>
                     <div class="play-box">
                         <a class="btn btn-primary" href="https://najimandroid.itch.io/fish-fighters" target="_blank" rel="noopener">
                             <!-- itch.io logo: Simple Icons (CC0) -->
                             <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.130-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.950-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.950.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.950-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.950.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.950.794h-.16a2.787 2.787 0 0 1-1.950-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.920 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.070-2.030-.075-3.156-1.550-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.950-3.156 3.026-1.370-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.920-2.934zM12 12.714c-.002.002-2.140 1.964-2.523 2.662l1.400-.056v1.220c0 .056.560.033 1.123.007.562.026 1.124.050 1.124-.008v-1.220l1.400.055C14.138 14.677 12 12.713 12 12.713z"/></svg>
-                            Play on itch.io
+                            <span data-i18n="links.play">Play on itch.io</span>
                         </a>
-                        <span class="platforms"><span class="badge">Windows</span><span class="badge">Android</span> free download</span>
+                        <span class="platforms"><span class="badge">Windows</span><span class="badge">Android</span> <span data-i18n="links.free">free download</span></span>
                     </div>
                     <a class="btn btn-github" href="https://github.com/Najimandroid/Fish_Fighters" target="_blank" rel="noopener">
                         <!-- GitHub logo: Simple Icons (CC0) -->
                         <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                        Source code on GitHub
+                        <span data-i18n="links.github">Source code on GitHub</span>
                     </a>
                 </section>
             </div>
@@ -172,34 +179,34 @@
 
         <!-- ========================= TWO PHASES ========================= -->
         <section class="project-phases">
-            <h2>Two Phases</h2>
-            <p class="section-lead">
+            <h2 data-i18n="phases.h2">Two Phases</h2>
+            <p class="section-lead" data-i18n="phases.lead">
                 First I learned to build a game without an engine, by hand. Then I turned that prototype into a product.
             </p>
             <div class="phases">
                 <article class="phase">
-                    <span class="phase-tag">Phase 1 · Jul – Nov 2025</span>
-                    <h3>The prototype, written by hand</h3>
-                    <p>
+                    <span class="phase-tag" data-i18n="p1.tag">Phase 1 · Jul – Nov 2025</span>
+                    <h3 data-i18n="p1.h3">The prototype, written by hand</h3>
+                    <p data-i18n="p1.text">
                         About 8,900 lines of C++, written without AI. The goal was to learn: project architecture,
                         ownership and smart pointers, clean classes, data-driven content, readable and commented code.
                     </p>
-                    <ul>
+                    <ul data-i18n="p1.list">
                         <li>Entities and their state machine</li>
                         <li>Data-driven stages and waves</li>
                         <li>Player data and progression</li>
                         <li>UI system and ImGui debug tools</li>
                     </ul>
-                    <a class="btn btn-github" href="https://github.com/Najimandroid/Fish_Fighters/releases/tag/v0.1.0-prototype" target="_blank" rel="noopener">See the prototype release (v0.1.0)</a>
+                    <a class="btn btn-github" href="https://github.com/Najimandroid/Fish_Fighters/releases/tag/v0.1.0-prototype" target="_blank" rel="noopener" data-i18n="p1.release">See the prototype release (v0.1.0)</a>
                 </article>
                 <article class="phase">
-                    <span class="phase-tag">Phase 2 · since Nov 2026</span>
-                    <h3>The product, AI-assisted</h3>
-                    <p>
+                    <span class="phase-tag" data-i18n="p2.tag">Phase 2 · since Nov 2026</span>
+                    <h3 data-i18n="p2.h3">The product, AI-assisted</h3>
+                    <p data-i18n="p2.text">
                         Built on the prototype's architecture. AI wrote most of the new code; I kept the design,
                         the architecture, the art and the final say on every change.
                     </p>
-                    <ul>
+                    <ul data-i18n="p2.list">
                         <li>FishEditor and the sprite importer</li>
                         <li>Android port</li>
                         <li>A 60-stage chapter, bosses and special stages</li>
@@ -213,15 +220,15 @@
 
         <!-- ========================= TOOLS ========================= -->
         <section class="project-tools">
-            <h2>The Tools I Built</h2>
-            <p class="section-lead">
+            <h2 data-i18n="tools.h2">The Tools I Built</h2>
+            <p class="section-lead" data-i18n="tools.lead">
                 Making a full game alone means removing every slow, repetitive step.
                 These tools are what made Fish Fighters possible.
             </p>
 
             <article class="tool">
-                <div class="tool-media"><video src="assets/media/tool_editor.mp4" poster="assets/media/tool_editor_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="FishEditor: previewing a unit's animations, then editing a stage's enemy waves"></video></div>
-                <div class="tool-text">
+                <div class="tool-media"><video src="assets/media/tool_editor.mp4" poster="assets/media/tool_editor_poster.webp" controls autoplay muted loop playsinline preload="metadata" aria-label="FishEditor: previewing a unit's animations, then editing a stage's enemy waves" data-i18n-aria-label="tools.editorVideo"></video></div>
+                <div class="tool-text" data-i18n="tools.editor">
                     <h3>FishEditor</h3>
                     <p>
                         A standalone editor built on the same code as the game. I build and balance stages, waves,
@@ -233,8 +240,8 @@
             </article>
 
             <article class="tool">
-                <div class="tool-media"><video src="assets/media/tool_importer.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Sprite importer: the drawing's layers become a sprite sheet, an icon and animation data, then the fish walks"></video></div>
-                <div class="tool-text">
+                <div class="tool-media"><video src="assets/media/tool_importer.mp4" controls autoplay muted loop playsinline preload="metadata" aria-label="Sprite importer: the drawing's layers become a sprite sheet, an icon and animation data, then the fish walks" data-i18n-aria-label="tools.importerVideo"></video></div>
+                <div class="tool-text" data-i18n="tools.importer">
                     <h3>Sprite Importer</h3>
                     <p>
                         I draw every creature frame by frame in FireAlpaca. The importer reads the drawing file
@@ -246,8 +253,8 @@
             </article>
 
             <article class="tool">
-                <div class="tool-media"><video src="assets/media/tool_debug.mp4" poster="assets/media/tool_debug_poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Debug tools: entity labels, attack ranges and the developer tools window during a battle"></video></div>
-                <div class="tool-text">
+                <div class="tool-media"><video src="assets/media/tool_debug.mp4" poster="assets/media/tool_debug_poster.webp" controls autoplay muted loop playsinline preload="metadata" aria-label="Debug tools: entity labels, attack ranges and the developer tools window during a battle" data-i18n-aria-label="tools.debugVideo"></video></div>
+                <div class="tool-text" data-i18n="tools.debug">
                     <h3>In-Game Debug Tools</h3>
                     <p>
                         ImGui panels inside the game: an entity inspector, a spawner, a stage panel,
@@ -262,12 +269,12 @@
 
         <!-- ========================= SKETCHBOOK ========================= -->
         <section class="sketchbook">
-            <h2>Bonus: From My Sketchbook</h2>
-            <p class="section-lead">Pages I drew before and during development. Click one to see it in full.</p>
+            <h2 data-i18n="sketch.h2">Bonus: From My Sketchbook</h2>
+            <p class="section-lead" data-i18n="sketch.lead">Pages I drew before and during development. Click one to see it in full.</p>
             <div class="sketches">
                 <figure>
-                    <img src="assets/media/sketch_architecture.webp" alt="Notebook page: early architecture of the enemy class and its spawn data, with enemy doodles" loading="lazy">
-                    <figcaption>
+                    <img src="assets/media/sketch_architecture.webp" alt="Notebook page: early architecture of the enemy class and its spawn data, with enemy doodles" data-i18n-alt="sketch.a1" loading="lazy">
+                    <figcaption data-i18n="sketch.c1">
                         <b>The first architecture</b>
                         How I first imagined an enemy (health, attack range and type, speed, knockback, foreswing and backswing)
                         and the data of a spawned enemy (boss or not, amount, spawn start, respawn delay, layer, base health).
@@ -275,15 +282,15 @@
                     </figcaption>
                 </figure>
                 <figure>
-                    <img src="assets/media/sketch_snail_star.webp" alt="Notebook page: sketches of the Small Snail and Mr. Star" loading="lazy">
-                    <figcaption>
+                    <img src="assets/media/sketch_snail_star.webp" alt="Notebook page: sketches of the Small Snail and Mr. Star" data-i18n-alt="sketch.a2" loading="lazy">
+                    <figcaption data-i18n="sketch.c2">
                         <b>Small Snail and Mr. Star</b>
                         The first sketches of two enemies that are now in the game. The note says it all: slow, tanky, hits hard.
                     </figcaption>
                 </figure>
                 <figure>
-                    <img src="assets/media/sketch_brainstorm.webp" alt="Notebook page: brainstorm of enemy families, status effects and a stage" loading="lazy">
-                    <figcaption>
+                    <img src="assets/media/sketch_brainstorm.webp" alt="Notebook page: brainstorm of enemy families, status effects and a stage" data-i18n-alt="sketch.a3" loading="lazy">
+                    <figcaption data-i18n="sketch.c3">
                         <b>Brainstorm</b>
                         Enemy families (crustaceans, molluscs, cnidarians, marine reptiles, mammals, echinoderms),
                         status effects (paralysis, thorns, poison) and a first idea of a stage.
@@ -297,15 +304,15 @@
 
         <!-- ========================= TECHNICAL ========================= -->
         <section class="project-technical">
-            <h2>Technical Breakdown</h2>
-            <p class="section-lead">
+            <h2 data-i18n="tech.h2">Technical Breakdown</h2>
+            <p class="section-lead" data-i18n="tech.lead">
                 The first section shows the game as it is today. The sections after it describe the core architecture
                 I designed and wrote by hand in the prototype, which is still the foundation of the game.
             </p>
 
             <details class="technical-section" open>
-                <summary>How the Game Works</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.works">How the Game Works</summary>
+                <div class="technical-content" data-i18n="tech.worksText">
                     <p>
                         The game and FishEditor share the same data code. Everything the player sees comes from
                         JSON data and sprite sheets produced by my tools, read by a C++ engine that is the same
@@ -356,8 +363,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>Project Architecture</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.arch">Project Architecture</summary>
+                <div class="technical-content" data-i18n="tech.archText">
 
                     <p>
                         From the beginning, Fish Fighters was designed as more than just a playable prototype.
@@ -389,8 +396,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>Game Entities</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.entities">Game Entities</summary>
+                <div class="technical-content" data-i18n="tech.entitiesText">
 
                     <p>
                         One of my main goals was to avoid having separate classes for enemies and player units.
@@ -434,8 +441,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>Entities’ State Machine</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.sm">Entities’ State Machine</summary>
+                <div class="technical-content" data-i18n="tech.smText">
 
                     <p>
                         Each <code>BattleEntity</code> in the game is controlled by its own <code>StateMachine</code>.
@@ -556,8 +563,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>Stages, Waves & Rewards</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.stages">Stages, Waves & Rewards</summary>
+                <div class="technical-content" data-i18n="tech.stagesText">
 
                     <p>
                         Levels in Fish Fighters are fully data-driven. In the same way that entities are defined
@@ -662,8 +669,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>Player Data & Progression</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.player">Player Data & Progression</summary>
+                <div class="technical-content" data-i18n="tech.playerText">
 
                     <p>
                         All player-related information is centralized in a single class called
@@ -750,8 +757,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>UI System</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.ui">UI System</summary>
+                <div class="technical-content" data-i18n="tech.uiText">
 
                     <p>
                         The UI system was built entirely from scratch with one main objective: stay simple while being flexible enough
@@ -875,8 +882,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>Debug Tools</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.debug">Debug Tools</summary>
+                <div class="technical-content" data-i18n="tech.debugText">
 
                     <p>
                         To help with development and iteration, I integrated a small set of debug tools using
@@ -933,8 +940,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>What I Learned</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.learned">What I Learned</summary>
+                <div class="technical-content" data-i18n="tech.learnedText">
 
                     <p>
                         This project taught me far more than just how to make a game.
@@ -993,6 +1000,8 @@
         <p class="foot">© Najim Bakkali 2026</p>
     </footer>
 
+    <script src="fr.js"></script>
+    <script src="../../js/site.js"></script>
     <script src="data.js"></script>
     <script src="ocean.js"></script>
     <script src="page.js"></script>

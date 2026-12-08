@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Najim Bakkali | Gameplay &amp; Tools Programmer</title>
-    <meta name="description" content="Najim Bakkali, gameplay and tools programmer (Unity / C#, C++). 1st prize at the Voodoo game jam, and a full game on his own C++ engine. Looking for an apprenticeship (alternance) starting September 2027 in Paris.">
+    <title data-i18n="title">Najim Bakkali | Gameplay &amp; Tools Programmer</title>
+    <meta name="description" data-i18n-content="meta" content="Najim Bakkali, gameplay and tools programmer (Unity / C#, C++). 1st prize at the Voodoo game jam, and a full game on his own C++ engine. Looking for an apprenticeship (alternance) starting September 2027 in Paris.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Najim Bakkali | Gameplay &amp; Tools Programmer">
     <meta property="og:description" content="1st prize at the Voodoo game jam, and a full game on my own C++ engine. Looking for an apprenticeship (alternance) starting September 2027.">
@@ -12,6 +12,8 @@
     <meta property="og:image" content="https://najimandroid.github.io/img/home/og_image.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/common.css">
+    <script src="js/boot.js"></script>
 </head>
 <body class="home-page">
     <svg style="display:none" aria-hidden="true">
@@ -23,9 +25,10 @@
     <nav class="topnav">
         <a href="index.html" class="brand">NB</a>
         <div class="links">
-            <a href="index.html" class="active">Home</a>
-            <a href="projects.html">Projects</a>
-            <a href="links.html">My Links</a>
+            <a href="index.html" class="active" data-i18n="nav.home">Home</a>
+            <a href="projects.html" data-i18n="nav.projects">Projects</a>
+            <a href="links.html" data-i18n="nav.links">My Links</a>
+            <button type="button" class="lang-toggle" lang="fr" aria-label="Passer en français"><span data-lang="en">EN</span><span data-lang="fr">FR</span></button>
         </div>
     </nav>
 
@@ -38,7 +41,7 @@
             <div class="hero-text">
                 <h1 class="hero-name reveal" style="--d:0">Najim Bakkali</h1>
                 <p class="role reveal" style="--d:1">Gameplay &amp; Tools Programmer</p>
-                <p class="hero-tagline reveal" style="--d:2">I love creating games, and the tools that let me iterate on them.</p>
+                <p class="hero-tagline reveal" style="--d:2" data-i18n="hero.tagline">I love creating games, and the tools that let me iterate on them.</p>
             </div>
 
             <!-- A PC monitor with Fish Fighters, a phone with Kaboom Monsters in front of its corner. -->
@@ -46,14 +49,14 @@
                 <div class="devices">
                     <figure class="monitor">
                         <div class="monitor-screen">
-                            <video src="img/home/ff_loop.mp4" poster="img/home/ff_loop.webp" autoplay muted loop playsinline preload="metadata" aria-label="Fish Fighters gameplay on PC: fish battling across a stage"></video>
+                            <video src="img/home/ff_loop.mp4" poster="img/home/ff_loop.webp" autoplay muted loop playsinline preload="metadata" aria-label="Fish Fighters gameplay on PC: fish battling across a stage" data-i18n-aria-label="hero.ffVideo"></video>
                         </div>
                         <div class="monitor-neck" aria-hidden="true"></div>
                         <div class="monitor-base" aria-hidden="true"></div>
                     </figure>
                     <figure class="phone">
                         <div class="phone-screen">
-                            <video src="img/home/km_loop.mp4" poster="img/home/km_loop.webp" autoplay muted loop playsinline preload="metadata" aria-label="Kaboom Monsters gameplay on mobile: a bomb bounces and blows up a wave of monsters"></video>
+                            <video src="img/home/km_loop.mp4" poster="img/home/km_loop.webp" autoplay muted loop playsinline preload="metadata" aria-label="Kaboom Monsters gameplay on mobile: a bomb bounces and blows up a wave of monsters" data-i18n-aria-label="hero.kmVideo"></video>
                         </div>
                     </figure>
                 </div>
@@ -66,21 +69,21 @@
             <p class="looking reveal" style="--d:4">
                 <span class="dot" aria-hidden="true"></span>
                 <span>
-                    <strong>Looking for an apprenticeship (alternance) · <span class="nowrap">starting September 2027</span></strong>
-                    <small>2 years · 3 weeks in studio / 1 week at school · <span class="nowrap">Paris / Île-de-France</span></small>
+                    <strong data-i18n="hero.looking">Looking for an apprenticeship (alternance) · <span class="nowrap">starting September 2027</span></strong>
+                    <small data-i18n="hero.rhythm">2 years · 3 weeks in studio / 1 week at school · <span class="nowrap">Paris / Île-de-France</span></small>
                 </span>
             </p>
             <div class="hero-cta reveal" style="--d:5">
-                <a href="#about" class="btn-ghost">About me</a>
-                <a href="#games" class="btn-big">See my projects <span class="arrow" aria-hidden="true">→</span></a>
+                <a href="#about" class="btn-ghost" data-i18n="hero.about">About me</a>
+                <a href="#projects" class="btn-big" id="see-projects"><span data-i18n="hero.projects">See my projects</span> <span class="arrow" aria-hidden="true">→</span></a>
             </div>
         </section>
 
         <!-- ========================= 2. ABOUT ========================= -->
         <section id="about" class="home-section about">
-            <h2 class="section-title reveal-scroll">About me</h2>
+            <h2 class="section-title reveal-scroll" data-i18n="about.title">About me</h2>
             <div class="about-grid">
-                <div class="about-text reveal-scroll">
+                <div class="about-text reveal-scroll" data-i18n="about.text">
                     <p>
                         I started making games in 2020 in Roblox Studio. That's where the passion came from,
                         and I kept going: C++ without an engine, then Unity, then Unreal.
@@ -103,20 +106,21 @@
                 </div>
 
                 <div class="facts-card reveal-scroll">
-                    <dl class="facts">
+                    <dl class="facts" data-i18n="about.facts">
                         <div><dt>Apprenticeship</dt><dd>2 years, Master's degree · starting September 2027</dd></div>
                         <div><dt>Rhythm</dt><dd>3 weeks in studio / 1 week at school</dd></div>
                         <div><dt>Based in</dt><dd>Paris / Île-de-France</dd></div>
                         <div><dt>Studying</dt><dd>Bachelor's in game development, Gaming Campus Tech (2024 – 2027)</dd></div>
                     </dl>
+                    <!-- In French, "View CV" opens the French CV and the small link the English one. -->
                     <div class="facts-cta">
-                        <a href="cv/Najim_Bakkali_CV_EN.pdf" class="btn-ghost" target="_blank" rel="noopener"><svg class="ico"><use href="#i-doc"/></svg>View CV</a>
-                        <a href="links.html" class="btn-ghost"><svg class="ico"><use href="#i-mail"/></svg>Contact me</a>
-                        <a href="cv/Najim_Bakkali_CV_FR.pdf" class="cv-alt" target="_blank" rel="noopener" lang="fr">CV en français (PDF)</a>
+                        <a href="cv/Najim_Bakkali_CV_EN.pdf" data-i18n-href="about.cvHref" class="btn-ghost" target="_blank" rel="noopener"><svg class="ico"><use href="#i-doc"/></svg><span data-i18n="about.cv">View CV</span></a>
+                        <a href="links.html" class="btn-ghost"><svg class="ico"><use href="#i-mail"/></svg><span data-i18n="about.contact">Contact me</span></a>
+                        <a href="cv/Najim_Bakkali_CV_FR.pdf" data-i18n-href="about.cvAltHref" class="cv-alt" target="_blank" rel="noopener" lang="fr" data-i18n-lang="about.cvAltLang" data-i18n="about.cvAlt">CV en français (PDF)</a>
                     </div>
                 </div>
 
-                <dl class="stack reveal-scroll">
+                <dl class="stack reveal-scroll" data-i18n="about.stack">
                     <div><dt>Programming</dt><dd>C++ · C#</dd></div>
                     <div><dt>Engines</dt><dd>Unity · Unreal Engine</dd></div>
                     <div><dt>Version control</dt><dd>Git · Perforce</dd></div>
@@ -125,62 +129,81 @@
             </div>
         </section>
 
-        <!-- ========================= 3. FEATURED GAMES ========================= -->
-        <section id="games" class="home-section">
-            <h2 class="section-title reveal-scroll">Featured games</h2>
+        <!-- ========================= 3. FEATURED PROJECTS ========================= -->
+        <section id="projects" class="home-section">
+            <h2 class="section-title reveal-scroll" data-i18n="featured.title">Featured projects</h2>
 
             <div class="featured">
                 <a href="projects/kaboom/" class="project-card reveal-scroll">
                     <div class="project-thumbnail">
-                        <div class="frame"><img src="projects/kaboom/assets/media/km_cover.webp" alt="Kaboom Monsters cover: the title and three phone screens of the game" loading="lazy"></div>
+                        <div class="frame"><img src="projects/kaboom/assets/media/km_cover.webp" alt="Kaboom Monsters cover: the title and three phone screens of the game" data-i18n-alt="km.alt" loading="lazy"></div>
                         <span class="badge-prize">
                             <span class="medal"><svg class="ico"><use href="#i-trophy"/></svg></span>
-                            <span><b>1st Prize</b><small>Voodoo Game Jam</small></span>
+                            <span data-i18n="km.badge"><b>1st Prize</b><small>Voodoo Game Jam</small></span>
                         </span>
                     </div>
                     <div class="project-content">
                         <h3>Kaboom Monsters</h3>
-                        <ul class="chips"><li>Unity · C#</li><li>Mobile</li><li>Team lead</li></ul>
-                        <p class="project-description">
+                        <ul class="chips" data-i18n="km.chips"><li>Unity · C#</li><li>Mobile</li><li>Team lead</li></ul>
+                        <p class="project-description" data-i18n="km.desc">
                             A mobile destruction puzzle made in 43 hours. I led the team of five and built the board and the level editor.
                         </p>
-                        <span class="project-link">Read more →</span>
+                        <span class="project-link" data-i18n="readMore">Read more →</span>
                     </div>
                 </a>
 
                 <a href="projects/fishfighters/" class="project-card reveal-scroll">
                     <div class="project-thumbnail">
-                        <div class="frame"><img src="projects/fishfighters/assets/media/ff_cover.webp" alt="Fish Fighters cover: the title over a battle against the Small Snail" loading="lazy"></div>
+                        <div class="frame"><img src="projects/fishfighters/assets/media/ff_cover.webp" alt="Fish Fighters cover: the title over a battle against the Small Snail" data-i18n-alt="ff.alt" loading="lazy"></div>
                     </div>
                     <div class="project-content">
                         <h3>Fish Fighters</h3>
-                        <ul class="chips"><li>C++ · own engine</li><li>PC &amp; Android</li><li>Solo</li></ul>
-                        <p class="project-description">
+                        <ul class="chips" data-i18n="ff.chips"><li>C++ · own engine</li><li>PC &amp; Android</li><li>Solo</li></ul>
+                        <p class="project-description" data-i18n="ff.desc">
                             A complete tower defense on my own C++ engine, with my own level editor, tools and drawings.
                         </p>
-                        <span class="project-link">Read more →</span>
+                        <span class="project-link" data-i18n="readMore">Read more →</span>
+                    </div>
+                </a>
+
+                <a href="projects/gcengine/" class="project-card reveal-scroll">
+                    <div class="project-thumbnail">
+                        <div class="frame"><img src="projects/gcengine/assets/media/gcengine_cover.webp" alt="GCEngine cover: the title over the editor viewport, with the cat model, a monkey head, a cone and the gold sound sphere" data-i18n-alt="gc.alt" loading="lazy"></div>
+                    </div>
+                    <div class="project-content">
+                        <h3>GCEngine</h3>
+                        <ul class="chips" data-i18n="gc.chips"><li>C++ · Vulkan</li><li>3D engine</li><li>Team of 5</li></ul>
+                        <p class="project-description" data-i18n="gc.desc">
+                            A 3D game engine built at school by a team of five. I wrote its audio module and mixer, and co-developed the physics.
+                        </p>
+                        <span class="project-link" data-i18n="readMore">Read more →</span>
                     </div>
                 </a>
             </div>
             <div class="more-projects reveal-scroll">
-                <a href="projects.html" class="btn-ghost">See more projects <span aria-hidden="true">→</span></a>
+                <a href="projects.html" class="btn-ghost"><span data-i18n="featured.more">See more projects</span> <span aria-hidden="true">→</span></a>
             </div>
         </section>
     </main>
 
     <footer class="site-foot"><p class="foot">© Najim Bakkali 2026</p></footer>
 
+    <script src="js/fr/home.js"></script>
+    <script src="js/site.js"></script>
     <script>
-        // Sections below the hero fade in once, when they scroll into view.
-        const later = document.querySelectorAll(".reveal-scroll");
-        if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            const io = new IntersectionObserver(entries => {
-                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-            }, { rootMargin: "0px 0px -8% 0px" });
-            later.forEach(el => io.observe(el));
-        } else {
-            later.forEach(el => el.classList.add("in"));
-        }
+        // "See my projects" scrolls far enough to show the "See more projects" button too:
+        // the section title at the top when the whole section fits, otherwise the button at the bottom.
+        document.getElementById("see-projects").addEventListener("click", (e) => {
+            const section = document.getElementById("projects");
+            const more = section.querySelector(".more-projects");
+            const bar = document.querySelector(".topnav").offsetHeight;
+            const titleTop = section.getBoundingClientRect().top + scrollY - bar - 20;
+            const buttonEnd = more.getBoundingClientRect().bottom + scrollY - innerHeight + 28;
+            e.preventDefault();
+            const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+            scrollTo({ top: Math.max(titleTop, buttonEnd), behavior: smooth ? "smooth" : "auto" });
+            history.replaceState(null, "", "#projects");
+        });
         // No moving clips for people who asked for less motion: show the still image instead.
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
             document.querySelectorAll(".hero-visual video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });

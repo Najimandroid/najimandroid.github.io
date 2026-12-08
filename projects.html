@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects | Najim Bakkali</title>
-    <meta name="description" content="Games and tools by Najim Bakkali: a tower-defense on his own C++ engine, a prize-winning Unity game jam, a team-built 3D engine, Unity and Unreal prototypes.">
+    <title data-i18n="title">Projects | Najim Bakkali</title>
+    <meta name="description" data-i18n-content="meta" content="Games and tools by Najim Bakkali: a tower-defense on his own C++ engine, a prize-winning Unity game jam, a team-built 3D engine, Unity and Unreal prototypes.">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/common.css">
+    <script src="js/boot.js"></script>
 </head>
 <body>
     <!-- Icons. Brand logos (C++, SFML, Android, Unity) from Simple Icons (CC0) or the project pages;
@@ -29,22 +31,23 @@
     <nav class="topnav">
         <a href="index.html" class="brand">NB</a>
         <div class="links">
-            <a href="index.html">Home</a>
-            <a href="projects.html" class="active">Projects</a>
-            <a href="links.html">My Links</a>
+            <a href="index.html" data-i18n="nav.home">Home</a>
+            <a href="projects.html" class="active" data-i18n="nav.projects">Projects</a>
+            <a href="links.html" data-i18n="nav.links">My Links</a>
+            <button type="button" class="lang-toggle" lang="fr" aria-label="Passer en français"><span data-lang="en">EN</span><span data-lang="fr">FR</span></button>
         </div>
     </nav>
 
     <main>
-        <h1 class="page-title">Projects</h1>
-        <p class="page-subtitle">Complete games, a game jam and prototypes. Pick a filter to see only the projects that match.</p>
+        <h1 class="page-title reveal" style="--d:0" data-i18n="h1">Projects</h1>
+        <p class="page-subtitle reveal" style="--d:1" data-i18n="subtitle">Complete games, a game engine, a game jam and prototypes. Pick a filter to see only the projects that match.</p>
 
-        <div class="filters" role="group" aria-label="Filter the projects">
-            <button type="button" data-filter="all" aria-pressed="true"><svg class="ico"><use href="#i-grid"/></svg>All <span class="count"></span></button>
+        <div class="filters reveal" style="--d:2" role="group" aria-label="Filter the projects" data-i18n-aria-label="filters">
+            <button type="button" data-filter="all" aria-pressed="true"><svg class="ico"><use href="#i-grid"/></svg><span data-i18n="f.all">All</span> <span class="count"></span></button>
             <button type="button" data-filter="unity" aria-pressed="false"><svg class="ico"><use href="#i-unity"/></svg>Unity <span class="count"></span></button>
             <button type="button" data-filter="unreal" aria-pressed="false"><svg class="ico"><use href="#i-unreal"/></svg>Unreal <span class="count"></span></button>
             <button type="button" data-filter="cpp" aria-pressed="false"><svg class="ico"><use href="#i-cpp"/></svg>C++ <span class="count"></span></button>
-            <button type="button" data-filter="tools" aria-pressed="false"><svg class="ico"><use href="#i-tool"/></svg>Tools <span class="count"></span></button>
+            <button type="button" data-filter="tools" aria-pressed="false"><svg class="ico"><use href="#i-tool"/></svg><span data-i18n="f.tools">Tools</span> <span class="count"></span></button>
             <button type="button" data-filter="mobile" aria-pressed="false"><svg class="ico"><use href="#i-phone"/></svg>Mobile <span class="count"></span></button>
             <button type="button" data-filter="jam" aria-pressed="false"><svg class="ico"><use href="#i-bolt"/></svg>Game jam <span class="count"></span></button>
         </div>
@@ -54,7 +57,7 @@
             <!-- ================= PROJECT : FISH FIGHTERS ================= -->
             <a href="projects/fishfighters/" class="project-card" data-tags="cpp tools mobile">
                 <div class="project-thumbnail">
-                    <div class="frame"><img src="projects/fishfighters/assets/media/ff_cover.webp" alt="Fish Fighters cover: the title over a battle against the Small Snail"></div>
+                    <div class="frame"><img src="projects/fishfighters/assets/media/ff_cover.webp" alt="Fish Fighters cover: the title over a battle against the Small Snail" data-i18n-alt="ff.alt"></div>
                 </div>
 
                 <div class="project-content">
@@ -66,28 +69,28 @@
 
                     <ul class="project-tech">
                         <li><svg class="ico"><use href="#i-cpp"/></svg>C++</li>
-                        <li><svg class="ico"><use href="#i-sfml"/></svg>SFML · own engine</li>
+                        <li><svg class="ico"><use href="#i-sfml"/></svg><span data-i18n="ff.engine">SFML · own engine</span></li>
                         <li><svg class="ico"><use href="#i-android"/></svg>PC &amp; Android</li>
                     </ul>
 
                     <div class="project-divider"></div>
 
-                    <p class="project-description">
+                    <p class="project-description" data-i18n="ff.desc">
                         A complete tower-defense game in the spirit of The Battle Cats, built on my own C++ engine
                         and my own tools: a level editor, a sprite importer and in-game debug tools.
                     </p>
 
-                    <span class="project-link">Read more →</span>
+                    <span class="project-link" data-i18n="readMore">Read more →</span>
                 </div>
             </a>
 
             <!-- ================= PROJECT : KABOOM MONSTERS ================= -->
             <a href="projects/kaboom/" class="project-card has-badge" data-tags="unity tools mobile jam">
                 <div class="project-thumbnail">
-                    <div class="frame"><img src="projects/kaboom/assets/media/km_cover.webp" alt="Kaboom Monsters cover: the title and three phone screens of the game"></div>
+                    <div class="frame"><img src="projects/kaboom/assets/media/km_cover.webp" alt="Kaboom Monsters cover: the title and three phone screens of the game" data-i18n-alt="km.alt"></div>
                     <span class="badge-prize">
                         <span class="medal"><svg class="ico"><use href="#i-trophy"/></svg></span>
-                        <span><b>1st Prize</b><small>Voodoo Game Jam</small></span>
+                        <span data-i18n="km.badge"><b>1st Prize</b><small>Voodoo Game Jam</small></span>
                     </span>
                 </div>
 
@@ -105,19 +108,19 @@
 
                     <div class="project-divider"></div>
 
-                    <p class="project-description">
+                    <p class="project-description" data-i18n="km.desc">
                         A mobile destruction puzzle made in 43 hours with a team of five, with its vertical ad
                         and monetised game loop. I led the team and built the board and the level editor.
                     </p>
 
-                    <span class="project-link">Read more →</span>
+                    <span class="project-link" data-i18n="readMore">Read more →</span>
                 </div>
             </a>
 
             <!-- ================= PROJECT : GCENGINE ================= -->
             <a href="projects/gcengine/" class="project-card" data-tags="cpp tools">
                 <div class="project-thumbnail">
-                    <div class="frame"><img src="projects/gcengine/assets/media/gcengine_cover.webp" alt="GCEngine cover: the title over the editor viewport, with the cat model, a monkey head, a cone and the gold sound sphere"></div>
+                    <div class="frame"><img src="projects/gcengine/assets/media/gcengine_cover.webp" alt="GCEngine cover: the title over the editor viewport, with the cat model, a monkey head, a cone and the gold sound sphere" data-i18n-alt="gc.alt"></div>
                 </div>
 
                 <div class="project-content">
@@ -129,28 +132,28 @@
 
                     <ul class="project-tech">
                         <li><svg class="ico"><use href="#i-cpp"/></svg>C++</li>
-                        <li><svg class="ico"><use href="#i-cube"/></svg>3D engine · team of 5</li>
+                        <li><svg class="ico"><use href="#i-cube"/></svg><span data-i18n="gc.engine">3D engine · team of 5</span></li>
                     </ul>
 
                     <div class="project-divider"></div>
 
-                    <p class="project-description">
+                    <p class="project-description" data-i18n="gc.desc">
                         A 3D game engine in C++ with a Vulkan renderer, built at school by a team of five.
                         I wrote its audio module and mixer, and co-developed the physics layer and its tests.
                     </p>
 
-                    <span class="project-link">Read more →</span>
+                    <span class="project-link" data-i18n="readMore">Read more →</span>
                 </div>
             </a>
 
             <!-- ================= PROJECT : UNITY ================= -->
             <a href="projects/project-unity.html" class="project-card" data-tags="unity">
                 <div class="project-thumbnail">
-                    <div class="frame"><img src="img/hacknescape_3.png" alt="Hack 'N Escape screenshot"></div>
+                    <div class="frame"><img src="img/hacknescape_3.png" alt="Hack 'n Escape screenshot" data-i18n-alt="unity.alt"></div>
                 </div>
 
                 <div class="project-content">
-                    <h3>Unity Projects</h3>
+                    <h3 data-i18n="unity.title">Unity Projects</h3>
 
 
                     <div class="project-divider"></div>
@@ -163,23 +166,23 @@
 
                     <div class="project-divider"></div>
 
-                    <p class="project-description">
+                    <p class="project-description" data-i18n="unity.desc">
                         Game prototypes developed during an internship. Those projects aimed
                         to deepen my understanding of Unity and C#.
                     </p>
 
-                    <span class="project-link">Read more →</span>
+                    <span class="project-link" data-i18n="readMore">Read more →</span>
                 </div>
             </a>
 
             <!-- ================= PROJECT : UNREAL ================= -->
             <a href="projects/project-unreal.html" class="project-card" data-tags="unreal">
                 <div class="project-thumbnail">
-                    <div class="frame"><img src="img/arenashooter_1.png" alt="Arena Shooter prototype screenshot"></div>
+                    <div class="frame"><img src="img/arenashooter_1.png" alt="Arena Shooter prototype screenshot" data-i18n-alt="unreal.alt"></div>
                 </div>
 
                 <div class="project-content">
-                    <h3>Unreal Engine Projects</h3>
+                    <h3 data-i18n="unreal.title">Unreal Engine Projects</h3>
 
 
                     <div class="project-divider"></div>
@@ -192,12 +195,12 @@
 
                     <div class="project-divider"></div>
 
-                    <p class="project-description">
+                    <p class="project-description" data-i18n="unreal.desc">
                         Game prototypes developed as school projects. Those projects aimed
                         to deepen my understanding of Unreal Engine and Blueprint.
                     </p>
 
-                    <span class="project-link">Read more →</span>
+                    <span class="project-link" data-i18n="readMore">Read more →</span>
                 </div>
             </a>
 
@@ -206,6 +209,8 @@
 
     <footer class="site-foot"><p class="foot">© Najim Bakkali 2026</p></footer>
 
+    <script src="js/fr/projects.js"></script>
+    <script src="js/site.js"></script>
     <script>
         // Filter: show only the cards whose data-tags contain the chosen filter.
         const buttons = document.querySelectorAll(".filters button");

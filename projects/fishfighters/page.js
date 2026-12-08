@@ -21,8 +21,9 @@
 })();
 (() => {
     "use strict";
-    // Click a tool image or loop to see it full size; click anywhere or press Escape to close.
-    document.querySelectorAll(".tool-media img, .tool-media video, .gallery-main img, .sketches img").forEach((media) =>
+    // Click an image to see it full size; click anywhere or press Escape to close.
+    // (The tool loops have their own controls, with a seek bar and a fullscreen button.)
+    document.querySelectorAll(".tool-media img, .gallery-main img, .sketches img").forEach((media) =>
         media.addEventListener("click", () => {
             const box = document.createElement("div");
             box.className = "lightbox";

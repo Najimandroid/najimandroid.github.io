@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GCEngine | Najim Bakkali</title>
-    <meta name="description" content="GCEngine, a 3D game engine in C++ built by a team of five: Najim Bakkali wrote its audio module and mixer, and co-developed the physics layer and its tests.">
+    <title data-i18n="title">GCEngine | Najim Bakkali</title>
+    <meta name="description" data-i18n-content="meta" content="GCEngine, a 3D game engine in C++ built by a team of five: Najim Bakkali wrote its audio module and mixer, and co-developed the physics layer and its tests.">
     <link rel="icon" href="assets/media/gcengine_favicon.png">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <script src="../../js/boot.js"></script>
 </head>
 <body>
     <!-- Background in the look of the engine's editor viewport: the camera glides over the grid, past block towers,
@@ -16,9 +18,10 @@
     <nav class="topnav">
         <a href="../../index.html" class="brand">NB</a>
         <div class="links">
-            <a href="../../index.html">Home</a>
-            <a href="../../projects.html" class="active">Projects</a>
-            <a href="../../links.html">My Links</a>
+            <a href="../../index.html" data-i18n="nav.home">Home</a>
+            <a href="../../projects.html" class="active" data-i18n="nav.projects">Projects</a>
+            <a href="../../links.html" data-i18n="nav.links">My Links</a>
+            <button type="button" class="lang-toggle" lang="fr" aria-label="Passer en français"><span data-lang="en">EN</span><span data-lang="fr">FR</span></button>
         </div>
     </nav>
 
@@ -26,35 +29,35 @@
 
         <!-- ========================= HEADER ========================= -->
         <section class="project-header">
-            <img class="app-icon" src="assets/media/gcengine_icon.webp" alt="GCEngine icon: a tower of blocks and a gold sphere on the editor grid">
+            <img class="app-icon" src="assets/media/gcengine_icon.webp" alt="GCEngine icon: a tower of blocks and a gold sphere on the editor grid" data-i18n-alt="icon">
             <br>
-            <div class="pill">
+            <div class="pill reveal" style="--d:1">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM1 20c0-3.3 3.6-6 8-6s8 2.7 8 6v1H1zm17.5 1v-1c0-2-.9-3.8-2.4-5.1 3.6.2 6.9 2.3 6.9 5.1v1z"/></svg>
-                School project · team of 5
+                <span data-i18n="pill">School project · team of 5</span>
             </div>
-            <h1 class="project-title">GCEngine</h1>
-            <p class="project-subtitle">A 3D game engine in C++ with a Vulkan renderer, made by a team of five</p>
+            <h1 class="project-title reveal" style="--d:2">GCEngine</h1>
+            <p class="project-subtitle reveal" style="--d:3" data-i18n="subtitle">A 3D game engine in C++ with a Vulkan renderer, made by a team of five</p>
 
             <!-- Gallery: main view + thumbnails (page.js). Everything was captured in the engine's editor. -->
-            <div class="gallery" id="gallery">
+            <div class="gallery reveal" style="--d:4" id="gallery">
                 <div class="gallery-main">
-                    <video src="assets/media/gcengine_audio.mp4" poster="assets/media/gcengine_audio_poster.webp" controls playsinline preload="metadata" aria-label="3D sound demo in the GCEngine editor: a gold sphere plays music and the volume and left/right balance follow the camera"></video>
-                    <video src="assets/media/gcengine_physics.mp4" poster="assets/media/gcengine_physics_poster.webp" muted loop playsinline preload="none" aria-label="Physics tests: a ball rolls down a slope into a pyramid of crates, then into crates holding up a cat model" hidden></video>
-                    <img src="assets/media/gcengine_editor.webp" alt="The GCEngine editor: scene tree, viewport with a textured cat model, a monkey head, crates, a cone and the gold sound sphere, audio and settings panels" hidden>
-                    <img src="assets/media/gcengine_physics.webp" alt="The GCEngine editor during a physics test: the cat model on three crates, a ramp in front" hidden>
-                    <button class="gallery-arrow prev" aria-label="Previous">&#10094;</button>
-                    <button class="gallery-arrow next" aria-label="Next">&#10095;</button>
+                    <video src="assets/media/gcengine_audio.mp4" poster="assets/media/gcengine_audio_poster.webp" controls playsinline preload="metadata" aria-label="3D sound demo in the GCEngine editor: a gold sphere plays music and the volume and left/right balance follow the camera" data-i18n-aria-label="v.audio"></video>
+                    <video src="assets/media/gcengine_physics.mp4" poster="assets/media/gcengine_physics_poster.webp" controls muted loop playsinline preload="none" aria-label="Physics tests: a ball rolls down a slope into a pyramid of crates, then into crates holding up a cat model" data-i18n-aria-label="v.physics" hidden></video>
+                    <img src="assets/media/gcengine_editor.webp" alt="The GCEngine editor: scene tree, viewport with a textured cat model, a monkey head, crates, a cone and the gold sound sphere, audio and settings panels" data-i18n-alt="i.editor" hidden>
+                    <img src="assets/media/gcengine_physics.webp" alt="The GCEngine editor during a physics test: the cat model on three crates, a ramp in front" data-i18n-alt="i.physics" hidden>
+                    <button class="gallery-arrow prev" aria-label="Previous" data-i18n-aria-label="prev">&#10094;</button>
+                    <button class="gallery-arrow next" aria-label="Next" data-i18n-aria-label="next">&#10095;</button>
                 </div>
                 <div class="gallery-thumbs">
-                    <button class="is-video active" aria-label="3D sound video"><img src="assets/media/gcengine_audio_poster.webp" alt=""></button>
-                    <button class="is-video" aria-label="Physics video"><img src="assets/media/gcengine_physics_poster.webp" alt="" loading="lazy"></button>
-                    <button aria-label="Editor screenshot"><img src="assets/media/gcengine_editor.webp" alt="" loading="lazy"></button>
-                    <button aria-label="Physics test screenshot"><img src="assets/media/gcengine_physics.webp" alt="" loading="lazy"></button>
+                    <button class="is-video active" aria-label="3D sound video" data-i18n-aria-label="t.audio"><img src="assets/media/gcengine_audio_poster.webp" alt=""></button>
+                    <button class="is-video" aria-label="Physics video" data-i18n-aria-label="t.physics"><img src="assets/media/gcengine_physics_poster.webp" alt="" loading="lazy"></button>
+                    <button aria-label="Editor screenshot" data-i18n-aria-label="t.editor"><img src="assets/media/gcengine_editor.webp" alt="" loading="lazy"></button>
+                    <button aria-label="Physics test screenshot" data-i18n-aria-label="t.physicsShot"><img src="assets/media/gcengine_physics.webp" alt="" loading="lazy"></button>
                 </div>
-                <p class="gallery-caption">Captured in the editor. Use headphones for the sound demo. The cat model and the jazz track are free assets, not ours.</p>
+                <p class="gallery-caption" data-i18n="caption">Captured in the editor. Use headphones for the sound demo. The cat model and the jazz track are free assets, not ours.</p>
             </div>
 
-            <div class="project-info-layout">
+            <div class="project-info-layout reveal" style="--d:5">
 
                 <!-- SIDEBAR -->
                 <aside class="project-sidebar">
@@ -73,26 +76,26 @@
                         <symbol id="i-doc" viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zm9 1.5V8h4.5zM8 12v2h9v-2zm0 4v2h9v-2zm0-8v2h4V8z"/></symbol>
                     </svg>
 
-                    <h3>Platform</h3>
+                    <h3 data-i18n="s.platform">Platform</h3>
                     <ul class="tags">
-                        <li><svg class="ico"><use href="#i-pc"/></svg>Windows PC</li>
+                        <li><svg class="ico"><use href="#i-pc"/></svg><span data-i18n="s.windows">Windows PC</span></li>
                     </ul>
 
-                    <h3>Engine</h3>
-                    <p>Our own</p>
+                    <h3 data-i18n="s.engine">Engine</h3>
+                    <p data-i18n="s.own">Our own</p>
                     <ul class="tags">
-                        <li><svg class="ico"><use href="#i-cube"/></svg>Vulkan renderer</li>
+                        <li><svg class="ico"><use href="#i-cube"/></svg><span data-i18n="s.vulkan">Vulkan renderer</span></li>
                         <li><svg class="ico"><use href="#i-cpp"/></svg>C++20</li>
                     </ul>
 
-                    <h3>Libraries</h3>
+                    <h3 data-i18n="s.libraries">Libraries</h3>
                     <ul class="tags">
                         <li><svg class="ico"><use href="#i-ball"/></svg>Jolt Physics</li>
                         <li><svg class="ico"><use href="#i-sound"/></svg>miniaudio</li>
                         <li><svg class="ico"><use href="#i-window"/></svg>ImGui</li>
                     </ul>
 
-                    <h3>Tools</h3>
+                    <h3 data-i18n="s.tools">Tools</h3>
                     <ul class="tags">
                         <li><svg class="ico"><use href="#i-cmake"/></svg>CMake</li>
                         <li><svg class="ico"><use href="#i-git"/></svg>Git &amp; GitHub</li>
@@ -100,14 +103,14 @@
                         <li><svg class="ico"><use href="#i-doc"/></svg>Doxygen</li>
                     </ul>
 
-                    <h3>Duration</h3>
-                    <p>2 months<br><span class="dim">Feb – Mar 2026</span></p>
+                    <h3 data-i18n="s.duration">Duration</h3>
+                    <p data-i18n="s.durationText">2 months<br><span class="dim">Feb – Mar 2026</span></p>
 
-                    <h3>Team Size</h3>
-                    <p>5<br><span class="dim">second-year school project</span></p>
+                    <h3 data-i18n="s.team">Team Size</h3>
+                    <p data-i18n="s.teamText">5<br><span class="dim">second-year school project</span></p>
 
-                    <h3>My Role</h3>
-                    <ul class="lines">
+                    <h3 data-i18n="s.role">My Role</h3>
+                    <ul class="lines" data-i18n="s.roles">
                         <li>Audio Programmer</li>
                         <li>Physics (co-developer)</li>
                         <li>Unit Tests</li>
@@ -117,24 +120,24 @@
 
                 <!-- OVERVIEW -->
                 <section class="project-overview">
-                    <h2>Overview</h2>
-                    <p>
+                    <h2 data-i18n="o.h2">Overview</h2>
+                    <p data-i18n="o.p1">
                         GCEngine was a second-year school project. The goal was to learn how a game engine
                         works by building one from scratch: a modular 3D engine with a Vulkan renderer behind
                         its own rendering interface, and an editor kept separate from the runtime.
                         Before writing any code, the five of us wrote the technical design document together.
                     </p>
-                    <p>
+                    <p data-i18n="o.p2">
                         The work was split by module. Dylan worked on the Vulkan renderer, the editor and the scripting API,
                         Léo on the ECS, the serialization and the editor interface, Clément on scripting and the camera,
                         and Morgane and I on physics. I also took the audio and the math library.
                     </p>
-                    <p>
+                    <p data-i18n="o.p3">
                         I wrote my code for this project myself, with very little help from AI.
                     </p>
 
-                    <h2>Project Goals</h2>
-                    <ul>
+                    <h2 data-i18n="goals.h2">Project Goals</h2>
+                    <ul data-i18n="goals.list">
                         <li>Learn how a game engine is built, from the renderer to the audio.</li>
                         <li>Hide third-party libraries (Jolt, miniaudio) behind our own interfaces.</li>
                         <li>Write a real-time audio mixer.</li>
@@ -142,19 +145,19 @@
                         <li>Work with five people on one C++ codebase, with Git and documented code.</li>
                     </ul>
 
-                    <h2>Source Code</h2>
+                    <h2 data-i18n="links.h2">Links</h2>
                     <div class="code-box">
                         <a class="btn btn-primary" href="https://github.com/LowLevelDevTeam/GCEP" target="_blank" rel="noopener">
                             <!-- GitHub logo: Simple Icons (CC0) -->
                             <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                            GCEngine on GitHub
+                            <span data-i18n="links.github">GCEngine on GitHub</span>
                         </a>
                         <a class="btn" href="https://lowleveldevteam.github.io/GCEP/" target="_blank" rel="noopener">
                             <svg class="logo" aria-hidden="true"><use href="#i-doc"/></svg>
-                            Engine documentation
+                            <span data-i18n="links.docs">Engine documentation</span>
                         </a>
                     </div>
-                    <p class="source-note">The team's repository. The documentation is generated with Doxygen.</p>
+                    <p class="source-note" data-i18n="links.note">The team's repository. The documentation is generated with Doxygen.</p>
                 </section>
             </div>
         </section>
@@ -163,28 +166,28 @@
 
         <!-- ========================= MY PART ========================= -->
         <section>
-            <h2>My Part</h2>
-            <p class="section-lead">Four pieces of the engine I worked on. The details are in the breakdown below.</p>
+            <h2 data-i18n="part.h2">My Part</h2>
+            <p class="section-lead" data-i18n="part.lead">Four pieces of the engine I worked on. The details are in the breakdown below.</p>
             <div class="parts">
                 <article>
                     <svg class="part-ico" aria-hidden="true"><use href="#i-sound"/></svg>
-                    <h3>Audio</h3>
-                    <p>The audio module, designed and written on my own: a mixer of our own with 3D sound. miniaudio only talks to the sound card and decodes the files.</p>
+                    <h3 data-i18n="part.audio">Audio</h3>
+                    <p data-i18n="part.audioText">The audio module, designed and written on my own: a mixer of our own with 3D sound. miniaudio only talks to the sound card and decodes the files.</p>
                 </article>
                 <article>
                     <svg class="part-ico" aria-hidden="true"><use href="#i-ball"/></svg>
-                    <h3>Physics, with Morgane</h3>
-                    <p>The physics layer on top of Jolt Physics, designed together so that the rest of the engine never sees Jolt's types.</p>
+                    <h3 data-i18n="part.physics">Physics, with Morgane</h3>
+                    <p data-i18n="part.physicsText">The physics layer on top of Jolt Physics, designed together so that the rest of the engine never sees Jolt's types.</p>
                 </article>
                 <article>
                     <svg class="part-ico" aria-hidden="true"><use href="#i-check"/></svg>
-                    <h3>Unit Tests</h3>
-                    <p>GoogleTest added to the project, and the 24 physics tests: bodies, shapes, twelve raycast cases, stability.</p>
+                    <h3 data-i18n="part.tests">Unit Tests</h3>
+                    <p data-i18n="part.testsText">GoogleTest added to the project, and the 24 physics tests: bodies, shapes, twelve raycast cases, stability.</p>
                 </article>
                 <article>
                     <svg class="part-ico" aria-hidden="true"><use href="#i-cube"/></svg>
-                    <h3>Math Library</h3>
-                    <p>Vectors, matrices and quaternions, written with a classmate. In GCEngine they replace Jolt's math types.</p>
+                    <h3 data-i18n="part.math">Math Library</h3>
+                    <p data-i18n="part.mathText">Vectors, matrices and quaternions, written with a classmate. In GCEngine they replace Jolt's math types.</p>
                 </article>
             </div>
         </section>
@@ -193,11 +196,11 @@
 
         <!-- ========================= TECHNICAL ========================= -->
         <section class="project-technical">
-            <h2>Technical Breakdown</h2>
+            <h2 data-i18n="tech.h2">Technical Breakdown</h2>
 
             <details class="technical-section" open>
-                <summary>The Audio Mixer</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.mixer">The Audio Mixer</summary>
+                <div class="technical-content" data-i18n="tech.mixerText">
                     <p>
                         miniaudio already has a high-level engine that handles 3D sound, but I chose to write my own mixer:
                         the project was about learning how an engine works from the inside, and a mixer of our own could be
@@ -219,8 +222,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>Physics on Top of Jolt</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.jolt">Physics on Top of Jolt</summary>
+                <div class="technical-content" data-i18n="tech.joltText">
                     <p>
                         Morgane and I co-developed the physics layer on top of Jolt Physics.
                         We spent a lot of time designing the abstraction together, so that the rest of the engine
@@ -238,8 +241,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>The 24 Physics Tests</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.tests">The 24 Physics Tests</summary>
+                <div class="technical-content" data-i18n="tech.testsText">
                     <p>
                         I added GoogleTest to the project and wrote the 24 physics tests: static and dynamic bodies,
                         destruction, shapes, twelve raycast cases (a miss, the hit normal, the maximum distance,
@@ -250,8 +253,8 @@
             </details>
 
             <details class="technical-section">
-                <summary>The Math Library, and One Year Later</summary>
-                <div class="technical-content">
+                <summary data-i18n="tech.math">The Math Library, and One Year Later</summary>
+                <div class="technical-content" data-i18n="tech.mathText">
                     <p>
                         The engine uses a math library that a classmate and I wrote for an earlier school project:
                         vectors, matrices and quaternions, documented with Doxygen. In GCEngine it replaces Jolt's
@@ -273,6 +276,8 @@
         <p class="foot">© Najim Bakkali 2026</p>
     </footer>
 
+    <script src="fr.js"></script>
+    <script src="../../js/site.js"></script>
     <script src="cat.js"></script>
     <script src="scene.js"></script>
     <script src="page.js"></script>
