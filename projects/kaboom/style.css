@@ -318,7 +318,7 @@ strong { color: #fff; }
 .whiteboard figcaption { margin-top: 6px; text-align: center; font: 1rem/1 var(--title); color: var(--muted); }
 
 /* ---------- process ---------- */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
 .stats div { padding: 16px; border-radius: var(--radius); background: var(--panel-2); border: 1px solid var(--line); text-align: center; }
 .stats b { display: block; font: 2.3rem/1 var(--title); font-weight: 400; color: var(--gold); }
 .stats span { color: var(--muted); font-size: 0.88rem; }
@@ -370,6 +370,7 @@ body.no-scroll { overflow: hidden; }
     .project-info-layout { grid-template-columns: 1fr; gap: 28px; }
     .project-sidebar { position: static; }
     .criteria, .beats, .offers, .stats { grid-template-columns: 1fr 1fr; }
+    .stats > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .process, .tool { grid-template-columns: 1fr; }
     .whiteboard { grid-template-columns: repeat(2, 1fr); }
     .layers { grid-template-columns: 1fr; }
