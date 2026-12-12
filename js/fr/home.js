@@ -1,6 +1,6 @@
 // French text of the home page (index.html). Keys match the data-i18n attributes; js/site.js puts them in.
 window.I18N_FR = {
-    "title": "Najim Bakkali | Programmeur gameplay &amp; outils",
+    "title": "Programmeur gameplay &amp; outils | Najim Bakkali",
     "meta": "Najim Bakkali, programmeur gameplay et outils (Unity / C#, C++). 1er prix de la game jam Voodoo et créateur d'un tower defense sur son propre moteur C++. Je recherche une alternance à Paris à partir de septembre 2027.",
 
     "hero.tagline": "J'adore créer des jeux, et les outils qui vont avec.",

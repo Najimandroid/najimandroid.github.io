@@ -1,6 +1,6 @@
 // French text of the Projects page (projects.html). Keys match the data-i18n attributes; js/site.js puts them in.
 window.I18N_FR = {
-    "title": "Mes projets | Najim Bakkali",
+    "title": "Projets | Najim Bakkali",
     "meta": "Les projets de Najim Bakkali : un tower defense sur son propre moteur C++, un jeu mobile primé en game jam, un moteur 3D réalisé en équipe et des prototypes Unity et Unreal.",
     "h1": "Mes projets",
     "subtitle": "Mes jeux, un moteur 3D et quelques prototypes. Utilisez les filtres pour trouver ce qui vous intéresse.",
