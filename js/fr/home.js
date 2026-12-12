@@ -1,9 +1,9 @@
 // French text of the home page (index.html). Keys match the data-i18n attributes; js/site.js puts them in.
 window.I18N_FR = {
     "title": "Najim Bakkali | Programmeur gameplay &amp; outils",
-    "meta": "Najim Bakkali, programmeur gameplay et outils (Unity / C#, C++). 1er prix de la game jam Voodoo, et un jeu complet sur son propre moteur C++. Recherche une alternance à partir de septembre 2027, à Paris.",
+    "meta": "Najim Bakkali, programmeur gameplay et outils (Unity / C#, C++). 1er prix de la game jam Voodoo, et un tower defense sur son propre moteur C++. Recherche une alternance à partir de septembre 2027, à Paris.",
 
-    "hero.tagline": "J'adore créer des jeux, et les outils qui me permettent d'itérer dessus.",
+    "hero.tagline": "J'adore créer des jeux, et les outils qui m'aident à les faire.",
     "hero.ffVideo": "Fish Fighters sur PC : des poissons s'affrontent sur un champ de bataille",
     "hero.kmVideo": "Kaboom Monsters sur mobile : une bombe rebondit et fait exploser une vague de monstres",
     "hero.looking": "Recherche une alternance · <span class=\"nowrap\">à partir de septembre 2027</span>",
@@ -19,16 +19,16 @@ window.I18N_FR = {
         </p>
         <p>
             Ce que je préfère, c'est imaginer un jeu, réfléchir à la façon de le construire, et voir l'idée
-            devenir quelque chose auquel les gens jouent vraiment, et qui leur plaît. Je fais mes brainstorms
-            sur papier, je pose l'architecture, je construis un prototype, puis j'itère selon ce qu'il m'apprend.
-            Quand un outil peut faire gagner du temps, je le conçois avant de l'écrire.
+            devenir un jeu auquel les gens jouent vraiment, et qui leur plaît. Je note mes idées sur papier,
+            je réfléchis à l'architecture, je fais un prototype, puis je l'améliore petit à petit.
+            Quand un outil peut me faire gagner du temps, je le conçois bien avant de le coder.
         </p>
         <p>
             Les jeux complexes me faisaient peur. Aujourd'hui, je sais que je peux réaliser les idées que j'ai,
             et Fish Fighters est le projet dont je suis le plus fier.
         </p>
         <p>
-            Je cherche un studio où apprendre comment on fait des jeux dans l'industrie, et partager cette
+            Je cherche un studio pour apprendre comment les professionnels font des jeux, et partager cette
             passion avec une équipe. En dehors du code, je dessine, et je joue avec mes amis
             (ou je reste bloqué sur un niveau de Baba Is You).
         </p>`,
@@ -56,13 +56,13 @@ window.I18N_FR = {
     "km.alt": "Couverture de Kaboom Monsters : le titre et trois écrans du jeu sur téléphone",
     "km.badge": "<b>1er prix</b><small>Game jam Voodoo</small>",
     "km.chips": "<li>Unity · C#</li><li>Mobile</li><li>Lead de l'équipe</li>",
-    "km.desc": "Un puzzle de destruction sur mobile, créé en 43 heures. J'ai dirigé notre équipe de cinq et développé le plateau de jeu et l'éditeur de niveaux.",
+    "km.desc": "Un puzzle game de destruction sur mobile, créé en 43 heures. J'ai dirigé notre équipe de cinq et développé le plateau de jeu et l'éditeur de niveaux.",
 
     "ff.alt": "Couverture de Fish Fighters : le titre au-dessus d'un combat contre le Small Snail",
     "ff.chips": "<li>C++ · moteur maison</li><li>PC &amp; Android</li><li>Solo</li>",
-    "ff.desc": "Un tower defense complet sur mon propre moteur C++, avec mon éditeur de niveaux, mes outils et mes dessins.",
+    "ff.desc": "La démo jouable d'un tower defense, sur mon propre moteur C++, avec mon éditeur de niveaux, mes outils et mes dessins.",
 
     "gc.alt": "Couverture de GCEngine : le titre au-dessus de la vue de l'éditeur, avec le modèle du chat, une tête de singe, un cône et la sphère sonore dorée",
     "gc.chips": "<li>C++ · Vulkan</li><li>Moteur 3D</li><li>Équipe de 5</li>",
-    "gc.desc": "Un moteur de jeu 3D créé à l'école, en équipe de cinq. J'ai écrit son module audio et son mixeur, et co-développé la physique.",
+    "gc.desc": "Un moteur de jeu 3D créé à l'école, en équipe de cinq. J'ai écrit toute la partie audio, dont le mixeur, et développé la physique à deux.",
 };

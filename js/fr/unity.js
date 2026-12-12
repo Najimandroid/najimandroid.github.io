@@ -46,7 +46,7 @@ window.I18N_FR = {
             de détection et du feedback pour le joueur avec le système de scripts d'Unity.
         </p>
         <p>
-            Ces projets sont modestes, mais ils représentent une étape d'apprentissage importante.
+            Ces projets sont modestes, mais ils m'ont beaucoup appris.
             Les choix techniques et de design sont expliqués plus en détail dans la section Détails techniques, plus bas.
         </p>`,
     "goals.h2": "Objectifs du projet",
@@ -69,7 +69,7 @@ window.I18N_FR = {
     "tech.structure": "Structure du projet et systèmes modulaires",
     "tech.structureText": `
         <p>
-            Les deux projets Unity ont été construits avec un vrai souci de clarté et de modularité.
+            Sur les deux projets Unity, j'ai voulu garder un code clair et bien découpé.
             Même s'il s'agit de petits prototypes, j'ai fait l'effort de séparer les responsabilités
             et d'éviter les scripts trop dépendants les uns des autres.
         </p>
@@ -100,7 +100,7 @@ window.I18N_FR = {
         </ul>
         <p>
             Avec le nouvel Input System, il est beaucoup plus simple d'adapter les contrôles sans toucher au code de gameplay,
-            et il correspond mieux à la façon de travailler actuelle sous Unity.
+            et c'est le système recommandé aujourd'hui sous Unity.
         </p>`,
     "tech.anim": "Animations et particules",
     "tech.animText": `
@@ -177,7 +177,7 @@ window.I18N_FR = {
             <li>un battement de cœur devient de plus en plus fort à mesure que le monstre se rapproche.</li>
         </ul>
         <p>
-            Ces couches sonores créent une vraie tension, alors que les systèmes de gameplay
+            Tous ces sons créent une vraie tension, alors que les systèmes de gameplay
             eux-mêmes restent assez simples.
         </p>
         <p>
@@ -201,7 +201,7 @@ window.I18N_FR = {
             Ce soin apporté au déroulement du jeu a évité les blocages (soft locks) et donne aux prototypes
             un aspect plus complet et plus fini.
         </p>`,
-    "tech.scope": "Ampleur et contexte de production",
+    "tech.scope": "Durée et contexte",
     "tech.scopeText": `
         <p>Les deux projets Unity présentés ont été développés avec des contraintes de temps différentes :</p>
         <ul>
@@ -209,7 +209,7 @@ window.I18N_FR = {
             <li>Hack ’n Escape a pris environ deux semaines, avec des systèmes plus complexes.</li>
         </ul>
         <p>
-            Les deux projets ont été développés seul pendant un stage de deux mois, avec pour objectif principal
+            J'ai développé les deux projets seul pendant un stage de deux mois, avec pour objectif principal
             d'apprendre les bases d'Unity tout en construisant un portfolio présentable.
         </p>
         <p>
@@ -231,7 +231,6 @@ window.I18N_FR = {
             de petits détails peuvent changer la perception du joueur.
         </p>
         <p>
-            Au final, ces projets Unity ont été une expérience d'apprentissage très enrichissante, et ont joué
-            un rôle important dans le développement de mes compétences techniques comme de mon portfolio.
+            Au final, ces projets m'ont donné de bonnes bases sous Unity, et mes premiers jeux à montrer dans un portfolio.
         </p>`,
 };

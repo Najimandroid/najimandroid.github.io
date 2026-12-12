@@ -1,7 +1,7 @@
 // French text of the Fish Fighters page. Keys match the data-i18n attributes of index.html; ../../js/site.js puts them in.
 window.I18N_FR = {
     "title": "Fish Fighters | Najim Bakkali",
-    "meta": "Fish Fighters : un tower defense complet dans l'esprit de The Battle Cats, construit sur mon propre moteur C++ et mes propres outils. Jouable sur PC et Android.",
+    "meta": "Fish Fighters : un tower defense dans l'esprit de The Battle Cats, construit sur mon propre moteur C++ et mes propres outils. Jouable sur PC et Android.",
 
     // ---------- header ----------
     "icon": "Icône de l'application Fish Fighters",
@@ -28,7 +28,7 @@ window.I18N_FR = {
     "s.ai": "Outils d'IA",
     "s.duration": "Durée",
     "s.proto": "Prototype : juil. – nov. 2025<br><span class=\"dim\">écrit à la main, sans IA</span>",
-    "s.product": "Produit : depuis nov. 2026<br><span class=\"dim\">assisté par IA</span>",
+    "s.product": "Version actuelle : depuis nov. 2026<br><span class=\"dim\">assisté par IA</span>",
     "s.team": "Équipe",
     "s.role": "Mon rôle",
     "s.roles": "<li>Programmation gameplay</li><li>Systèmes &amp; outils</li><li>Game design</li><li>Dessin &amp; animation</li>",
@@ -38,25 +38,24 @@ window.I18N_FR = {
     "o.p1": `J'ai toujours adoré <em>The Battle Cats</em> : des contrôles simples, une vraie profondeur stratégique.
         Fish Fighters est parti d'un défi : est-ce que je pouvais faire un jeu comme celui-là de zéro,
         sur mon propre moteur C++, sans Unity ni Unreal ?`,
-    "o.p2": `Aujourd'hui, c'est un jeu complet : un chapitre de 60 niveaux (les 27 premiers sont jouables sur itch.io
-        pendant que je finis de dessiner la suite), une douzaine de poissons à débloquer et à faire évoluer,
+    "o.p2": `Aujourd'hui, c'est une démo jouable : 27 niveaux sur itch.io, sur un chapitre de 60 dont je finis les dessins,
+        avec une douzaine de poissons à débloquer et à faire évoluer,
         des boss et des niveaux spéciaux, une économie et un système de progression, le tout jouable sur PC et Android.`,
     "o.p3": `Il s'est construit en deux phases. D'abord, un prototype écrit entièrement à la main, sans IA, en environ
-        quatre mois de travail : le but était d'apprendre à architecturer un jeu C++ sans moteur (ownership et smart
-        pointers, classes propres, contenu piloté par les données, code lisible et commenté). Puis, après une longue
-        pause, j'ai transformé ce prototype en un produit complet. Pour cette deuxième phase, l'IA a écrit la plus
+        quatre mois de travail : le but était d'apprendre à structurer un jeu C++ sans moteur (ownership et smart pointers, classes propres,
+        contenu data-driven, code lisible et commenté). Puis, après une longue
+        pause, j'ai transformé ce prototype en un vrai jeu à publier. Pour cette deuxième phase, l'IA a écrit la plus
         grande partie du nouveau code, tandis que je gardais le design, l'architecture, les dessins et le dernier mot
         sur chaque changement.`,
-    "o.p4": `J'ai conçu le jeu, dessiné chaque créature et créé les outils qui permettent à une seule personne de
-        produire un jeu complet : FishEditor pour construire et équilibrer les niveaux, un importeur qui transforme
+    "o.p4": `J'ai conçu le jeu, dessiné chaque créature et créé les outils qui me permettent d'avancer seul sur un jeu de cette taille : FishEditor pour construire et équilibrer les niveaux, un importeur qui transforme
         mes dessins en sprite sheets prêtes pour le jeu, et des outils de debug en jeu.`,
     "goals.h2": "Objectifs du projet",
     "goals.list": `
-        <li>Apprendre à architecturer un jeu C++ sans moteur, en écrivant le prototype entièrement à la main.</li>
+        <li>Apprendre à structurer un jeu C++ sans moteur, en écrivant le prototype entièrement à la main.</li>
         <li>Faire un jeu complet et fini, dans l'esprit de <em>The Battle Cats</em>.</li>
         <li>Le construire sur mon propre moteur C++, sans Unity ni Unreal.</li>
-        <li>Piloter tout le contenu par des données, éditées dans mes propres outils.</li>
-        <li>Mettre en place une méthode de travail (mes outils + l'IA) qui permet à une seule personne de produire un jeu complet.</li>
+        <li>Mettre tout le contenu dans des fichiers de données, modifiables avec mes propres outils.</li>
+        <li>Trouver une méthode de travail (mes outils + l'IA) qui me permet de faire un jeu complet seul.</li>
         <li>Le sortir sur PC et Android.</li>`,
     "links.h2": "Liens",
     "links.play": "Jouer sur itch.io",
@@ -65,19 +64,19 @@ window.I18N_FR = {
 
     // ---------- two phases ----------
     "phases.h2": "Deux phases",
-    "phases.lead": "D'abord, j'ai appris à construire un jeu sans moteur, à la main. Ensuite, j'ai transformé ce prototype en produit.",
+    "phases.lead": "D'abord, j'ai appris à construire un jeu sans moteur, à la main. Ensuite, j'ai transformé ce prototype en un vrai jeu à publier.",
     "p1.tag": "Phase 1 · juil. – nov. 2025",
     "p1.h3": "Le prototype, écrit à la main",
     "p1.text": `Environ 8 900 lignes de C++, écrites sans IA. Le but était d'apprendre : l'architecture d'un projet,
-        l'ownership et les smart pointers, des classes propres, du contenu piloté par les données, du code lisible et commenté.`,
+        l'ownership et les smart pointers, des classes propres, du contenu data-driven, du code lisible et commenté.`,
     "p1.list": `
         <li>Les entités et leur machine à états</li>
-        <li>Des niveaux et des vagues pilotés par les données</li>
+        <li>Des niveaux et des vagues data-driven</li>
         <li>Les données du joueur et la progression</li>
         <li>Le système d'UI et les outils de debug ImGui</li>`,
     "p1.release": "Voir la release de mon prototype (v0.1.0)",
     "p2.tag": "Phase 2 · depuis nov. 2026",
-    "p2.h3": "Le produit, assisté par IA",
+    "p2.h3": "La version actuelle, assistée par IA",
     "p2.text": `Construit sur l'architecture du prototype. L'IA a écrit la plus grande partie du nouveau code ; j'ai gardé
         le design, l'architecture, les dessins et le dernier mot sur chaque changement.`,
     "p2.list": `
@@ -88,17 +87,17 @@ window.I18N_FR = {
 
     // ---------- tools ----------
     "tools.h2": "Les outils que j'ai créés",
-    "tools.lead": "Faire un jeu complet seul, c'est supprimer chaque étape lente et répétitive. Ce sont ces outils qui ont rendu Fish Fighters possible.",
+    "tools.lead": "Pour faire un jeu seul, il faut gagner du temps sur les étapes lentes et répétitives. C'est grâce à ces outils que j'ai pu aller aussi loin seul.",
     "tools.editorVideo": "FishEditor : aperçu des animations d'une unité, puis modification des vagues d'ennemis d'un niveau",
     "tools.importerVideo": "Importeur de sprites : les calques du dessin deviennent une sprite sheet, une icône et des données d'animation, puis le poisson marche",
     "tools.debugVideo": "Outils de debug : étiquettes des entités, portées d'attaque et fenêtre des outils de développement pendant un combat",
     "tools.editor": `
         <h3>FishEditor</h3>
         <p>
-            Un éditeur autonome construit sur le même code que le jeu. J'y construis et j'y équilibre les niveaux,
-            les vagues, les unités, les ennemis et les chapitres, j'y modifie les sauvegardes sans jouer, et je recompile
-            et lance le jeu en un clic. Un validateur vérifie les données comme le jeu les lira, pour qu'aucun contenu
-            cassé n'arrive jusqu'à une session de test.
+            Un éditeur à part, qui utilise le même code que le jeu. Je m'en sers pour créer et équilibrer les niveaux,
+            les vagues, les unités, les ennemis et les chapitres, modifier les sauvegardes sans jouer, et recompiler
+            et lancer le jeu en un clic. Il vérifie aussi les données de la même façon que le jeu, pour repérer
+            les erreurs avant de lancer une partie.
         </p>`,
     "tools.importer": `
         <h3>Importeur de sprites</h3>
@@ -111,8 +110,7 @@ window.I18N_FR = {
         <h3>Outils de debug en jeu</h3>
         <p>
             Des panneaux ImGui dans le jeu : un inspecteur d'entités, un spawner, un panneau de niveau, un journal de combat,
-            des vues d'état et de performances, et des overlays à l'écran. Équilibrer un niveau devient une affaire de
-            secondes, sans avoir à le rejouer.
+            des vues d'état et de performances, et des overlays à l'écran. Je peux régler un niveau en quelques secondes, sans avoir à le rejouer.
         </p>`,
 
     // ---------- sketchbook ----------
@@ -137,7 +135,7 @@ window.I18N_FR = {
 
     // ---------- technical ----------
     "tech.h2": "Détails techniques",
-    "tech.lead": "La première section montre le jeu tel qu'il est aujourd'hui. Les suivantes décrivent l'architecture de base que j'ai conçue et écrite à la main dans le prototype, et qui reste la fondation du jeu.",
+    "tech.lead": "La première section montre le jeu tel qu'il est aujourd'hui. Les suivantes décrivent l'architecture que j'ai conçue et écrite à la main dans le prototype, et qui sert toujours de base au jeu.",
 
     "tech.works": "Comment fonctionne le jeu",
     "tech.worksText": `
@@ -176,7 +174,7 @@ window.I18N_FR = {
             <div class="arch-down">⬇</div>
             <div class="arch-lane">
                 <span class="arch-label">Sortie</span>
-                <div class="arch-box">Couche plateforme<small>ce qui diffère entre PC et téléphone</small></div>
+                <div class="arch-box">Code par plateforme<small>ce qui diffère entre PC et téléphone</small></div>
                 <div class="arch-arrow">➜</div>
                 <div class="arch-box data">Windows .exe</div>
                 <div class="arch-box data">Android .apk</div>
@@ -198,16 +196,16 @@ window.I18N_FR = {
             et n'expose au reste du jeu que ce qui est nécessaire.
         </p>
         <p>
-            J'ai beaucoup misé sur une conception pilotée par les données. La plupart du contenu
+            J'ai beaucoup misé sur une approche data-driven. La plupart du contenu
             (unités, ennemis, niveaux, progression) est défini dans des fichiers JSON plutôt qu'en valeurs codées en dur.
-            Le code C++ reste ainsi concentré sur la logique et le comportement, tandis que l'équilibrage et l'itération
-            sur le contenu se font au niveau des données.
+            Le code C++ ne contient donc que la logique : pour équilibrer le jeu ou ajouter du contenu,
+            je modifie seulement les données.
         </p>
         <p>
-            L'architecture privilégie aussi la simplicité plutôt que la sur-ingénierie.
-            Les systèmes communiquent directement quand c'est nécessaire, sans couches de messages complexes ni abstractions lourdes.
+            J'ai aussi cherché à rester simple.
+            Les systèmes communiquent directement quand c'est nécessaire, sans système de messages compliqué.
             Le code reste facile à lire et à déboguer pour un projet solo ; la contrepartie, c'est que les systèmes
-            se connaissent entre eux, ce qu'une équipe plus grande voudrait sans doute découpler.
+            se connaissent entre eux, ce qui poserait sans doute problème dans une plus grande équipe.
         </p>`,
 
     "tech.entities": "Les entités du jeu",
@@ -223,7 +221,7 @@ window.I18N_FR = {
             (<code>BattleUnit</code> et <code>BattleEnemy</code>), surtout pour gérer leur construction
             et de petites différences dans leur <code>update(float deltaTime)</code>.
         </p>
-        <h3>Une seule source de vérité : EntityData</h3>
+        <h3>Toutes les stats au même endroit : EntityData</h3>
         <p>
             Chaque entité est construite à partir d'une structure <code>EntityData</code> chargée depuis un fichier JSON.
             Cette structure contient tous les paramètres statiques qui définissent le comportement d'une entité : points de vie,
@@ -262,7 +260,7 @@ window.I18N_FR = {
             juste pour que certains comportements fonctionnent correctement.
         </p>
         <p>
-            Cette direction allait clairement à l'encontre de mon objectif de départ : écrire du code propre et modulaire.
+            Ça allait complètement à l'encontre de mon objectif de départ : écrire du code propre et modulaire.
             Pour corriger ça, j'ai décidé d'extraire toute la logique de comportement dans une classe <code>StateMachine</code> dédiée.
         </p>
         <h3>Conception de la StateMachine</h3>
@@ -335,7 +333,7 @@ window.I18N_FR = {
     "tech.stages": "Niveaux, vagues et récompenses",
     "tech.stagesText": `
         <p>
-            Les niveaux de Fish Fighters sont entièrement pilotés par les données. De la même façon que les entités sont définies
+            Les niveaux de Fish Fighters sont entièrement data-driven. De la même façon que les entités sont définies
             par <code>EntityData</code>, chaque niveau est décrit par une structure <code>StageData</code>
             chargée depuis un fichier JSON. Cette structure sert de plan pour tout le niveau.
         </p>
@@ -421,8 +419,7 @@ window.I18N_FR = {
             les unités possédées, les améliorations, les unités équipées, la monnaie et la progression globale.
         </p>
         <p>
-            L'objectif était d'avoir une seule source de vérité claire pour l'état du joueur,
-            au lieu d'éparpiller cette logique entre l'UI, le gameplay et les menus.
+            L'objectif était de garder tout l'état du joueur au même endroit, au lieu de l'éparpiller entre l'UI, le gameplay et les menus.
             Tout système qui a besoin d'informations sur le joueur passe par <code>PlayerData</code>.
         </p>
         <h3>Gestion des unités</h3>
@@ -515,7 +512,7 @@ window.I18N_FR = {
             L'UIManager ne connaît donc aucun type de widget en particulier. Il se contente de mettre à jour, d'afficher
             et de transmettre les événements aux éléments actifs, quels qu'ils soient.
         </p>
-        <h4>Des briques de widgets réutilisables</h4>
+        <h4>Des widgets réutilisables</h4>
         <p>
             Pour éviter de réécrire sans cesse la même logique, j'ai créé un petit ensemble de types de widgets réutilisables,
             dérivés de <code>UIElement</code> :
@@ -532,8 +529,7 @@ window.I18N_FR = {
         </p>
         <p>
             Dans le prototype, une douzaine de widgets du jeu (emplacements d'équipement, curseurs d'amélioration,
-            carte des chapitres, icônes de combat…) reposaient sur ces trois briques. La phase produit a fait passer
-            l'UI à plus de 60 widgets sur la même base, avec un système de skin et du texte enrichi.
+            carte des chapitres, icônes de combat…) reposaient sur ces trois briques. Pendant la deuxième phase, l'UI est passée à plus de 60 widgets sur la même base, avec un système de skin et du texte enrichi.
         </p>
         <p>
             Par exemple, créer un nouveau bouton ne demande jamais de réécrire la détection des entrées. Il suffit d'instancier
@@ -566,12 +562,11 @@ window.I18N_FR = {
         </p>
         <p>
             J'ai pu réutiliser exactement ce système pendant une game jam. En moins d'une heure, j'avais une UI entièrement
-            fonctionnelle pour un nouveau projet SFML, ce qui a confirmé que sa conception n'était pas liée à ce jeu en particulier.
+            fonctionnelle pour un nouveau projet SFML, ce qui a confirmé que ce système ne dépendait pas de Fish Fighters.
         </p>
         <p>
             Construire ce système d'UI de zéro m'a aidé à comprendre les compromis derrière les frameworks d'UI des moteurs,
-            et m'a montré que pour de petits projets, une solution simple et bien structurée est souvent plus productive
-            qu'une couche d'abstraction lourde.
+            et m'a montré que pour de petits projets, une solution simple et bien structurée est souvent plus efficace qu'un gros système très générique.
         </p>`,
 
     "tech.debug": "Les outils de debug",
@@ -585,7 +580,7 @@ window.I18N_FR = {
         <p>
             Dans le prototype, le but n'était pas d'avoir un éditeur complet, mais un ensemble pratique d'utilitaires
             pour tester rapidement les systèmes de gameplay, sans modifier le code ni relancer le jeu.
-            FishEditor est arrivé plus tard, pendant la phase produit.
+            FishEditor est arrivé plus tard, pendant la deuxième phase.
         </p>
         <h4>Dans le prototype</h4>
         <p>L'interface de debug du prototype proposait :</p>
@@ -600,19 +595,19 @@ window.I18N_FR = {
         <p>
             Les outils d'apparition d'ennemis permettent de régler les multiplicateurs (points de vie et attaque),
             de forcer les couches, d'ignorer la limite d'ennemis et de faire apparaître des variantes boss.
-            On peut ainsi mettre à l'épreuve des scénarios de combat instantanément.
+            On peut ainsi tester n'importe quelle situation de combat tout de suite.
         </p>
-        <h4>Réservés au debug, par conception</h4>
+        <h4>Réservés au mode Debug</h4>
         <p>
             Tout le système est placé derrière un flag de compilation (<code>DEBUG_MODE</code>).
-            Le code de debug reste isolé de la logique de production, sans aucun coût à l'exécution
-            ni risque de le voir apparaître dans le build final.
+            Le code de debug reste séparé du code du jeu : il ne ralentit pas la version finale
+            et ne risque pas de s'y retrouver.
         </p>
         <h4>Pourquoi c'est important</h4>
         <p>
             Ces outils accélèrent énormément l'itération. On peut tester des fonctionnalités isolément,
             reproduire facilement des cas limites et évaluer des réglages d'équilibrage sans bidouilles dans le code
-            ni logique temporaire. Pendant la phase produit, ces panneaux sont devenus l'inspecteur d'entités,
+            ni logique temporaire. Pendant la deuxième phase, ces panneaux sont devenus l'inspecteur d'entités,
             le journal de combat et les overlays à l'écran montrés plus haut.
         </p>`,
 
@@ -636,14 +631,13 @@ window.I18N_FR = {
             J'ai aussi appris à stocker et à gérer correctement les données d'un jeu.
             Utiliser des fichiers JSON pour les unités, les niveaux et la progression du joueur m'a aidé à séparer
             les données de la logique, et a rendu l'itération beaucoup plus rapide et plus propre.
-            Cette approche a complètement changé ma façon de penser l'évolutivité et la maintenabilité.
+            Ça a complètement changé ma façon de concevoir un projet qui doit grandir et rester facile à modifier.
         </p>
         <p>
             Côté C++, ce projet a été un excellent terrain d'entraînement.
-            Travailler avec les smart pointers, les règles d'ownership et les frontières entre systèmes
-            m'a rendu beaucoup plus attentif à la gestion de la mémoire et aux compromis de conception.
-            Je sens clairement une différence de maturité technique entre le début
-            et la fin du projet.
+            Travailler avec les smart pointers, l'ownership et la séparation entre les systèmes
+            m'a rendu beaucoup plus attentif à la gestion de la mémoire et à mes choix d'architecture.
+            Je vois clairement mes progrès entre le début et la fin du projet.
         </p>
         <p>
             La deuxième phase m'a appris autre chose : travailler avec l'IA sur une vraie base de code.
@@ -651,9 +645,9 @@ window.I18N_FR = {
             relire ce qu'elle écrivait, et garder le jeu cohérent à mesure qu'il grandissait.
         </p>
         <p>
-            Le code n'est pas parfait, et il n'a jamais été censé l'être.
-            Ce qui compte le plus, c'est qu'il représente une vraie expérience d'apprentissage
-            et une base solide pour mes futurs projets.
+            Le code n'est pas parfait, et ce n'était pas le but.
+            Ce qui compte le plus, c'est tout ce que j'ai appris en le faisant,
+            et la base solide qu'il me donne pour mes futurs projets.
             Je suis sincèrement fier du résultat, et je me sens prêt à relever
             des défis plus ambitieux.
         </p>`,
