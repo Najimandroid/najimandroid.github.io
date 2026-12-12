@@ -1,31 +1,31 @@
 // French text of the Projects page (projects.html). Keys match the data-i18n attributes; js/site.js puts them in.
 window.I18N_FR = {
-    "title": "Projets | Najim Bakkali",
-    "meta": "Jeux et outils de Najim Bakkali : un tower defense sur son propre moteur C++, une game jam primée sous Unity, un moteur 3D créé en équipe, des prototypes Unity et Unreal.",
-    "h1": "Projets",
-    "subtitle": "Des jeux, un moteur de jeu, une game jam et des prototypes. Choisissez un filtre pour n'afficher que les projets qui correspondent.",
+    "title": "Mes projets | Najim Bakkali",
+    "meta": "Les projets de Najim Bakkali : un tower defense sur son propre moteur C++, un jeu mobile primé en game jam, un moteur 3D réalisé en équipe et des prototypes Unity et Unreal.",
+    "h1": "Mes projets",
+    "subtitle": "Mes jeux, un moteur 3D et quelques prototypes. Utilisez les filtres pour trouver ce qui vous intéresse.",
     "filters": "Filtrer les projets",
     "f.all": "Tous",
     "f.tools": "Outils",
-    "readMore": "En savoir plus →",
+    "readMore": "Voir le projet →",
 
-    "ff.alt": "Couverture de Fish Fighters : le titre au-dessus d'un combat contre le Small Snail",
+    "ff.alt": "Image de Fish Fighters : le titre au-dessus d'un combat contre le Small Snail",
     "ff.engine": "SFML · moteur maison",
-    "ff.desc": "La démo jouable d'un tower defense dans l'esprit de The Battle Cats, construit sur mon propre moteur C++ et mes propres outils : un éditeur de niveaux, un importeur de sprites et des outils de debug en jeu.",
+    "ff.desc": "Un tower defense inspiré de The Battle Cats, avec une démo jouable. J'ai créé mon propre moteur en C++ et mes propres outils : un éditeur de niveaux, un importeur de sprites et des outils de debug.",
 
-    "km.alt": "Couverture de Kaboom Monsters : le titre et trois écrans du jeu sur téléphone",
+    "km.alt": "Image de Kaboom Monsters : le titre et trois écrans du jeu sur téléphone",
     "km.badge": "<b>1er prix</b><small>Game jam Voodoo</small>",
-    "km.desc": "Un puzzle game de destruction sur mobile, créé en 43 heures en équipe de cinq, avec sa pub verticale et une boucle de jeu monétisée. J'ai dirigé notre équipe et développé le plateau de jeu et l'éditeur de niveaux.",
+    "km.desc": "Un puzzle game mobile où il faut tout faire exploser, réalisé à cinq en 43 heures, avec une pub et un système de monétisation. J'étais lead de l'équipe, et j'ai fait le plateau de jeu et l'éditeur de niveaux.",
 
-    "gc.alt": "Couverture de GCEngine : le titre au-dessus de la vue de l'éditeur, avec le modèle du chat, une tête de singe, un cône et la sphère sonore dorée",
+    "gc.alt": "Image de GCEngine : le titre au-dessus de l'éditeur, avec un modèle de chat, une tête de singe, un cône et une sphère dorée",
     "gc.engine": "Moteur 3D · équipe de 5",
-    "gc.desc": "Un moteur de jeu 3D en C++ avec un rendu Vulkan, créé à l'école en équipe de cinq. J'ai écrit toute la partie audio, dont le mixeur, développé la physique à deux et écrit ses tests.",
+    "gc.desc": "Un moteur de jeu 3D en C++ avec un rendu Vulkan, réalisé à cinq pour l'école. Je me suis occupé de l'audio, de la physique avec une camarade, et des tests de la physique.",
 
     "unity.alt": "Capture d'écran de Hack 'n Escape",
     "unity.title": "Projets Unity",
-    "unity.desc": "Des prototypes de jeux réalisés pendant un stage, pour approfondir ma maîtrise d'Unity et du C#.",
+    "unity.desc": "Des prototypes réalisés pendant un stage, pour progresser sur Unity et en C#.",
 
     "unreal.alt": "Capture d'écran du prototype Arena Shooter",
     "unreal.title": "Projets Unreal Engine",
-    "unreal.desc": "Des prototypes de jeux réalisés pour l'école, pour approfondir ma maîtrise d'Unreal Engine et des Blueprints.",
+    "unreal.desc": "Des prototypes réalisés à l'école, pour apprendre à utiliser Unreal Engine et les Blueprints.",
 };

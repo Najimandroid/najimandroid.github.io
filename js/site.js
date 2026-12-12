@@ -12,7 +12,7 @@
     const FR = Object.assign({
         "nav.home": "Accueil",
         "nav.projects": "Projets",
-        "nav.links": "Mes liens",
+        "nav.links": "Contact",
     }, window.I18N_FR || {});
     const ATTRS = ["alt", "aria-label", "title", "href", "content", "lang"];
     const original = new Map(); // element -> its English content and attributes, read once
@@ -32,7 +32,7 @@
         const pick = (key, en) => {
             if (!fr) return en;
             if (FR[key] === undefined) { missing.push(key); return en; }
-            return FR[key];
+            return FR[key].replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); // French spacing: no line starts with a ":" or a "?"
         };
         document.querySelectorAll("[data-i18n]").forEach((el) => {
             el.innerHTML = pick(el.dataset.i18n, english(el).html);

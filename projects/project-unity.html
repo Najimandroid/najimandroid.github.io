@@ -17,7 +17,7 @@
         <div class="links">
             <a href="../index.html" data-i18n="nav.home">Home</a>
             <a href="../projects.html" class="active" data-i18n="nav.projects">Projects</a>
-            <a href="../links.html" data-i18n="nav.links">My Links</a>
+            <a href="../links.html" data-i18n="nav.links">Contact</a>
             <button type="button" class="lang-toggle" lang="fr" aria-label="Passer en français"><span data-lang="en">EN</span><span data-lang="fr">FR</span></button>
         </div>
     </nav>
@@ -32,7 +32,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 4h6V5H9z"/></svg>
                 <span data-i18n="pill">Internship · solo</span>
             </div>
-            <h1 class="project-title reveal" style="--d:1" data-i18n="h1">Unity Projects</h1>
+            <h1 class="project-title reveal" style="--d:1" data-i18n="h1">My Unity Projects</h1>
             <p class="project-subtitle reveal" style="--d:2">Hack 'n Escape &amp; Untitled Pachinko Game</p>
 
             <!-- IMAGE CAROUSEL: radio buttons pick the slide (no script) -->
@@ -97,45 +97,36 @@
 
                     <div data-i18n="o.text">
                         <p>
-                            During a two-month Unity internship at Learn Dev 3D (May – July 2025), I worked on several Unity projects aimed at learning
-                            the fundamentals of the engine while building my first game-focused portfolio.
-                            Each project was designed as a short prototype with a specific learning objective rather than
-                            as a fully polished game.
+                            I made these games during a two-month internship at Learn Dev 3D, from May to July 2025.
+                            The goal was to learn the basics of Unity and to make the first games of my portfolio.
+                            They are small prototypes, each with something specific to learn, not full games.
                         </p>
-
                         <p>
-                            Over the course of the internship, I developed four solo prototypes in the following order:
-                            a Pachinko game, a gardening game, a stealth game, and a photography game.
-                            Each project introduced new Unity concepts and helped me progressively become more comfortable
-                            with the engine, its workflow, and its tools.
+                            I made four of them on my own, in this order: a pachinko game, a gardening game, a stealth game
+                            and a photography game. With each one I discovered new parts of Unity and got more comfortable
+                            with the engine and its tools.
                         </p>
-
                         <p>
-                            <em>Untitled Pachinko Game</em> was my very first Unity project. Its main purpose was to familiarize me
-                            with Unity’s 3D tools, basic animations, and particle systems.
-                            It served as an introduction to scene construction, simple interactions, and visual feedback.
+                            <em>Untitled Pachinko Game</em> is my very first Unity project. It introduced me to 3D, scene building,
+                            animations, particles and simple interactions.
                         </p>
-
                         <p>
-                            <em>Hack ’n Escape</em> is a small stealth prototype where I focused on gameplay logic and AI behaviour.
-                            Through this project, I learned how to implement simple enemy states, detection logic, and player feedback
-                            using Unity’s scripting system.
+                            <em>Hack ’n Escape</em> is a small stealth game. This time I focused on the gameplay and on the monster's AI:
+                            its different states, how it detects the player, and how the player knows they've been spotted.
                         </p>
-
                         <p>
-                            While these projects are relatively small in scope, they represent an important learning phase.
-                            More detailed explanations of the technical and design choices can be found in the Technical Breakdown
-                            section below.
+                            These are small projects, but they taught me a lot.
+                            I explain my choices in more detail in the Technical Breakdown below.
                         </p>
                     </div>
 
                     <h2 data-i18n="goals.h2">Project Goals</h2>
 
                     <ul data-i18n="goals.list">
-                        <li>Learn the core concepts and workflows of Unity.</li>
-                        <li>Produce playable prototypes within a limited time frame.</li>
-                        <li>Experiment with different genres and gameplay systems.</li>
-                        <li>Build a first game portfolio by publishing projects on itch.io.</li>
+                        <li>Learn the basics of Unity.</li>
+                        <li>Make playable prototypes in a short time.</li>
+                        <li>Try different genres of games.</li>
+                        <li>Publish my first games on itch.io to start my portfolio.</li>
                     </ul>
 
                     <h2 data-i18n="links.h2">Links</h2>
@@ -185,268 +176,180 @@
             <h2 data-i18n="tech.h2">Technical Breakdown</h2>
 
             <details class="technical-section">
-                <summary data-i18n="tech.structure">Project Structure &amp; Modular Systems</summary>
+                <summary data-i18n="tech.structure">Project Structure</summary>
                 <div class="technical-content" data-i18n="tech.structureText">
-
                     <p>
-                        Both Unity projects were built with a strong focus on clarity and modularity.
-                        Even though they are relatively small prototypes, I made a conscious effort to
-                        separate responsibilities and avoid tightly coupled scripts.
+                        Even though these are small prototypes, I tried to keep the code clear, with scripts that
+                        don't depend too much on each other.
                     </p>
-
                     <p>
-                        Gameplay logic is organized into small, self-contained systems, usually implemented
-                        as prefabs placed in dedicated folders.
+                        The gameplay is split into small independent systems. Most of them are prefabs, kept in their own folders.
                     </p>
-
                     <p>
-                        For example, I implemented a <code>ScoreManager</code> system in both projects, but with different responsibilities:
+                        For example, both projects have a <code>ScoreManager</code>, but it does a different job in each:
                     </p>
-
                     <ul>
-                        <li>In the Pachinko game, it manages the player score.</li>
-                        <li>In Hack ’n Escape, it counts how many computers have been hacked in order to unlock the final door.</li>
+                        <li>in the pachinko game, it keeps the player's score;</li>
+                        <li>in Hack ’n Escape, it counts the hacked computers to open the final door.</li>
                     </ul>
-
                     <p>
-                        Organizing logic this way allows me to keep a clear architecture and avoid overly complex prefabs.
-                        Each system has a specific role, which makes the project easier to maintain and iterate on.
+                        Since each system has one clear role, the prefabs stay simple and the project is easier to change.
                     </p>
-
                 </div>
             </details>
 
             <details class="technical-section">
-                <summary data-i18n="tech.input">Input System</summary>
+                <summary data-i18n="tech.input">Controls</summary>
                 <div class="technical-content" data-i18n="tech.inputText">
-
                     <p>
-                        For player controls, I exclusively used Unity’s new Input System, rather than the legacy Input Manager.
+                        For the controls, I used Unity's new Input System instead of the old Input Manager.
                     </p>
-
-                    <p>
-                        This allowed me to:
-                    </p>
-
+                    <p>It makes it possible to:</p>
                     <ul>
-                        <li>Define actions independently from specific input devices.</li>
-                        <li>Easily support multiple control schemes.</li>
+                        <li>define actions without depending on a specific keyboard or gamepad;</li>
+                        <li>easily support several control schemes.</li>
                     </ul>
-
                     <p>
-                        Using the new Input System made it much easier to adapt controls without touching gameplay code,
-                        and it aligns better with modern Unity workflows and scalability.
+                        The controls can be changed without touching the gameplay code, and it's the system Unity recommends today.
                     </p>
-
                 </div>
             </details>
 
             <details class="technical-section">
                 <summary data-i18n="tech.anim">Animations &amp; Particles</summary>
                 <div class="technical-content" data-i18n="tech.animText">
-
                     <p>
-                        Unity’s animation system played an important role in both projects, especially for visual clarity and feedback.
+                        I used animations a lot in both projects, mostly to make it clear to the player what is going on.
                     </p>
-
                     <p>
-                        In the Pachinko game, animations are used to move obstacles dynamically.
-                        This prevents players from repeating the same action every time and adds a
-                        layer of unpredictability to an otherwise simple mechanic.
+                        In the pachinko game, they move the obstacles. The player can't do exactly the same thing every time,
+                        which makes a very simple game a little less predictable.
                     </p>
-
-                    <p>
-                        I also used Unity’s Particle System to reinforce success states:
-                    </p>
-
+                    <p>I also used the Particle System to reward the player:</p>
                     <ul>
-                        <li>Confetti particles spawn when the player scores by landing a ball in the central compartment.</li>
-                        <li>These visual effects are paired with sound effects to make success immediately readable and satisfying.</li>
+                        <li>confetti appears when a ball lands in the middle slot;</li>
+                        <li>a sound plays at the same time, so you know right away that you scored.</li>
                     </ul>
-
                     <p>
-                        Even though the mechanics are simple, these feedback elements significantly improve
-                        the overall feel of the game.
+                        These are small details, but the game feels much better with them.
                     </p>
-
                 </div>
             </details>
 
             <details class="technical-section">
-                <summary data-i18n="tech.ai">AI &amp; State Machine (Hack ’n Escape)</summary>
+                <summary data-i18n="tech.ai">The Monster's AI (Hack ’n Escape)</summary>
                 <div class="technical-content" data-i18n="tech.aiText">
-
                     <p>
-                        Hack ’n Escape was my infiltration-focused prototype and the most technically involved Unity project.
+                        Hack ’n Escape is the most technical of my Unity projects.
                     </p>
-
                     <p>
-                        The enemy behavior is built around a modular state machine, designed to stay simple while remaining flexible.
-                        Each state follows a clear lifecycle:
+                        The monster's behaviour is built on a state machine. I wanted it to be simple, but easy to extend.
+                        Every state has the same three functions:
                     </p>
-
                     <ul>
                         <li><code>enter()</code></li>
                         <li><code>perform()</code></li>
                         <li><code>exit()</code></li>
                     </ul>
-
                     <p>
-                        This approach worked so well that I later reused and expanded this exact concept in my C++ project
-                        Fish Fighters, adapting it to a different technical context.
+                        It worked so well that I used the same idea again later in Fish Fighters, adapted to C++.
                     </p>
-
-                    <h3>Navigation &amp; Perception</h3>
-
-                    <p>
-                        The monster uses:
-                    </p>
-
+                    <h3>Moving and Seeing the Player</h3>
+                    <p>The monster uses:</p>
                     <ul>
-                        <li>NavMesh for navigation and pathfinding.</li>
-                        <li>Raycasts combined with a cone-based vision check to detect the player.</li>
+                        <li>the NavMesh to move and find its way;</li>
+                        <li>raycasts and a vision cone to see the player.</li>
                     </ul>
-
                     <p>
-                        When the player enters the monster’s field of view, it switches to a chase state.
-                        If the player escapes its vision, the monster does not immediately give up:
-                        it moves to the last known player position, searches the area for a short time,
-                        and only then returns to its patrol state.
+                        When it sees the player, it starts chasing them. If it loses sight of them, it doesn't give up right away:
+                        it goes to the last place it saw them, searches the area for a moment, then goes back to its patrol.
                     </p>
-
                     <p>
-                        This behavior creates a more believable and “intelligent” enemy without complex algorithms.
+                        This makes the monster more believable and more “intelligent”, without any complex algorithm.
                     </p>
-
-                    <h3>Sound Awareness &amp; Alert State</h3>
-
+                    <h3>Hearing the Player</h3>
                     <p>
-                        The monster also reacts to sound events.
-                        Opening large doors generates noise that attracts the monster, triggering an alert state
-                        where it moves toward the source of the sound.
+                        The monster also reacts to noise. When the player opens a large door, the monster hears it, goes on alert
+                        and walks over to see where the sound came from.
                     </p>
-
                     <p>
-                        This logic was inspired by an
+                        I took inspiration from an
                         <a href="https://www.youtube.com/watch?v=UuHNmVPDauc" target="_blank" rel="noopener noreferrer">AI algorithm</a>
-                        I previously implemented for a school project, which helped me translate theoretical concepts
-                        into a practical Unity implementation.
+                        I had already written for a school project, and turned that theory into something practical in Unity.
                     </p>
-
                 </div>
             </details>
 
             <details class="technical-section">
-                <summary data-i18n="tech.audio">Audio &amp; Atmosphere</summary>
+                <summary data-i18n="tech.audio">Sound &amp; Atmosphere</summary>
                 <div class="technical-content" data-i18n="tech.audioText">
-
                     <p>
-                        Audio feedback was used extensively to reinforce gameplay states, especially in Hack ’n Escape.
+                        Sound is a big part of Hack ’n Escape.
                     </p>
-
-                    <p>
-                        When the monster detects the player:
-                    </p>
-
+                    <p>When the monster spots the player:</p>
                     <ul>
-                        <li>It emits a loud scream.</li>
-                        <li>An intense background track starts playing.</li>
-                        <li>A heartbeat sound increases in volume as the monster gets closer.</li>
+                        <li>it lets out a loud scream;</li>
+                        <li>tense music starts playing;</li>
+                        <li>a heartbeat gets louder as the monster gets closer.</li>
                     </ul>
-
                     <p>
-                        These layered audio cues create a strong sense of tension, even though the gameplay systems
-                        themselves remain relatively simple.
+                        The gameplay is fairly simple, but these sounds make the game really tense.
                     </p>
-
                     <p>
-                        In the Pachinko game, audio is handled by a separate sound system, which made it easy to later
-                        add a settings menu allowing the player to adjust volume levels without modifying gameplay logic.
+                        In the pachinko game, sound is handled by a separate system, so I could easily add a menu to set
+                        the volume without changing the gameplay.
                     </p>
-
                 </div>
             </details>
 
             <details class="technical-section">
-                <summary data-i18n="tech.flow">Game Flow &amp; Reset Logic</summary>
+                <summary data-i18n="tech.flow">Starting Over</summary>
                 <div class="technical-content" data-i18n="tech.flowText">
-
                     <p>
-                        Special care was taken to ensure that both games reset properly after a win or a loss.
-                        All relevant systems are reinitialized so the player can replay indefinitely without restarting
-                        the application.
+                        I made sure both games restart properly after a win or a loss, so the player can play as many times
+                        as they want without closing the game.
                     </p>
-
-                    <p>
-                        This includes resetting:
-                    </p>
-
+                    <p>With every new game, I reset:</p>
                     <ul>
-                        <li>Scores and progression</li>
-                        <li>Enemy states</li>
-                        <li>Player position and input state</li>
+                        <li>the score and the progression;</li>
+                        <li>the state of the enemies;</li>
+                        <li>the player's position and controls.</li>
                     </ul>
-
                     <p>
-                        This attention to game flow helped avoid soft locks and made the prototypes feel more complete
-                        and polished.
+                        The player never gets stuck, and the prototypes feel more finished.
                     </p>
-
                 </div>
             </details>
 
             <details class="technical-section">
-                <summary data-i18n="tech.scope">Scope &amp; Production Context</summary>
+                <summary data-i18n="tech.scope">Time Spent</summary>
                 <div class="technical-content" data-i18n="tech.scopeText">
-
-                    <p>
-                        The two showcased Unity projects were developed under different time constraints:
-                    </p>
-
+                    <p>I didn't spend the same amount of time on the two projects:</p>
                     <ul>
-                        <li>Untitled Pachinko Game was completed in under one week.</li>
-                        <li>Hack ’n Escape took approximately two weeks and involved more complex systems.</li>
+                        <li>Untitled Pachinko Game took me less than a week;</li>
+                        <li>Hack ’n Escape took me about two weeks, because its systems are more complex.</li>
                     </ul>
-
                     <p>
-                        Both projects were developed solo during a two-month internship, with the main goal of learning
-                        Unity fundamentals while building a presentable portfolio.
+                        I also made two other prototypes during this internship, a gardening game and a photography game,
+                        but they aren't far enough along to show here.
                     </p>
-
-                    <p>
-                        Two additional prototypes (a gardening game and a photography game) were also created during
-                        this period but remained at an early prototype stage and are not showcased here.
-                    </p>
-
                 </div>
             </details>
 
             <details class="technical-section">
-                <summary data-i18n="tech.learned">What I Learned Working with Unity</summary>
+                <summary data-i18n="tech.learned">What I Learned</summary>
                 <div class="technical-content" data-i18n="tech.learnedText">
-
-                    <p>
-                        Working on these projects helped me build a solid foundation in Unity development:
-                    </p>
-
+                    <p>These projects gave me a solid base in Unity. I learned to:</p>
                     <ul>
-                        <li>Structuring projects for clarity and scalability.</li>
-                        <li>Designing simple but effective gameplay systems.</li>
-                        <li>Using Unity tools (Input System, NavMesh, animation, particles) appropriately.</li>
-                        <li>Understanding how feedback, sound, and game feel impact player experience.</li>
+                        <li>organise a project so that it stays clear as it grows;</li>
+                        <li>make gameplay systems that are simple but work well;</li>
+                        <li>use Unity's tools (Input System, NavMesh, animations, particles);</li>
+                        <li>make a game feel better with sound and visual effects.</li>
                     </ul>
-
                     <p>
-                        Beyond the technical side, these projects taught me a lot about game design and iteration.
-                        I particularly enjoyed balancing simplicity and polish, and learning how small details can
-                        dramatically improve player perception.
+                        I also learned a lot about game design. What I liked most was finding the right balance between a simple game
+                        and a polished one, and seeing how much small details can change the player's experience.
                     </p>
-
-                    <p>
-                        Overall, these Unity projects were a very rewarding learning experience and played an
-                        important role in building both my technical skills and my portfolio.
-                    </p>
-
                 </div>
             </details>
 

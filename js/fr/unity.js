@@ -1,11 +1,11 @@
 // French text of the Unity page (projects/project-unity.html). Keys match the data-i18n attributes; js/site.js puts them in.
 window.I18N_FR = {
     "title": "Unity | Najim Bakkali",
-    "meta": "Les prototypes Unity de Najim Bakkali, réalisés pendant un stage : Hack 'n Escape, un jeu d'infiltration avec un monstre piloté par une machine à états, et Untitled Pachinko Game.",
+    "meta": "Les prototypes Unity de Najim Bakkali, réalisés pendant un stage : Hack 'n Escape, un jeu d'infiltration avec un monstre qui voit et entend le joueur, et Untitled Pachinko Game.",
 
     // ---------- header ----------
     "pill": "Stage · solo",
-    "h1": "Projets Unity",
+    "h1": "Mes projets Unity",
     "alt.hack": "Capture d'écran de Hack 'n Escape",
     "alt.pachinko": "Capture d'écran d'Untitled Pachinko Game",
 
@@ -18,43 +18,40 @@ window.I18N_FR = {
     "s.durationText": "Pachinko : moins d'une semaine<br>Hack 'n Escape : environ 2 semaines<br><span class=\"dim\">stage chez Learn Dev 3D, mai – juillet 2025</span>",
     "s.team": "Équipe",
     "s.role": "Mon rôle",
-    "s.roles": "Gameplay Programmer<br>Systems Designer",
+    "s.roles": "Programmation gameplay<br>Conception des systèmes",
 
     // ---------- overview ----------
     "o.h2": "Présentation",
     "o.text": `
         <p>
-            Pendant un stage Unity de deux mois chez Learn Dev 3D (mai – juillet 2025), j'ai travaillé sur plusieurs projets
-            pour apprendre les bases du moteur tout en construisant mon premier portfolio de jeux.
-            Chaque projet était pensé comme un court prototype avec un objectif d'apprentissage précis,
-            plutôt que comme un jeu entièrement fini.
+            J'ai fait ces jeux pendant un stage de deux mois chez Learn Dev 3D, de mai à juillet 2025.
+            Le but était d'apprendre les bases d'Unity et de créer mes premiers jeux pour mon portfolio.
+            Ce sont donc de petits prototypes, chacun avec quelque chose de précis à apprendre, et pas des jeux complets.
         </p>
         <p>
-            Au fil du stage, j'ai développé seul quatre prototypes, dans cet ordre :
-            un jeu de Pachinko, un jeu de jardinage, un jeu d'infiltration et un jeu de photographie.
-            Chaque projet m'a fait découvrir de nouvelles notions d'Unity et m'a aidé à prendre peu à peu en main
-            le moteur, sa façon de travailler et ses outils.
+            J'en ai fait quatre, tout seul, dans cet ordre : un jeu de pachinko, un jeu de jardinage, un jeu d'infiltration
+            et un jeu de photographie. À chaque projet, j'ai découvert de nouvelles choses sur Unity
+            et je suis devenu plus à l'aise avec le moteur et ses outils.
         </p>
         <p>
-            <em>Untitled Pachinko Game</em> était mon tout premier projet Unity. Son but principal était de me familiariser
-            avec les outils 3D d'Unity, les animations de base et les systèmes de particules.
-            Il m'a servi d'introduction à la construction de scènes, aux interactions simples et au feedback visuel.
+            <em>Untitled Pachinko Game</em> est mon tout premier projet Unity. Il m'a permis de découvrir la 3D,
+            la création de scènes, les animations, les particules et les interactions simples.
         </p>
         <p>
-            <em>Hack ’n Escape</em> est un petit prototype d'infiltration où je me suis concentré sur la logique de gameplay
-            et le comportement de l'IA. Ce projet m'a appris à mettre en place des états d'ennemi simples, une logique
-            de détection et du feedback pour le joueur avec le système de scripts d'Unity.
+            <em>Hack ’n Escape</em> est un petit jeu d'infiltration. Cette fois, je me suis concentré sur le gameplay
+            et sur l'IA du monstre : ses différents états, la façon dont il détecte le joueur,
+            et comment faire comprendre au joueur qu'il est repéré.
         </p>
         <p>
-            Ces projets sont modestes, mais ils m'ont beaucoup appris.
-            Les choix techniques et de design sont expliqués plus en détail dans la section Détails techniques, plus bas.
+            Ce sont de petits projets, mais ils m'ont beaucoup appris.
+            J'explique mes choix plus en détail dans la partie Détails techniques, plus bas.
         </p>`,
     "goals.h2": "Objectifs du projet",
     "goals.list": `
-        <li>Apprendre les notions de base et la façon de travailler d'Unity.</li>
-        <li>Produire des prototypes jouables en un temps limité.</li>
-        <li>Expérimenter différents genres et systèmes de gameplay.</li>
-        <li>Construire mon premier portfolio de jeux en publiant mes projets sur itch.io.</li>`,
+        <li>Apprendre les bases d'Unity.</li>
+        <li>Faire des prototypes jouables en peu de temps.</li>
+        <li>Essayer différents genres de jeux.</li>
+        <li>Publier mes premiers jeux sur itch.io pour créer mon portfolio.</li>`,
     "links.h2": "Liens",
     "links.pachinko": "Untitled Pachinko Game sur itch.io",
     "links.hack": "Hack 'n Escape sur itch.io",
@@ -66,68 +63,64 @@ window.I18N_FR = {
 
     // ---------- technical ----------
     "tech.h2": "Détails techniques",
-    "tech.structure": "Structure du projet et systèmes modulaires",
+    "tech.structure": "L'organisation des projets",
     "tech.structureText": `
         <p>
-            Sur les deux projets Unity, j'ai voulu garder un code clair et bien découpé.
-            Même s'il s'agit de petits prototypes, j'ai fait l'effort de séparer les responsabilités
-            et d'éviter les scripts trop dépendants les uns des autres.
+            Même si ce sont de petits prototypes, j'ai essayé de garder un code clair,
+            avec des scripts qui ne dépendent pas trop les uns des autres.
         </p>
         <p>
-            La logique de gameplay est organisée en petits systèmes autonomes, généralement sous forme
-            de prefabs rangés dans des dossiers dédiés.
+            Le gameplay est divisé en petits systèmes indépendants. La plupart sont des prefabs, rangés dans leurs propres dossiers.
         </p>
         <p>
-            Par exemple, j'ai mis en place un système <code>ScoreManager</code> dans les deux projets, mais avec des rôles différents :
+            Par exemple, les deux projets ont un <code>ScoreManager</code>, mais il ne sert pas à la même chose :
         </p>
         <ul>
-            <li>dans le jeu de Pachinko, il gère le score du joueur ;</li>
-            <li>dans Hack ’n Escape, il compte le nombre d'ordinateurs piratés pour déverrouiller la porte finale.</li>
+            <li>dans le jeu de pachinko, il gère le score du joueur ;</li>
+            <li>dans Hack ’n Escape, il compte les ordinateurs piratés pour ouvrir la porte finale.</li>
         </ul>
         <p>
-            Organiser la logique de cette façon me permet de garder une architecture claire et d'éviter des prefabs trop complexes.
-            Chaque système a un rôle précis, ce qui rend le projet plus facile à maintenir et à faire évoluer.
+            Comme chaque système a un rôle précis, les prefabs restent simples et le projet est plus facile à modifier.
         </p>`,
-    "tech.input": "Le système d'entrées",
+    "tech.input": "Les contrôles",
     "tech.inputText": `
         <p>
-            Pour les contrôles du joueur, j'ai utilisé uniquement le nouvel Input System d'Unity, plutôt que l'ancien Input Manager.
+            Pour les contrôles, j'ai utilisé le nouvel Input System d'Unity plutôt que l'ancien Input Manager.
         </p>
-        <p>Cela m'a permis :</p>
+        <p>Il permet :</p>
         <ul>
-            <li>de définir des actions indépendamment des périphériques d'entrée ;</li>
-            <li>de gérer facilement plusieurs schémas de contrôle.</li>
+            <li>de définir des actions sans dépendre d'un clavier ou d'une manette en particulier ;</li>
+            <li>de gérer facilement plusieurs configurations de touches.</li>
         </ul>
         <p>
-            Avec le nouvel Input System, il est beaucoup plus simple d'adapter les contrôles sans toucher au code de gameplay,
+            On peut donc changer les contrôles sans toucher au code du gameplay,
             et c'est le système recommandé aujourd'hui sous Unity.
         </p>`,
-    "tech.anim": "Animations et particules",
+    "tech.anim": "Les animations et les particules",
     "tech.animText": `
         <p>
-            Le système d'animation d'Unity a joué un rôle important dans les deux projets, surtout pour la lisibilité et le feedback.
+            J'ai beaucoup utilisé les animations dans les deux projets, surtout pour que le joueur comprenne bien ce qui se passe.
         </p>
         <p>
-            Dans le jeu de Pachinko, les animations servent à déplacer les obstacles.
-            Le joueur ne peut donc pas répéter la même action à chaque fois, ce qui ajoute
-            une part d'imprévu à une mécanique par ailleurs très simple.
+            Dans le jeu de pachinko, elles servent à déplacer les obstacles. Le joueur ne peut donc pas refaire
+            exactement la même chose à chaque fois, ce qui rend un jeu très simple un peu plus imprévisible.
         </p>
-        <p>J'ai aussi utilisé le Particle System d'Unity pour mettre en valeur les réussites :</p>
+        <p>J'ai aussi utilisé le Particle System pour récompenser le joueur :</p>
         <ul>
-            <li>des confettis apparaissent quand le joueur marque en faisant tomber une bille dans le compartiment central ;</li>
-            <li>ces effets visuels sont accompagnés d'effets sonores, pour que la réussite soit immédiatement lisible et satisfaisante.</li>
+            <li>des confettis apparaissent quand une bille tombe dans la case du milieu ;</li>
+            <li>un son se joue en même temps, pour qu'on comprenne tout de suite qu'on a marqué.</li>
         </ul>
         <p>
-            Même si les mécaniques sont simples, ces retours améliorent nettement le ressenti général du jeu.
+            Ce sont de petits détails, mais le jeu est beaucoup plus agréable avec.
         </p>`,
-    "tech.ai": "IA et machine à états (Hack ’n Escape)",
+    "tech.ai": "L'IA du monstre (Hack ’n Escape)",
     "tech.aiText": `
         <p>
-            Hack ’n Escape était mon prototype centré sur l'infiltration, et le projet Unity le plus poussé techniquement.
+            Hack ’n Escape est le plus technique de mes projets Unity.
         </p>
         <p>
-            Le comportement de l'ennemi repose sur une machine à états modulaire, pensée pour rester simple tout en étant flexible.
-            Chaque état suit un cycle de vie clair :
+            Le comportement du monstre repose sur une machine à états. Je voulais qu'elle soit simple, mais facile à compléter.
+            Chaque état a les trois mêmes fonctions :
         </p>
         <ul>
             <li><code>enter()</code></li>
@@ -135,102 +128,87 @@ window.I18N_FR = {
             <li><code>exit()</code></li>
         </ul>
         <p>
-            Cette approche a si bien marché que je l'ai ensuite reprise et étendue dans mon projet C++,
-            Fish Fighters, en l'adaptant à un autre contexte technique.
+            Ça a tellement bien marché que j'ai repris la même idée plus tard dans Fish Fighters,
+            en l'adaptant au C++.
         </p>
-        <h3>Navigation et perception</h3>
+        <h3>Se déplacer et voir le joueur</h3>
         <p>Le monstre utilise :</p>
         <ul>
-            <li>le NavMesh pour la navigation et la recherche de chemin ;</li>
-            <li>des raycasts combinés à un cône de vision pour détecter le joueur.</li>
+            <li>le NavMesh pour se déplacer et trouver son chemin ;</li>
+            <li>des raycasts et un cône de vision pour voir le joueur.</li>
         </ul>
         <p>
-            Quand le joueur entre dans son champ de vision, le monstre passe en état de poursuite.
-            Si le joueur sort de son champ de vision, il n'abandonne pas tout de suite :
-            il se rend à la dernière position connue du joueur, fouille la zone un court instant,
-            et seulement ensuite reprend sa patrouille.
+            Quand il voit le joueur, il se met à le poursuivre. S'il le perd de vue, il n'abandonne pas tout de suite :
+            il va jusqu'au dernier endroit où il l'a vu, fouille un peu la zone, puis reprend sa patrouille.
         </p>
         <p>
-            Ce comportement donne un ennemi plus crédible et plus « intelligent », sans algorithmes complexes.
+            Le monstre paraît donc plus crédible et plus « intelligent », sans algorithme compliqué.
         </p>
-        <h3>Écoute et état d'alerte</h3>
+        <h3>Entendre le joueur</h3>
         <p>
-            Le monstre réagit aussi aux sons.
-            Ouvrir les grandes portes fait du bruit et l'attire : il passe alors en état d'alerte
-            et se dirige vers la source du son.
+            Le monstre réagit aussi au bruit. Quand le joueur ouvre une grande porte, le monstre l'entend,
+            passe en état d'alerte et va voir d'où vient le son.
         </p>
         <p>
-            Cette logique s'inspire d'un
+            Je me suis inspiré d'un
             <a href="https://www.youtube.com/watch?v=UuHNmVPDauc" target="_blank" rel="noopener noreferrer">algorithme d'IA</a>
-            que j'avais implémenté pour un projet d'école, ce qui m'a aidé à passer de notions théoriques
-            à une implémentation concrète sous Unity.
+            que j'avais déjà programmé pour un projet d'école. J'ai pu passer de la théorie à la pratique sous Unity.
         </p>`,
-    "tech.audio": "Audio et ambiance",
+    "tech.audio": "Le son et l'ambiance",
     "tech.audioText": `
         <p>
-            Le son est beaucoup utilisé pour renforcer les états du jeu, surtout dans Hack ’n Escape.
+            Le son est très important dans Hack ’n Escape.
         </p>
-        <p>Quand le monstre détecte le joueur :</p>
+        <p>Quand le monstre repère le joueur :</p>
         <ul>
             <li>il pousse un grand cri ;</li>
-            <li>une musique intense se lance ;</li>
-            <li>un battement de cœur devient de plus en plus fort à mesure que le monstre se rapproche.</li>
+            <li>une musique stressante se lance ;</li>
+            <li>on entend un battement de cœur, de plus en plus fort quand le monstre se rapproche.</li>
         </ul>
         <p>
-            Tous ces sons créent une vraie tension, alors que les systèmes de gameplay
-            eux-mêmes restent assez simples.
+            Le gameplay est assez simple, mais avec ces sons, le jeu devient vraiment stressant.
         </p>
         <p>
-            Dans le jeu de Pachinko, l'audio passe par un système de son séparé, ce qui a permis d'ajouter facilement
-            un menu de réglages pour ajuster le volume, sans modifier la logique de gameplay.
+            Dans le jeu de pachinko, le son est géré par un système à part. J'ai donc pu ajouter facilement
+            un menu pour régler le volume, sans modifier le gameplay.
         </p>`,
-    "tech.flow": "Déroulement du jeu et réinitialisation",
+    "tech.flow": "Recommencer une partie",
     "tech.flowText": `
         <p>
-            J'ai fait particulièrement attention à ce que les deux jeux se réinitialisent correctement après une victoire ou une défaite.
-            Tous les systèmes concernés sont remis à zéro, pour que le joueur puisse rejouer autant qu'il veut sans relancer
-            l'application.
+            J'ai fait attention à ce que les deux jeux se relancent correctement après une victoire ou une défaite,
+            pour que le joueur puisse rejouer autant qu'il veut sans fermer le jeu.
         </p>
-        <p>Cela comprend la réinitialisation :</p>
+        <p>À chaque nouvelle partie, je réinitialise :</p>
         <ul>
-            <li>des scores et de la progression ;</li>
-            <li>des états des ennemis ;</li>
-            <li>de la position du joueur et de l'état de ses contrôles.</li>
+            <li>le score et la progression ;</li>
+            <li>l'état des ennemis ;</li>
+            <li>la position du joueur et ses contrôles.</li>
         </ul>
         <p>
-            Ce soin apporté au déroulement du jeu a évité les blocages (soft locks) et donne aux prototypes
-            un aspect plus complet et plus fini.
+            Le joueur ne reste donc jamais bloqué, et les prototypes donnent l'impression d'être mieux finis.
         </p>`,
-    "tech.scope": "Durée et contexte",
+    "tech.scope": "Le temps passé",
     "tech.scopeText": `
-        <p>Les deux projets Unity présentés ont été développés avec des contraintes de temps différentes :</p>
+        <p>Je n'ai pas passé le même temps sur les deux projets :</p>
         <ul>
-            <li>Untitled Pachinko Game a été terminé en moins d'une semaine ;</li>
-            <li>Hack ’n Escape a pris environ deux semaines, avec des systèmes plus complexes.</li>
+            <li>Untitled Pachinko Game m'a pris moins d'une semaine ;</li>
+            <li>Hack ’n Escape m'a pris environ deux semaines, car ses systèmes sont plus complexes.</li>
         </ul>
         <p>
-            J'ai développé les deux projets seul pendant un stage de deux mois, avec pour objectif principal
-            d'apprendre les bases d'Unity tout en construisant un portfolio présentable.
-        </p>
-        <p>
-            Deux autres prototypes (un jeu de jardinage et un jeu de photographie) ont aussi été créés pendant cette période,
-            mais sont restés à un stade précoce et ne sont pas présentés ici.
+            J'ai aussi fait deux autres prototypes pendant ce stage, un jeu de jardinage et un jeu de photographie,
+            mais ils ne sont pas assez avancés pour que je les présente ici.
         </p>`,
-    "tech.learned": "Ce que j'ai appris avec Unity",
+    "tech.learned": "Ce que j'ai appris",
     "tech.learnedText": `
-        <p>Ces projets m'ont donné une base solide en développement sous Unity :</p>
+        <p>Ces projets m'ont donné de bonnes bases sur Unity. J'ai appris à :</p>
         <ul>
-            <li>structurer un projet pour qu'il reste clair et évolutif ;</li>
-            <li>concevoir des systèmes de gameplay simples mais efficaces ;</li>
-            <li>utiliser à bon escient les outils d'Unity (Input System, NavMesh, animation, particules) ;</li>
-            <li>comprendre comment le feedback, le son et le game feel influencent l'expérience du joueur.</li>
+            <li>organiser un projet pour qu'il reste clair quand il grandit ;</li>
+            <li>créer des systèmes de gameplay simples mais efficaces ;</li>
+            <li>utiliser les outils d'Unity (Input System, NavMesh, animations, particules) ;</li>
+            <li>rendre un jeu plus agréable grâce au son et aux effets visuels.</li>
         </ul>
         <p>
-            Au-delà de la technique, ces projets m'ont beaucoup appris sur le game design et l'itération.
-            J'ai particulièrement aimé chercher l'équilibre entre simplicité et finition, et découvrir à quel point
-            de petits détails peuvent changer la perception du joueur.
-        </p>
-        <p>
-            Au final, ces projets m'ont donné de bonnes bases sous Unity, et mes premiers jeux à montrer dans un portfolio.
+            J'ai aussi beaucoup appris sur le game design. J'ai surtout aimé chercher le bon équilibre entre un jeu simple
+            et un jeu soigné, et voir à quel point de petits détails peuvent changer l'expérience du joueur.
         </p>`,
 };

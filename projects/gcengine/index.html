@@ -20,7 +20,7 @@
         <div class="links">
             <a href="../../index.html" data-i18n="nav.home">Home</a>
             <a href="../../projects.html" class="active" data-i18n="nav.projects">Projects</a>
-            <a href="../../links.html" data-i18n="nav.links">My Links</a>
+            <a href="../../links.html" data-i18n="nav.links">Contact</a>
             <button type="button" class="lang-toggle" lang="fr" aria-label="Passer en français"><span data-lang="en">EN</span><span data-lang="fr">FR</span></button>
         </div>
     </nav>
@@ -167,17 +167,17 @@
         <!-- ========================= MY PART ========================= -->
         <section>
             <h2 data-i18n="part.h2">My Part</h2>
-            <p class="section-lead" data-i18n="part.lead">Four pieces of the engine I worked on. The details are in the breakdown below.</p>
+            <p class="section-lead" data-i18n="part.lead">The four parts of the engine I worked on. You'll find the details further down the page.</p>
             <div class="parts">
                 <article>
                     <svg class="part-ico" aria-hidden="true"><use href="#i-sound"/></svg>
                     <h3 data-i18n="part.audio">Audio</h3>
-                    <p data-i18n="part.audioText">The audio module, designed and written on my own: a mixer of our own with 3D sound. miniaudio only talks to the sound card and decodes the files.</p>
+                    <p data-i18n="part.audioText">The audio module, designed and written on my own: my own mixer, with 3D sound. The miniaudio library only reads the files and talks to the sound card.</p>
                 </article>
                 <article>
                     <svg class="part-ico" aria-hidden="true"><use href="#i-ball"/></svg>
                     <h3 data-i18n="part.physics">Physics, with Morgane</h3>
-                    <p data-i18n="part.physicsText">The physics layer on top of Jolt Physics, designed together so that the rest of the engine never sees Jolt's types.</p>
+                    <p data-i18n="part.physicsText">The physics layer on top of Jolt Physics, designed by the two of us so that the rest of the engine never has to use Jolt directly.</p>
                 </article>
                 <article>
                     <svg class="part-ico" aria-hidden="true"><use href="#i-check"/></svg>
@@ -203,8 +203,7 @@
                 <div class="technical-content" data-i18n="tech.mixerText">
                     <p>
                         miniaudio already has a high-level engine that handles 3D sound, but I chose to write my own mixer:
-                        the project was about learning how an engine works from the inside, and a mixer of our own could be
-                        shaped to fit the rest of the engine. miniaudio only talks to the sound card and decodes the files.
+                        the project was about learning how an engine works from the inside, and it also let me fit the mixer to our engine. miniaudio only talks to the sound card and decodes the files.
                     </p>
                     <div class="layers">
                         <div class="layer"><b>Sound sources</b><span>the gameplay side: what plays, and where</span></div>
@@ -226,8 +225,7 @@
                 <div class="technical-content" data-i18n="tech.joltText">
                     <p>
                         Morgane and I co-developed the physics layer on top of Jolt Physics.
-                        We spent a lot of time designing the abstraction together, so that the rest of the engine
-                        never sees Jolt's types. She started the wrapper (bodies, the physics world, syncing bodies
+                        We spent a lot of time designing the abstraction together, so that the rest of the engine never has to use Jolt directly. She started the wrapper (bodies, the physics world, syncing bodies
                         with transforms), and I added:
                     </p>
                     <ul>
@@ -262,7 +260,7 @@
                     </p>
                     <p>
                         In my third year (Sep – Oct 2026), the same classmate and I had to rework this library for
-                        another school project. We audited it and fixed five bugs in the 4×4 matrix code, with tests
+                        another school project. We went through all the code and fixed five bugs in the 4×4 matrix code, with tests
                         so they don't come back. Then we added batch operations with SIMD (SSE), wrote one function
                         in x64 assembly, compared two memory layouts (array of structures and structure of arrays),
                         and measured everything with benchmarks and a CPU profiler.

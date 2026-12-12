@@ -22,7 +22,7 @@
         <div class="links">
             <a href="../../index.html" data-i18n="nav.home">Home</a>
             <a href="../../projects.html" class="active" data-i18n="nav.projects">Projects</a>
-            <a href="../../links.html" data-i18n="nav.links">My Links</a>
+            <a href="../../links.html" data-i18n="nav.links">Contact</a>
             <button type="button" class="lang-toggle" lang="fr" aria-label="Passer en français"><span data-lang="en">EN</span><span data-lang="fr">FR</span></button>
         </div>
     </nav>
@@ -106,7 +106,7 @@
 
                     <h3 data-i18n="s.duration">Duration</h3>
                     <p data-i18n="s.proto">Prototype: Jul – Nov 2025<br><span class="dim">written by hand, without AI</span></p>
-                    <p data-i18n="s.product">Product: since Nov 2026<br><span class="dim">AI-assisted</span></p>
+                    <p data-i18n="s.product">Current version: since Nov 2026<br><span class="dim">AI-assisted</span></p>
 
                     <h3 data-i18n="s.team">Team Size</h3>
                     <p>Solo</p>
@@ -134,26 +134,23 @@
 
                     <p data-i18n="o.p3">
                         It was built in two phases. First, a prototype I wrote entirely by hand, without AI,
-                        over about four months of work: the goal was to learn how to architect a C++ game
-                        without an engine (ownership and smart pointers, clean classes, data-driven content,
-                        readable and commented code). Then, after a long break, I turned that prototype into
-                        a product. For that second phase, AI wrote most of the new code, while I kept
+                        over about four months of work: the goal was to learn how to structure a C++ game without an engine (ownership and smart pointers, clean classes, data-driven content,
+                        readable and commented code). Then, after a long break, I turned that prototype into a real game to release. For that second phase, AI wrote most of the new code, while I kept
                         the design, the architecture, the art and the final say on every change.
                     </p>
 
                     <p data-i18n="o.p4">
-                        I designed the game, drew every creature and built the tools that let one person
-                        produce a full game: FishEditor to build and balance stages, an importer that turns
+                        I designed the game, drew every creature and built the tools that let me work alone on a project this size: FishEditor to build and balance stages, an importer that turns
                         my drawings into game-ready sprite sheets, and in-game debug tools.
                     </p>
 
                     <h2 data-i18n="goals.h2">Project Goals</h2>
                     <ul data-i18n="goals.list">
-                        <li>Learn to architect a C++ game without an engine, by writing the prototype entirely by hand.</li>
+                        <li>Learn to structure a C++ game without an engine, by writing the prototype entirely by hand.</li>
                         <li>Make a complete, finished game in the spirit of <em>The Battle Cats</em>.</li>
                         <li>Build it on my own C++ engine, without Unity or Unreal.</li>
-                        <li>Drive all the content from data, edited in my own tools.</li>
-                        <li>Build a workflow (my tools + AI) that lets one person produce a full game.</li>
+                        <li>Keep all the content in data files, edited with my own tools.</li>
+                        <li>Find a way of working (my tools + AI) that lets me make a full game on my own.</li>
                         <li>Ship it on PC and Android.</li>
                     </ul>
 
@@ -181,7 +178,7 @@
         <section class="project-phases">
             <h2 data-i18n="phases.h2">Two Phases</h2>
             <p class="section-lead" data-i18n="phases.lead">
-                First I learned to build a game without an engine, by hand. Then I turned that prototype into a product.
+                First I learned to build a game without an engine, by hand. Then I turned that prototype into a real game to release.
             </p>
             <div class="phases">
                 <article class="phase">
@@ -201,7 +198,7 @@
                 </article>
                 <article class="phase">
                     <span class="phase-tag" data-i18n="p2.tag">Phase 2 · since Nov 2026</span>
-                    <h3 data-i18n="p2.h3">The product, AI-assisted</h3>
+                    <h3 data-i18n="p2.h3">The current version, AI-assisted</h3>
                     <p data-i18n="p2.text">
                         Built on the prototype's architecture. AI wrote most of the new code; I kept the design,
                         the architecture, the art and the final say on every change.
@@ -222,8 +219,7 @@
         <section class="project-tools">
             <h2 data-i18n="tools.h2">The Tools I Built</h2>
             <p class="section-lead" data-i18n="tools.lead">
-                Making a full game alone means removing every slow, repetitive step.
-                These tools are what made Fish Fighters possible.
+                When you make a game alone, you have to save time wherever you can. I built these tools to speed up everything slow and repetitive.
             </p>
 
             <article class="tool">
@@ -246,8 +242,7 @@
                     <p>
                         I draw every creature frame by frame in FireAlpaca. The importer reads the drawing file
                         directly, lays the walk, knockback and attack frames out into a game-ready sprite sheet,
-                        generates the unit icon and fills in the animation data. A new creature goes from drawing
-                        to playable in a minute.
+                        generates the unit icon and fills in the animation data. In a few clicks, the new sprite is already in the game.
                     </p>
                 </div>
             </article>
@@ -259,7 +254,7 @@
                     <p>
                         ImGui panels inside the game: an entity inspector, a spawner, a stage panel,
                         a combat log, status and performance views, and on-screen overlays.
-                        Balancing a stage becomes a matter of seconds instead of replaying it.
+                        I can balance a stage in seconds, without replaying it every time.
                     </p>
                 </div>
             </article>
@@ -305,10 +300,7 @@
         <!-- ========================= TECHNICAL ========================= -->
         <section class="project-technical">
             <h2 data-i18n="tech.h2">Technical Breakdown</h2>
-            <p class="section-lead" data-i18n="tech.lead">
-                The first section shows the game as it is today. The sections after it describe the core architecture
-                I designed and wrote by hand in the prototype, which is still the foundation of the game.
-            </p>
+            <p class="section-lead" data-i18n="tech.lead">The first part shows how the game works today. The others explain the architecture I designed and coded by hand for the prototype, which the game still uses.</p>
 
             <details class="technical-section" open>
                 <summary data-i18n="tech.works">How the Game Works</summary>
@@ -365,77 +357,58 @@
             <details class="technical-section">
                 <summary data-i18n="tech.arch">Project Architecture</summary>
                 <div class="technical-content" data-i18n="tech.archText">
-
                     <p>
-                        From the beginning, Fish Fighters was designed as more than just a playable prototype.
-                        The main objective was to build a clean and maintainable C++ project, where each system
-                        has a clear responsibility and interacts with others in a predictable way.
+                        From the start, I wanted Fish Fighters to be more than a small prototype.
+                        My goal was a clean C++ project that is easy to maintain, where each system has a clear role
+                        and talks to the others in a clear way.
                     </p>
-
                     <p>
-                        Instead of relying on a game engine, the project is structured around small,
-                        well-defined systems: entities, stages, UI, player data, and rendering.
-                        Each of these systems owns its data and exposes only what is necessary to the rest of the game.
+                        Since I don't use an existing engine, I split the project into small systems:
+                        entities, stages, UI, player data and rendering. Each system manages its own data and only shares
+                        what the rest of the game needs.
                     </p>
-
                     <p>
-                        A strong emphasis was placed on data-driven design. Most gameplay content
-                        (units, enemies, stages, progression) is defined through JSON files rather than hardcoded values.
-                        This keeps the C++ code focused on logic and behavior, while balancing and content iteration
-                        happen at the data level.
+                        The game is also data-driven: most of the content (units, enemies, stages, progression) is defined
+                        in JSON files, not in the code. The C++ only handles the logic, and I just change the data
+                        to balance the game or add content.
                     </p>
-
                     <p>
-                        The architecture also favors simplicity over over-engineering.
-                        Systems communicate directly when needed, without complex messaging layers or heavy abstractions.
-                        This keeps the codebase easy to read and debug for a solo project; the trade-off is that
-                        systems know about each other, which a bigger team would likely want to decouple.
+                        Finally, I tried to keep things simple. Systems call each other directly when they need to, without
+                        a complicated messaging system. For a solo project, the code is easier to read and debug. The downside
+                        is that the systems depend on each other: a bigger team would probably need to separate them more.
                     </p>
-
                 </div>
             </details>
 
             <details class="technical-section">
                 <summary data-i18n="tech.entities">Game Entities</summary>
                 <div class="technical-content" data-i18n="tech.entitiesText">
-
                     <p>
-                        One of my main goals was to avoid having separate classes for enemies and player units.
-                        In practice, they behave almost identically during battle and share most of their parameters.
-                        Maintaining two distinct class hierarchies would have meant duplicating a lot of logic.
+                        I didn't want one class for the enemies and a completely separate one for the player's units.
+                        In battle they behave almost the same way and share almost all their parameters,
+                        so I would have written a lot of code twice.
                     </p>
-
                     <p>
-                        To solve this, I designed a single entity class capable of representing anything on the battlefield:
-                        <code>BattleEntity</code>. Player units and enemies are implemented as derived classes
-                        (<code>BattleUnit</code> and <code>BattleEnemy</code>), mainly to handle construction logic
-                        and small differences in their <code>update(float deltaTime)</code> behavior.
+                        So I made a single class, <code>BattleEntity</code>, that can represent any fighter.
+                        The player's units and the enemies inherit from it (<code>BattleUnit</code> and <code>BattleEnemy</code>),
+                        mostly to handle how they are created and a few differences in their <code>update(float deltaTime)</code>.
                     </p>
-
-                    <h3>A Single Source of Truth: EntityData</h3>
-
+                    <h3>All the Stats in One Place: EntityData</h3>
                     <p>
-                        Every entity is built from an <code>EntityData</code> structure loaded from a JSON file.
-                        This structure contains all the static parameters that define an entity’s behavior: health,
-                        attack damage, movement speed, texture path, etc.
+                        Each entity is created from an <code>EntityData</code> structure, loaded from a JSON file.
+                        It holds everything that defines the entity: health, damage, movement speed, texture path, etc.
                     </p>
-
                     <p>
-                        This data never changes at runtime. Instead, each <code>BattleEntity</code> holds a reference
-                        to its corresponding <code>EntityData</code>, retrieved through a unique UID.
-                        As a result, all entities of the same type share the same immutable data, which reduces memory
-                        usage and keeps behavior consistent.
+                        This data never changes during a battle. Each <code>BattleEntity</code> just keeps a reference to its
+                        <code>EntityData</code>, which it finds with a unique UID. All entities of the same type share the same data,
+                        which uses less memory.
                     </p>
-
                     <p>
-                        Dynamic values such as current health, magnification, or unit level are handled separately at
-                        runtime. This creates a clear separation between base stats and gameplay stats, which made the
-                        system easier to reason about and safer to extend.
+                        The values that do change, like the current health, the stat multiplier or the unit's level, are handled separately.
+                        Base stats and in-battle stats are kept apart, so the system is easier to understand and change.
                     </p>
-
                     <p>
-                        With this setup, adding a new unit or enemy only requires a new JSON entry.
-                        No additional C++ code is needed.
+                        Thanks to this, adding a unit or an enemy only takes a new JSON entry, without any extra C++ code.
                     </p>
                 </div>
             </details>
@@ -443,551 +416,379 @@
             <details class="technical-section">
                 <summary data-i18n="tech.sm">Entities’ State Machine</summary>
                 <div class="technical-content" data-i18n="tech.smText">
-
                     <p>
-                        Each <code>BattleEntity</code> in the game is controlled by its own <code>StateMachine</code>.
-                        The entity itself does not contain any complex behaviour logic: it only holds a reference to
-                        its state machine and delegates updates to it. This keeps the <code>BattleEntity</code> class
-                        small and focused on data rather than decision-making.
+                        Each <code>BattleEntity</code> has its own <code>StateMachine</code>, which decides how it behaves.
+                        The entity only keeps a reference to its state machine and calls it on every update.
+                        The <code>BattleEntity</code> class stays small and mostly deals with data.
                     </p>
-
                     <h3>Why a State Machine?</h3>
-
                     <p>
-                        This system was not part of my initial design. At first, I tried to handle all behaviour
-                        directly inside <code>BattleEntity::update()</code> using a large <code>switch</code> statement.
-                        Very quickly, this approach became hard to read and difficult to maintain. The update function
-                        kept growing, transitions were unclear, and I had to rely on hacks (including <code>goto</code>)
-                        just to make certain behaviours work correctly.
+                        I hadn't planned it at first. I started by handling all the behaviour directly in
+                        <code>BattleEntity::update()</code>, with a big <code>switch</code>.
+                        It quickly became hard to read: the function kept growing, it was no longer clear how an entity went from
+                        one state to another, and I needed hacks (even a few <code>goto</code>) to make some behaviours work.
                     </p>
-
                     <p>
-                        This direction clearly went against my original goal of writing clean and modular code.
-                        To fix this, I decided to extract all behaviour logic into a dedicated <code>StateMachine</code>
-                        class.
+                        That was the opposite of my original goal: writing clean, well-separated code.
+                        So I moved all that logic into its own class, <code>StateMachine</code>.
                     </p>
-
-                    <h3>StateMachine Design</h3>
-
+                    <h3>How It Works</h3>
                     <p>
-                        The <code>StateMachine</code> owns exactly one active state at a time through a
-                        <code>std::unique_ptr&lt;BaseState&gt;</code>. Each <code>BattleEntity</code> creates its own
-                        state machine, which means states are never shared between entities.
+                        The <code>StateMachine</code> always has exactly one active state, stored in a
+                        <code>std::unique_ptr&lt;BaseState&gt;</code>. Since each <code>BattleEntity</code> creates its own
+                        state machine, two entities never share the same state.
                     </p>
-
                     <p>
-                        The state machine also keeps weak references to its owner (<code>BattleEntity</code>) and
-                        the current <code>Stage</code>. These references are stored as <code>std::weak_ptr</code>
-                        because the state machine should never control their lifetime; it only needs access to them
-                        to query information or trigger transitions.
+                        The state machine can also reach its entity (<code>BattleEntity</code>) and the current stage
+                        (<code>Stage</code>) through <code>std::weak_ptr</code>. I chose weak references because it only needs to read
+                        information or change state: it shouldn't decide when those objects are destroyed.
                     </p>
-
-                    <p>
-                        Every frame, the entity simply calls:
-                    </p>
-
+                    <p>On every frame, the entity simply calls:</p>
                     <pre><code>stateMachine->update_state(deltaTime);</code></pre>
-
+                    <p>The state machine then updates the active state.</p>
+                    <h3>The States</h3>
                     <p>
-                        The state machine then forwards the update to the currently active state.
+                        All states inherit from the same class, <code>BaseState</code>, and have the same three functions:
                     </p>
-
-                    <h3>States and Lifecycle</h3>
-
-                    <p>
-                        All states inherit from a common base class called <code>BaseState</code>.
-                        Each state follows the same simple lifecycle:
-                    </p>
-
                     <ul>
-                        <li><code>enter()</code>: called once when the state becomes active.</li>
-                        <li><code>perform(float deltaTime)</code>: called every frame while the state is active.</li>
-                        <li><code>exit()</code>: called once when the state is replaced.</li>
+                        <li><code>enter()</code> is called once, when the state starts;</li>
+                        <li><code>perform(float deltaTime)</code> is called on every frame while the state is active;</li>
+                        <li><code>exit()</code> is called once, when the state ends.</li>
                     </ul>
-
                     <p>
-                        This strict lifecycle made behaviour transitions much easier to reason about.
-                        There is no ambiguity about when a state starts or ends, and no state can accidentally
-                        leak logic into another one.
+                        So it's always clear when a state starts and when it ends, and one state can't leak into another by accident.
                     </p>
-
                     <p>
-                        The game currently uses five states:
+                        The game has five states today:
                         <code>IdleState</code>, <code>WalkState</code>, <code>AttackState</code>, <code>KnockbackState</code>
                         and <code>DeadState</code>.
-                        Each state is small and focused on a single responsibility.
+                        They are all fairly short, and each one does only one thing.
                     </p>
-
                     <h3>Example: IdleState</h3>
-
                     <p>
-                        <code>IdleState</code> is a good example of how states are used in practice.
-                        Its job is simply to wait and evaluate the current situation.
-                        During its <code>perform()</code> call, it checks for nearby enemies, attack cooldowns,
-                        health conditions, and decides what the next state should be.
+                        In <code>IdleState</code>, the entity waits and looks at the situation.
+                        In its <code>perform()</code> function, the state checks whether enemies are nearby, whether the attack is ready
+                        and how much health is left, then picks the next state.
                     </p>
-
-                    <p>
-                        Depending on the context, <code>IdleState</code> can trigger transitions such as:
-                    </p>
-
+                    <p>For example, it can switch to:</p>
                     <ul>
-                        <li>Switch to <code>AttackState</code> if an enemy is in range.</li>
-                        <li>Switch to <code>WalkState</code> if no target is available.</li>
-                        <li>Switch to <code>KnockbackState</code> if the entity takes a strong hit.</li>
-                        <li>Switch to <code>DeadState</code> if health reaches zero.</li>
+                        <li><code>AttackState</code>, if an enemy is in range;</li>
+                        <li><code>WalkState</code>, if there is no target;</li>
+                        <li><code>KnockbackState</code>, if the entity takes a strong hit;</li>
+                        <li><code>DeadState</code>, if there is no health left.</li>
                     </ul>
-
                     <p>
-                        Because all transitions go through the state machine, the flow of behaviour stays
-                        explicit and easy to debug. At any moment, I can know exactly what an entity is doing
-                        just by checking its active state.
+                        Since every change goes through the state machine, it's easy to debug:
+                        I only have to look at the active state to know what an entity is doing.
                     </p>
-
-                    <h3>Why this approach worked better</h3>
-
+                    <h3>What It Changed</h3>
                     <p>
-                        Moving behaviour logic out of <code>BattleEntity</code> and into a state machine
-                        drastically improved code readability. The entity update function became short again,
-                        each state can be read and changed on its own, and adding new behaviour no longer required
-                        touching existing logic.
+                        The code became much easier to read. The entity's update function is short, I can read and change each state
+                        separately, and I can add a behaviour without touching the others.
                     </p>
-
                     <p>
-                        Since behaviour is driven by <code>EntityData</code>, the same states serve
-                        both enemies and player units without special cases.
-                        It was one of the most important refactors of the project.
+                        And since the behaviour depends on <code>EntityData</code>, enemies and player units use exactly the same states.
+                        It's one of the most important changes I made on the project.
                     </p>
-
                 </div>
             </details>
 
             <details class="technical-section">
                 <summary data-i18n="tech.stages">Stages, Waves & Rewards</summary>
                 <div class="technical-content" data-i18n="tech.stagesText">
-
                     <p>
-                        Levels in Fish Fighters are fully data-driven. In the same way that entities are defined
-                        by <code>EntityData</code>, each level is described by a <code>StageData</code> structure
-                        loaded from a JSON file. This structure acts as a blueprint for the entire stage.
+                        Stages work like entities: each stage is described by a <code>StageData</code> structure,
+                        loaded from a JSON file.
                     </p>
-
                     <p>
-                        <code>StageData</code> defines all the static rules of a level: enemy and unit limits,
-                        base health, battlefield length, background visuals, enemy waves, and rewards.
-                        At runtime, the <code>Stage</code> class is initialized from this data and uses it
-                        to control the flow of the level without hardcoded values.
+                        <code>StageData</code> holds all the rules of the stage: the maximum number of enemies and units,
+                        the health of the bases, the length of the battlefield, the background, the enemy waves and the rewards.
+                        During the battle, the <code>Stage</code> class uses this data to run the stage, with no hardcoded values.
                     </p>
-
                     <h3>Loading a Stage</h3>
-
                     <p>
-                        All <code>StageData</code> instances are loaded by the <code>DataLoader</code> and stored
-                        using a unique UID. When a level is selected, the <code>Stage</code> simply requests
-                        the corresponding data and initializes itself accordingly: bases are spawned,
-                        limits are set, visuals are loaded, and enemy wave data is copied for runtime use.
+                        The <code>DataLoader</code> loads every <code>StageData</code> and stores it under a unique UID.
+                        When the player picks a stage, the <code>Stage</code> gets the matching data and prepares the battle:
+                        it places the bases, sets the limits, loads the background and copies the wave data.
                     </p>
-
                     <p>
-                        This design keeps the <code>Stage</code> class generic. Adding a new level only requires
-                        creating a new JSON entry; no gameplay code needs to be modified.
+                        The <code>Stage</code> class therefore works for every stage. Adding one only takes a new JSON entry,
+                        without changing the gameplay code.
                     </p>
-
                     <h3>Enemy Waves with EnemyStageData</h3>
-
                     <p>
-                        Enemy waves are handled through <code>EnemyStageData</code>.
-                        Each instance represents a single enemy type spawning during the stage.
-                        You can think of it as a small enemy spawner with its own rules and internal state.
+                        Each <code>EnemyStageData</code> is one type of enemy that appears during the stage.
+                        It's a bit like a small spawner with its own rules.
                     </p>
-
-                    <p>
-                        An <code>EnemyStageData</code> defines:
-                    </p>
-
+                    <p>It defines:</p>
                     <ul>
-                        <li>Which enemy to spawn (via its EntityData UID).</li>
-                        <li>When spawning starts and how often enemies respawn.</li>
-                        <li>How many enemies should spawn (or infinite spawning).</li>
-                        <li>Optional conditions such as base health thresholds.</li>
-                        <li>Magnification values for enemy health and attack.</li>
-                        <li>Special flags like generating a boss shockwave on spawn or bypassing enemy limits.</li>
+                        <li>which enemy to spawn (with the UID of its EntityData);</li>
+                        <li>when it starts spawning, and the delay between two spawns;</li>
+                        <li>how many enemies to spawn (it can be infinite);</li>
+                        <li>optional conditions, such as the health left on the base;</li>
+                        <li>multipliers for the enemies' health and attack;</li>
+                        <li>special options, like a boss shockwave or ignoring the enemy limit.</li>
                     </ul>
-
                     <p>
-                        During <code>Stage::update()</code>, the stage iterates over all
-                        <code>EnemyStageData</code> objects every frame.
-                        Each one keeps track of its own timers and counters
+                        On every frame, <code>Stage::update()</code> goes through all the <code>EnemyStageData</code> of the stage.
+                        Each one has its own timers and counters
                         (<code>currentTimer</code>, <code>spawnedCount</code>, <code>hasStarted</code>).
                     </p>
-
                     <p>
-                        If all conditions are met — time elapsed, base health threshold reached,
-                        respawn timer ready, and spawn amount not exceeded — the stage spawns
-                        a new <code>BattleEnemy</code>.
-                        Because each wave manages its own runtime state, multiple waves can run
-                        simultaneously without complex control logic.
+                        If all the conditions are met (time elapsed, base health, respawn delay, number of enemies),
+                        the stage spawns a new <code>BattleEnemy</code>. Since each wave takes care of itself, several waves can run
+                        at the same time without making the code more complicated.
                     </p>
-
                     <p>
-                        This approach allows for unique level creation:
-                        early pressure, delayed enemies, infinite spawns, or late-stage bosses
-                        can all be created purely through data.
+                        I can make very different stages just by changing the data: pressure from the start, enemies that come later,
+                        endless waves or a boss at the end.
                     </p>
-
-                    <h3>Rewards System</h3>
-
+                    <h3>Rewards</h3>
                     <p>
-                        Each stage also defines a list of <code>RewardData</code>.
-                        These rewards are granted to the player when the enemy base is destroyed.
+                        Each stage also has a list of <code>RewardData</code>, which the player gets when they destroy the enemy base.
                         A stage can give currency, unlock new units, or both.
                     </p>
-
                     <p>
-                        <code>RewardData</code> is intentionally simple.
-                        It only specifies the reward type and the associated value
-                        (amount of currency or unit UID).
-                        The <code>Stage</code> is responsible for detecting victory and
-                        passing these rewards to the player progression system.
+                        <code>RewardData</code> is very simple on purpose: it only holds the type of reward and its value
+                        (the amount of currency or the UID of the unit). When the player wins, the <code>Stage</code> passes
+                        these rewards to the progression system.
                     </p>
-
                     <p>
-                        This keeps rewards flexible and easy to extend while avoiding any
-                        coupling between level logic and player data management.
-                        More details about how rewards are applied can be found in the next section.
+                        Stages don't need to know about the player's data, and I can easily add new types of rewards.
+                        I explain how they are applied in the next part.
                     </p>
-
-                    <h3>What it changes in practice</h3>
-
+                    <h3>In Practice</h3>
                     <p>
-                        Enemy pacing, difficulty and rewards are tuned by editing JSON in FishEditor,
-                        without recompiling. The <code>Stage</code> class only orchestrates at runtime:
-                        it updates timers, checks conditions, spawns entities and manages the battlefield.
+                        I set the pace of the enemies, the difficulty and the rewards in FishEditor, without recompiling the game.
+                        During the battle, the <code>Stage</code> class updates the timers, checks the conditions, spawns the entities
+                        and manages the battlefield.
                     </p>
-
                 </div>
             </details>
 
             <details class="technical-section">
-                <summary data-i18n="tech.player">Player Data & Progression</summary>
+                <summary data-i18n="tech.player">Player Data</summary>
                 <div class="technical-content" data-i18n="tech.playerText">
-
                     <p>
-                        All player-related information is centralized in a single class called
-                        <code>PlayerData</code>. This class is responsible for storing everything
-                        that should persist between play sessions: owned units, upgrades,
-                        equipped units, currency, and overall progression.
+                        All the player's information is in a single class, <code>PlayerData</code>. It holds everything that has to be kept
+                        from one session to the next: owned units, upgrades, equipped units, currency and progression.
                     </p>
-
                     <p>
-                        The goal was to have one clear source of truth for the player state,
-                        instead of spreading this logic across UI, gameplay, and menu systems.
-                        Any system that needs player information goes through <code>PlayerData</code>.
+                        I wanted to keep all of it in one place, instead of spreading it between the UI, the gameplay and the menus.
+                        When a system needs information about the player, it goes through <code>PlayerData</code>.
                     </p>
-
-                    <h3>Units Management</h3>
-
+                    <h3>Units</h3>
                     <p>
-                        <code>PlayerData</code> keeps track of all owned units using their UID.
-                        For each unit, it stores the current level and the active form.
-                        Units can also be equipped into one of ten slots, which directly
-                        defines what the player can deploy during a stage.
+                        <code>PlayerData</code> keeps track of the owned units with their UID, along with their level and current form.
+                        The player can equip up to ten of them, and those are the ones they can use during a stage.
                     </p>
-
                     <p>
-                        Some units are unlocked as stage rewards but are not immediately usable.
-                        When this happens, the unit is added to a "waiting to be unlocked" list:
-                        the player has discovered the unit, but still needs to purchase it in the shop
-                        before being able to deploy it.
+                        Some units are unlocked by finishing a stage, but can't be used right away.
+                        They first go into a “pending” list: the player has discovered them, but still has to buy them in the shop.
                     </p>
-
                     <p>
-                        This creates a clean separation between unlocking a unit through progression
-                        and actually obtaining it through gameplay economy, without introducing
-                        special-case logic in the unit or reward systems.
+                        Unlocking a unit and buying it are two separate steps, and I didn't have to add any special case
+                        to the code of the units or the rewards.
                     </p>
-
                     <h3>Currency</h3>
-
                     <p>
-                        The game uses a single currency: shells.
-                        <code>PlayerData</code> handles all shell gains and spending,
-                        ensuring that currency logic stays centralized and consistent.
-                        This also makes it easy to add costs for upgrades, units, or future features.
+                        The game has a single currency: shells.
+                        <code>PlayerData</code> handles everything the player earns and spends. Since it's all in one place,
+                        it's easy to put a price on an upgrade, a unit or a future feature.
                     </p>
-
-                    <h3>Progression Tracking</h3>
-
+                    <h3>Progression</h3>
                     <p>
-                        Player progression is tracked through completed stages and chapters.
-                        When a stage is completed, <code>PlayerData</code> marks it as cleared
-                        and applies the rewards defined in the corresponding <code>StageData</code>.
+                        When the player finishes a stage, <code>PlayerData</code> marks it as cleared
+                        and gives them the rewards listed in the <code>StageData</code>.
                     </p>
-
                     <p>
-                        Chapters are handled in a similar way: entering a chapter updates
-                        the current chapter state, and completing all required stages marks
-                        the chapter as completed. This data is later used by the world map UI
-                        to determine what content is available.
+                        Chapters work the same way: <code>PlayerData</code> remembers the current chapter, and marks it as finished
+                        when all the required stages are cleared. The world map then uses this data to show what is available.
                     </p>
-
-                    <h3>Saving and Loading</h3>
-
+                    <h3>Saving</h3>
                     <p>
-                        All player data is serialized into a <code>player.json</code> file.
-                        The <code>DataLoader</code> loads this file when the game starts and
-                        writes it back to disk when the game closes.
+                        All this data is saved in a <code>player.json</code> file.
+                        The <code>DataLoader</code> loads it when the game starts and updates it when the game closes.
                     </p>
-
                     <p>
-                        This allows the player to keep their progression, unlocked units,
-                        and currency even after quitting the game. I intentionally did not
-                        add any encryption or encoding layer: for a small personal project,
-                        readability and simplicity were more important than data protection.
+                        I chose not to encrypt the save file: for a small personal project, I preferred a simple, readable file
+                        over a well-protected one.
                     </p>
-
-                    <h3>What it changes in practice</h3>
-
+                    <h3>In Practice</h3>
                     <p>
-                        Adding a new progression feature usually means extending <code>PlayerData</code>,
-                        without touching gameplay or rendering code.
+                        When I want to add something to the progression, I usually only have to extend <code>PlayerData</code>,
+                        without touching the gameplay or the rendering.
                     </p>
-
                 </div>
             </details>
 
             <details class="technical-section">
-                <summary data-i18n="tech.ui">UI System</summary>
+                <summary data-i18n="tech.ui">The UI</summary>
                 <div class="technical-content" data-i18n="tech.uiText">
-
                     <p>
-                        The UI system was built entirely from scratch with one main objective: stay simple while being flexible enough
-                        to cover every screen in the game. Even though the visuals are relatively minimal, I wanted a system that
-                        would be easy to extend, easy to reuse, and quick to work with.
+                        I built the whole UI system from scratch. I wanted it to stay simple, but to work for every screen of the game.
+                        Even though the visuals are fairly minimal, it had to be easy to extend, to reuse and to learn.
                     </p>
-
-                    <h4>Overall Architecture</h4>
-
+                    <h4>How It Works Overall</h4>
                     <p>
-                        The system is centered around a single <code>UIManager</code> that owns and updates all active UI elements.
-                        Its role is to:
+                        Everything goes through one class, <code>UIManager</code>, which owns and updates the elements on screen.
+                        It takes care of:
                     </p>
-
                     <p>
-                        • Create and destroy UI layouts depending on the current screen<br>
-                        • Update and render every UI element<br>
-                        • Forward input events to the relevant widgets<br>
-                        • Act as the bridge between UI and game systems
+                        • creating and removing the elements for the current screen<br>
+                        • updating and drawing each element<br>
+                        • sending clicks and key presses to the right widgets<br>
+                        • connecting the UI to the rest of the game
                     </p>
-
                     <p>
-                        Each menu or screen (fish tank, upgrades, equip menu, battle HUD, victory/defeat screens) is generated
-                        through a dedicated <code>generate_...()</code> function. Switching menus simply means clearing the current
-                        elements and creating a new layout.
+                        Each screen (fish tank, upgrades, equipment, battle HUD, victory and defeat) has its own
+                        <code>generate_...()</code> function. To change screens, the game removes the current elements and creates the new ones.
                     </p>
-
-                    <h4>UIElement Base Class</h4>
-
+                    <h4>The UIElement Class</h4>
                     <p>
-                        All UI widgets inherit from a common base class called <code>UIElement</code>. This class defines the shared
-                        behavior every widget needs:
+                        All widgets inherit from the same class, <code>UIElement</code>, which holds what they all need:
                     </p>
-
                     <p>
-                        • Position and size<br>
-                        • Visibility<br>
-                        • Update and render methods<br>
-                        • Optional input handling<br>
-                        • Screen-space or world-space rendering
+                        • a position and a size<br>
+                        • whether they are visible or hidden<br>
+                        • functions to update and draw them<br>
+                        • click and key handling, if the widget needs it<br>
+                        • whether they are drawn on the screen or in the game world
                     </p>
-
                     <p>
-                        This keeps the UIManager completely agnostic of widget types. It simply updates, renders, and dispatches
-                        events to whatever elements are currently active.
+                        So the <code>UIManager</code> doesn't need to know which type of widget it is dealing with:
+                        it updates and draws every element the same way.
                     </p>
-
-                    <h4>Reusable Widget Building Blocks</h4>
-
+                    <h4>Reusable Widgets</h4>
                     <p>
-                        To avoid rewriting the same logic over and over, I created a small set of reusable widget types derived
-                        from <code>UIElement</code>:
+                        To avoid writing the same code over and over, I made three basic widgets:
                     </p>
-
                     <p>
-                        • <strong>UIButtonElement</strong>: handles mouse interaction and click callbacks<br>
-                        • <strong>UITextElement</strong>: displays dynamic text values<br>
-                        • <strong>UITextureElement</strong>: renders images and icons
+                        • <strong>UIButtonElement</strong> handles the mouse and what a click does<br>
+                        • <strong>UITextElement</strong> shows text that can change<br>
+                        • <strong>UITextureElement</strong> shows images and icons
                     </p>
-
                     <p>
-                        These classes encapsulate common behavior such as click detection, text centering, or texture scaling.
-                        More specific widgets can then be created by composition or inheritance without reimplementing logic.
+                        They take care of everything that comes up often, like detecting a click, centring text or scaling a texture.
+                        I then use them to build more specific widgets, without writing that part again.
                     </p>
-
                     <p>
-                        In the prototype, about a dozen game widgets (equip slots, upgrade sliders, the chapter map,
-                        battle icons…) were built on these three blocks. The product phase grew the UI to more than
-                        60 widgets on the same foundation, with a skin system and rich text.
+                        In the prototype, about a dozen widgets used these three classes (equipment, upgrades, chapter map,
+                        battle icons…). During the second phase, the UI grew to more than 60 widgets on the same base,
+                        with a skin system and rich text.
                     </p>
-
                     <p>
-                        For example, creating a new button never requires rewriting input detection. I only need to instantiate
-                        a <code>UIButtonElement</code>, configure its visuals, and attach a callback.
+                        For example, to add a button, I create a <code>UIButtonElement</code>, choose how it looks
+                        and give it the action to run.
                     </p>
-
-                    <h4>Input Handling</h4>
-
+                    <h4>Clicks and Key Presses</h4>
                     <p>
-                        Input events are forwarded by the UIManager to all active UI elements. Each widget decides whether it
-                        cares about the event or not.
+                        The <code>UIManager</code> sends every event to all the active elements, and each widget decides whether to react.
+                        Buttons react to the clicks meant for them, and the other elements ignore them.
+                        I didn't need any complicated rules.
                     </p>
-
+                    <h4>On the Screen or in the Game World</h4>
                     <p>
-                        This keeps the input system simple and avoids complex propagation rules. Widgets that do not require
-                        interaction simply ignore events, while buttons or interactive elements react only to relevant inputs.
+                        Some elements stay fixed on the screen, like the menus and the HUD. Others are placed in the game world,
+                        like the health of the bases.
                     </p>
-
-                    <h4>World-space & Screen-space UI</h4>
-
                     <p>
-                        The system supports both screen-space UI (menus, HUD) and world-space UI (elements attached to the game
-                        world, such as base health indicators).
+                        Each <code>UIElement</code> has an option for this. When drawing, the <code>UIManager</code>
+                        uses either the UI camera or the game camera.
                     </p>
-
+                    <h4>What Worked Well</h4>
                     <p>
-                        This is handled through a simple flag on each <code>UIElement</code>. During rendering, the UIManager
-                        switches between the UI camera and the world camera accordingly.
+                        The system was nice to use throughout development. To add a menu, I often only had to write one
+                        <code>generate_...()</code> function and put widgets together in it.
                     </p>
-
-                    <h4>Why This System Worked Well</h4>
-
                     <p>
-                        The final result is a modular and efficient UI framework that was easy to work with throughout development.
-                        Creating a new menu usually meant adding a single <code>generate_...()</code> function and assembling widgets
-                        like building blocks.
+                        I even reused it during a game jam: in less than an hour, I had a working UI in a new SFML project.
+                        That's when I saw that the system didn't depend on Fish Fighters.
                     </p>
-
                     <p>
-                        I was able to reuse this exact system during a game jam. In less than an hour, I had a fully functional UI
-                        for a new SFML project, which confirmed that the design was not tied to this game specifically.
+                        Building my UI from scratch helped me understand the choices game engines make.
+                        I also learned that for a small project, a simple and well-organised solution often works better
+                        than a big system that tries to handle everything.
                     </p>
-
-                    <p>
-                        Building this UI system from scratch helped me understand the trade-offs behind engine UI frameworks and
-                        showed me that, for small projects, a simple and well-structured solution is often more productive than
-                        a heavy abstraction layer.
-                    </p>
-
                 </div>
             </details>
 
             <details class="technical-section">
                 <summary data-i18n="tech.debug">Debug Tools</summary>
                 <div class="technical-content" data-i18n="tech.debugText">
-
                     <p>
-                        To help with development and iteration, I integrated a small set of debug tools using
-                        <strong>ImGui</strong>. These tools are strictly available in <strong>Debug mode</strong>
-                        and are completely disabled in Release builds, meaning the game can be played normally
-                        without any debug interface.
+                        I added debug tools to the game with <strong>ImGui</strong>.
+                        They are only available in <strong>Debug mode</strong>: in the Release version, the player doesn't see them.
                     </p>
-
                     <p>
-                        In the prototype, the goal was not a full editor but a practical set of utilities to test
-                        gameplay systems quickly, without modifying code or restarting the game.
-                        FishEditor came later, in the product phase.
+                        For the prototype, I didn't need a full editor. I mostly wanted to test the gameplay quickly,
+                        without changing the code or restarting the game.
+                        FishEditor came later, in the second phase.
                     </p>
-
                     <h4>In the Prototype</h4>
-
+                    <p>With these tools, I could:</p>
                     <p>
-                        The prototype's debug UI provided:
+                        • see the performance in real time (FPS, delta time)<br>
+                        • pause the game and step through it frame by frame<br>
+                        • load a stage with its ID<br>
+                        • change the player's data while playing (add currency, for example)<br>
+                        • spawn units and enemies with the settings I wanted<br>
+                        • show the hitboxes
                     </p>
-
                     <p>
-                        • Real-time performance information (FPS, delta time)<br>
-                        • Game pause and frame-by-frame stepping<br>
-                        • Quick level loading by stage ID<br>
-                        • Live modification of player data (such as granting currency)<br>
-                        • Manual spawning of units and enemies with configurable parameters<br>
-                        • Hitbox display
+                        For enemies, I could set the health and attack multipliers, choose the layer, ignore the enemy limit
+                        or spawn a boss version. It was handy for testing any battle situation.
                     </p>
-
+                    <h4>Only in Debug Mode</h4>
                     <p>
-                        Enemy spawning tools allow adjusting magnification values (HP and attack),
-                        forcing layers, bypassing enemy limits, and spawning boss variants.
-                        This makes it possible to stress-test combat scenarios instantly.
+                        All this code is only compiled when the <code>DEBUG_MODE</code> option is on.
+                        It isn't in the final version and can't slow it down.
                     </p>
-
-                    <h4>Debug-Only by Design</h4>
-
+                    <h4>What It Brought Me</h4>
                     <p>
-                        The entire system is wrapped behind a compile-time flag (<code>DEBUG_MODE</code>).
-                        This keeps debug code isolated from production logic and ensures there is no runtime
-                        overhead or accidental exposure in the final build.
+                        These tools saved me a huge amount of time. I could test a feature on its own, reproduce a bug
+                        or try a setting without adding temporary code.
+                        In the second phase, these windows became the entity inspector, the combat log and the on-screen information
+                        shown above.
                     </p>
-
-                    <h4>Why This Matters</h4>
-
-                    <p>
-                        Having these tools dramatically speeds up iteration. Features can be tested in isolation,
-                        edge cases can be reproduced easily, and balance tweaks can be evaluated without
-                        awkward code hacks or temporary logic. In the product phase, these panels grew into the
-                        entity inspector, combat log and on-screen overlays shown above.
-                    </p>
-
                 </div>
             </details>
 
             <details class="technical-section">
                 <summary data-i18n="tech.learned">What I Learned</summary>
                 <div class="technical-content" data-i18n="tech.learnedText">
-
                     <p>
-                        This project taught me far more than just how to make a game.
-                        While I had already worked on fairly ambitious school projects,
-                        this was the first time I tackled a project of this scale entirely on my own.
-                        Designing, implementing, and maintaining every system myself
-                        gave me a much deeper understanding of how a complete C++ codebase comes together.
+                        This project taught me much more than how to make a game.
+                        I had already worked on fairly ambitious school projects, but it was the first time I took on a project
+                        this size alone. Since I had to design, code and maintain every system myself,
+                        I understand much better how a complete C++ project is organised.
                     </p>
-
                     <p>
-                        One of the biggest lessons was project architecture.
-                        I learned how important clear responsibilities, modular systems,
-                        and consistent design choices are when a codebase starts to grow.
-                        Many problems I encountered were not gameplay issues, but structural ones,
-                        and solving them pushed me to rethink how I organized my code.
+                        The biggest lesson was how much architecture matters.
+                        The more the project grew, the more each system needed a clear role.
+                        Most of my problems didn't come from the gameplay but from how the code was organised,
+                        and solving them is how I improved.
                     </p>
-
                     <p>
-                        I also learned how to store and manage game data properly.
-                        Using JSON files for units, stages, and player progression helped me separate
-                        data from logic and made iteration much faster and cleaner.
-                        This approach completely changed how I think about scalability and maintainability.
+                        I also learned to handle a game's data properly.
+                        With JSON files for the units, the stages and the progression, the data is separate from the code,
+                        and I can make changes much faster.
+                        It completely changed how I think about a project that has to grow.
                     </p>
-
                     <p>
-                        From a C++ perspective, this project was an excellent training ground.
-                        Working with smart pointers, ownership rules, and system boundaries
-                        made me much more aware of memory management and design trade-offs.
-                        I can clearly feel a difference in technical maturity between the start
-                        and the end of the project.
+                        On the C++ side, it was great practice.
+                        By using smart pointers and thinking about which system owns what, I became much more careful with memory.
+                        I can clearly see the difference between my code at the start and at the end.
                     </p>
-
                     <p>
-                        The second phase taught me something different: how to work with AI on a real codebase.
-                        Because the prototype already had a clear architecture, I could give the AI a structure to
-                        follow, review what it wrote, and keep the game coherent as it grew.
+                        The second phase taught me something else: working with AI on a real project.
+                        Since the prototype already had a clear architecture, I could give the AI a structure to follow,
+                        review what it wrote, and keep the game consistent as it grew.
                     </p>
-
                     <p>
-                        The code is not perfect, and it was never meant to be.
-                        What matters most is that it represents a solid learning experience
-                        and a strong foundation for future projects.
-                        I am genuinely proud of the result and feel ready to take on
-                        more ambitious challenges moving forward.
+                        The code isn't perfect, but I learned a lot by writing it, and it will be a base for my next projects.
+                        I'm really proud of the result, and I feel ready to take on more ambitious projects.
                     </p>
-
                 </div>
             </details>
         </section>
